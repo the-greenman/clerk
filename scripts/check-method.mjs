@@ -6,7 +6,7 @@ import { execFileSync } from "child_process";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 import { repoRoot } from "./lib/repo-arg.mjs";
-import { srsCli } from "../lib/adapters/cli.mjs";
+import { srsCli, readPayload } from "../lib/adapters/cli.mjs";
 import { canonOf } from "../lib/practice/canon.mjs";
 import { lostDomains } from "../lib/practice/domain-field.mjs";
 import { checkDecisions } from "../lib/practice/agenda.mjs";
@@ -130,7 +130,7 @@ export function checkGates(records, relations, affirmed, setAside, today = new D
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cli = srsCli(ROOT);
-  const run = (args) => JSON.parse(execFileSync(cli, [...args, "--repo", ROOT], { encoding: "utf8", maxBuffer: 1 << 28 })).payload;
+  const run = (args) => readPayload(JSON.parse(execFileSync(cli, [...args, "--repo", ROOT], { encoding: "utf8", maxBuffer: 1 << 28 })).payload);
   const records = run(["record", "list"]).records, relations = run(["relation", "list"]).relations;
   const members = (title) => {
     const c = run(["container", "list"]).containers.find((x) => x.title === title);

@@ -1,5 +1,6 @@
-// Shared by the programme-dream scripts: flags, and the srs CLI as an async JSON call. Built-ins only.
+// Shared by the programme-dream scripts: flags, and the srs CLI as an async JSON call. Built-ins and the clerk's one relation-row reader only.
 import { spawn } from 'node:child_process';
+import { readPayload } from '../../lib/adapters/srs-payload.mjs';
 
 export function flags(argv = process.argv.slice(2)) {
   const f = {};
@@ -17,7 +18,7 @@ export function call(f, args, body, actor) {
     let out = '';
     p.stdout.on('data', (d) => { out += d; });
     p.on('close', () => {
-      try { const o = JSON.parse(out); o.ok ? ok(o.payload) : fail(new Error(`${args.join(' ')}: ${JSON.stringify(o.errors)}`)); } catch (e) { fail(new Error(`${args.join(' ')}: ${e.message}`)); }
+      try { const o = JSON.parse(out); o.ok ? ok(readPayload(o.payload)) : fail(new Error(`${args.join(' ')}: ${JSON.stringify(o.errors)}`)); } catch (e) { fail(new Error(`${args.join(' ')}: ${e.message}`)); }
     });
     p.stdin.end(body === undefined ? undefined : JSON.stringify(body));
   });
