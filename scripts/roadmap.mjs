@@ -14,7 +14,7 @@ import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
 
 import { repoRoot } from "./lib/repo-arg.mjs";
-import { srsCli } from "../lib/adapters/cli.mjs";
+import { srsCli, readPayload } from "../lib/adapters/cli.mjs";
 import { loadSettings } from "../lib/adapters/settings.mjs";
 import { loadWorkflow } from "../lib/adapters/workflow.mjs";
 import { canonOf } from "../lib/practice/canon.mjs";
@@ -101,7 +101,7 @@ export function derive(records, relations, today, affirmed = new Set(), outlines
 
 function load() {
   const cli = srsCli(ROOT);
-  const run = (args) => JSON.parse(execFileSync(cli, [...args, "--repo", ROOT], { encoding: "utf8", maxBuffer: 1 << 28 })).payload;
+  const run = (args) => readPayload(JSON.parse(execFileSync(cli, [...args, "--repo", ROOT], { encoding: "utf8", maxBuffer: 1 << 28 })).payload);
   const listed = run(["container", "list"]).containers.find((x) => x.title === "Affirmed");
   const c = listed && run(["container", "get", listed.containerId]).container;
   const affirmed = new Set(c ? c.memberInstanceIds.map((m) => m.instanceId) : []); // the human layer
