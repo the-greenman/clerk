@@ -3,6 +3,8 @@
 //   node scripts/registry-save.mjs [--registry F] [--label L | --repo <programme>] [--srs PATH] [--json]
 //   The PR label: --label, else the programme's auto-merge gate when --repo names one, else none.
 //   exit 0 the pass ran (a hold is data, not a failure), 2 usage or an unreadable registry
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -37,6 +39,14 @@ const forge = {
   },
 };
 
+// A programme clone derives docs/confidence-and-care.md from its care-policy records; render it again so a save carries both (clerk#316).
+const POLICY_DOC = 'docs/confidence-and-care.md';
+const regenerate = async (path) => {
+  if (!existsSync(join(path, POLICY_DOC))) return [];
+  execFileSync(process.execPath, [new URL('./render-policy.mjs', import.meta.url).pathname, '--repo', path], { stdio: ['ignore', 'pipe', 'pipe'] });
+  return [POLICY_DOC];
+};
+
 const say = (m) => { console.error(`clerk save: ${m}`); process.exit(2); };
 let a;
 try {
@@ -54,7 +64,7 @@ let label = a.values.label;
 try { label ??= repo ? loadWorkflow(repo).gates.auto : undefined; } catch (e) { say(`${repo}: ${e.message}`); }
 
 let rows;
-try { rows = await savePass({ registry, forge, label, srs }); } catch (e) { say(`${registry}: ${e.message}`); }
+try { rows = await savePass({ registry, forge, label, srs, regenerate }); } catch (e) { say(`${registry}: ${e.message}`); }
 if (json) console.log(JSON.stringify(rows, null, 2));
 else for (const r of rows) {
   const state = [r.readOnly && 'read-only', r.uncommitted && `${r.uncommitted} uncommitted`, r.pending && `${r.pending} pending`, r.behind && `${r.behind} behind`, r.pr, r.held && `HELD: ${r.held}`].filter(Boolean).join(', ');
