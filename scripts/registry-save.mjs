@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { checksHold, savePass } from '../lib/adapters/registry-save.mjs';
 import { createPR, enableAutoMerge, get, list, mergePR } from '../lib/adapters/github.mjs';
+import { srsCli } from '../lib/adapters/cli.mjs';
 import { loadWorkflow } from '../lib/adapters/workflow.mjs';
 
 // ponytail: the one code host the clerk knows. Another host is another forge; the save pass doesn't change.
@@ -43,11 +44,12 @@ try {
     registry: { type: 'string', default: join(process.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'srs', 'registry.json') },
     label: { type: 'string' },
     repo: { type: 'string' },
-    srs: { type: 'string', default: process.env.SRS_CLI_PATH || 'srs' },
+    srs: { type: 'string' },
     json: { type: 'boolean' },
   } });
 } catch (e) { say(e.message); }
-const { registry, repo, srs, json } = a.values;
+// Without --srs each entry is validated with its own pinned build (SRS_CLI_PATH, else the pin its validate.yml declares), never PATH's.
+const { registry, repo, json } = a.values, srs = a.values.srs ?? srsCli;
 let label = a.values.label;
 try { label ??= repo ? loadWorkflow(repo).gates.auto : undefined; } catch (e) { say(`${repo}: ${e.message}`); }
 

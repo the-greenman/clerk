@@ -243,3 +243,12 @@ test('clerk save runs from anywhere with no programme', () => {
   assert.equal(out.status, 0, out.stderr);
   assert.deepEqual(JSON.parse(out.stdout), []);
 });
+
+test('validation runs with the build the entry pins, never the srs on PATH (clerk#314)', async () => {
+  const f = fixture(), seen = [], r = runner();
+  const run = async (cmd, args, o) => { if (args[0] === 'repo') seen.push(cmd); return r.run(cmd, args, o); };
+  write(f.clone);
+  const res = await saveEntry(f.entry, opts(r, { run, srs: (p) => `/pinned/for/${p === f.clone ? 'clone' : 'other'}/srs` }));
+  assert.equal(res.held, null);
+  assert.deepEqual(seen, ['/pinned/for/clone/srs']);
+});
