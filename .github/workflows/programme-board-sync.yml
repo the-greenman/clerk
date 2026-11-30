@@ -31,6 +31,10 @@ on:
         description: "Comma-separated mirror repos (default: settings governed_repos)"
         type: string
         default: ""
+      topup-target:
+        description: "Ready-queue depth topup fills to across all lanes (default: the clerk's, 6)"
+        type: string
+        default: ""
     secrets:
       BOARD_SECRET:
         required: false
@@ -72,6 +76,7 @@ jobs:
           IN_PROJECT: ${{ inputs.project }}
           IN_STORY_REPO: ${{ inputs.story-repo }}
           IN_MIRROR_REPOS: ${{ inputs.mirror-repos }}
+          GHP_TOPUP_TARGET: ${{ inputs.topup-target }}
         run: |
           if [ -z "${GH_TOKEN}" ]; then
             echo "::error::Board PAT not set. Add a PAT with 'project' scope as the BOARD_SECRET (or BOARD_TOKEN) secret. A silent skip lets labels drift from the board and routines pick up stale work, so this is a hard failure."
