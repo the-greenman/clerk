@@ -226,3 +226,8 @@ test('a bug states its answer without an Answers line (clerk#223)', () => {
   assert.equal(itemFacts({ item: { body: 'Found while: x' }, bug: true }).answers.stated, true);
   assert.equal(itemFacts({ item: { body: 'Found while: x' } }).answers.stated, false);
 });
+
+test('signal item.bug: true only for an item carrying the bug label', () => {
+  assert.equal(SIGNALS['item.bug'].test(itemFacts({ bug: true })), true);
+  assert.equal(SIGNALS['item.bug'].test(itemFacts({})), false);
+});
