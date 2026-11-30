@@ -41,6 +41,8 @@ Each entry is handled on its own. A failure in one never stops the others.
 5. Push to `writes/<host>`, replacing it unless it moved since the fetch. The branch belongs to this machine and each pass rebuilds it, which also keeps its pull request up to date under strict branch protection.
 6. Open a pull request if none is open, then ask it to merge itself when checks pass. A branch with no protection has nothing to wait on, so the pass waits itself: it merges only a head an earlier pass pushed, whose checks have all finished and none failed, and otherwise holds (clerk#299). Where the base has no checks at all, it merges directly. On a protected branch, a failure to arm auto-merge holds, and never falls back to a direct merge.
 
+**Generated files.** A repository that derives files from its records (the programme's `docs/confidence-and-care.md`) has them rendered again after the rebase, in one more commit when they moved. A rebase that conflicts only on such files is resolved by rendering again; any other conflict still holds (clerk#316).
+
 A hold loses nothing: the write stays in the clone and is still served. The next pass tries again.
 
 **Pull requests must land as merge commits.** A squash or rebase merge of several commits leaves `served` replaying the old ones, so it conflicts and every later pass holds. The pass always asks for a merge commit, so this only happens if someone merges by hand another way.

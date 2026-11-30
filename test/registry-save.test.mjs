@@ -252,3 +252,39 @@ test('validation runs with the build the entry pins, never the srs on PATH (cler
   assert.equal(res.held, null);
   assert.deepEqual(seen, ['/pinned/for/clone/srs']);
 });
+
+// A generated file: gen.md is a.json rendered. The hook writes it and names it, as the programme's render-policy does.
+const gen = (clone) => { writeFileSync(join(clone, 'gen.md'), `rendered: ${readFileSync(join(clone, 'a.json'), 'utf8')}`); return ['gen.md']; };
+
+test('a save carries the regenerated file with the records (clerk#316)', async () => {
+  const f = fixture(), r = runner();
+  write(f.clone, 'a.json', '9\n');
+  const res = await saveEntry(f.entry, opts(r, { regenerate: async (p) => gen(p) }));
+  assert.equal(res.held, null);
+  assert.equal(git(f.bare, 'show', 'writes/box:gen.md'), 'rendered: 9');
+  assert.equal(res.uncommitted, 0);
+});
+
+test('a rebase that conflicts only on a generated file is re-rendered, not held (clerk#316)', async () => {
+  const f = fixture(), r = runner();
+  // first pass: records and doc go up and merge; then main moves the doc under the served clone
+  write(f.clone, 'a.json', '9\n');
+  await saveEntry(f.entry, opts(r, { regenerate: async (p) => gen(p) }));
+  writeFileSync(join(f.seed, 'gen.md'), 'theirs\n');
+  git(f.seed, 'add', '-A'); git(f.seed, 'commit', '-q', '-m', 'doc moved'); git(f.seed, 'push', '-q', 'origin', 'main');
+  write(f.clone, 'a.json', '10\n');
+  const res = await saveEntry(f.entry, opts(r, { regenerate: async (p) => gen(p) }));
+  assert.equal(res.held, null);
+  assert.equal(git(f.bare, 'show', 'writes/box:gen.md'), 'rendered: 10');
+  assert.equal(git(f.clone, 'rev-parse', '--abbrev-ref', 'HEAD'), 'served');
+});
+
+test('a conflict on anything else still holds, with a hook installed (clerk#316)', async () => {
+  const f = fixture(), r = runner();
+  writeFileSync(join(f.seed, 'new.json'), 'theirs\n');
+  git(f.seed, 'add', '-A'); git(f.seed, 'commit', '-q', '-m', 'theirs'); git(f.seed, 'push', '-q', 'origin', 'main');
+  write(f.clone, 'new.json', 'mine\n');
+  const res = await saveEntry(f.entry, opts(r, { regenerate: async (p) => gen(p) }));
+  assert.match(res.held, /rebase/);
+  assert.equal(git(f.clone, 'rev-parse', '--abbrev-ref', 'HEAD'), 'served');
+});
