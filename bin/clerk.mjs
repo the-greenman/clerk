@@ -76,6 +76,7 @@ if (TOOLS[argv[0]] || argv[0] === 'desk') {
     }
   }
   if (argv[0] === 'desk') { // read-only unless --post; reading needs no role
+    if (!argv.includes('--allow-stale')) { const { checkMainLine } = await import('../lib/adapters/main-line.mjs'); const stale = checkMainLine(resolve(argv.includes('--repo') ? argv[argv.indexOf('--repo') + 1] : '.')); if (stale) { console.error('clerk desk: ' + stale); process.exit(2); } }
     const repo = resolve(argv.includes('--repo') ? argv[argv.indexOf('--repo') + 1] : '.');
     try {
       if (argv.includes('--json')) { // the desk as data for clients (clerk serve, the control room); never posts
@@ -108,6 +109,7 @@ const die = (m) => { console.error('clerk: ' + m); process.exit(1); };
 const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
 if (!arg('--as')) die(USAGE);
 const repo = resolve(arg('--repo') ?? die('--repo is required'));
+if (argv[0] !== 'comment' && !argv.includes('--allow-stale')) { const { checkMainLine } = await import('../lib/adapters/main-line.mjs'); const stale = checkMainLine(repo); if (stale) { console.error('clerk: ' + stale); process.exit(2); } } // agenda and session read the working tree (clerk#318)
 const cli = srsCli(repo);
 let settings; try { settings = loadSettings(repo, cli); } catch (e) { die(e.message); }
 let groups; try { groups = loadGroups(repo, cli); } catch (e) { die(e.message); }
