@@ -138,7 +138,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     // the identity record is container scaffolding, not a method record
     return new Set(k ? k.memberInstanceIds.map((m) => m.instanceId).filter((id) => id !== k.identityInstanceId) : []);
   };
-  const gates = checkGates(records, relations, members("Affirmed"), members("Set aside")), decisions = checkDecisions(records, (await import("../lib/adapters/groups.mjs")).loadDecisionLogs(ROOT, cli), new Date().toISOString());
+  const gates = checkGates(records, relations, members("Affirmed"), members("Set aside")), G = await import("../lib/adapters/groups.mjs"), decisions = checkDecisions(records, G.loadDecisionLogs(ROOT, cli), new Date().toISOString(), G.loadRouting(ROOT, cli));
   [...gates.warnings, ...decisions.warnings].forEach((w) => console.warn(`! ${w}`));
   // advisory (SP-94, SP-98, clerk#129): a domain is not fully defined until three of its tensions are placed as axes
   for (const c of (await import("../lib/adapters/domain-field.mjs")).loadField(ROOT, cli).contexts.filter((c) => c.domain && c.axes.filter((a) => a.state === "affirmed" && !a.inherited).length < 3))
