@@ -171,3 +171,9 @@ test('a red or conflicting PR is not "running": it names what holds it and goes 
   assert.match(u, /srs-programme#3 pr 3 \| stopped \| .* \| Stopped: merge state dirty; rebase and resolve the conflict \| agent \|/);
   assert.match(u, /srs-programme#4 pr 4 \| stopped \| .*Stopped: merge state dirty/);
 });
+
+test('clerk#319: an unrouted proposal in a group log reaches the owner desk', () => {
+  const d = { instanceId: 'cccccccc-1', record: { lifecycleState: 'proposed', createdBy: { id: 'claude-code' }, fieldValues: { title: 'Unrouted' } } };
+  const g = { title: 'G', members: [{ role: 'steward', actor: 'agent:s' }], log: { memberInstanceIds: [{ instanceId: 'cccccccc-1' }] } };
+  assert.match(needsYou(deskBody({ now: NOW, decisions: [d], ownerLog: { memberInstanceIds: [] }, groups: [g] })), /1 proposed decision to ratify:\*\* Unrouted \[cccccccc\]/);
+});

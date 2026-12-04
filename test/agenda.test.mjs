@@ -173,3 +173,13 @@ test('stalled: the section prints in the agenda only when something is stalled',
   const s = A.stalledItems({ claims: [{ ref: 'srs#1', updatedAt: '2026-10-01T00:00:00Z' }] }, Date.parse('2026-10-17T00:00:00Z'));
   assert.match(A.agendaLines({ ...base, stalled: s }).join('\n'), /Stalled[\s\S]*claim srs#1 in progress, no activity for 16d/);
 });
+
+test('clerk#319: a proposed decision in a group log by a non-steward is unrouted, and checked', () => {
+  const g = { members: [{ role: 'steward', actor: 'agent:tpr-steward' }], log: log('c', 'f', 'g') };
+  const rs = [...recs, d('g', 'proposed', 'claude-code')];
+  assert.deepEqual(A.unroutedItems(rs, [g], log()).map((r) => r.instanceId), ['f', 'g'], 'c is the steward\'s escalation, not unrouted');
+  assert.deepEqual(A.unroutedItems(rs, [g], log('g')).map((r) => r.instanceId), ['f'], 'in the owner log, it is routed');
+  assert.deepEqual(A.unroutedItems(rs, [{ ...g, log: undefined }], log()), []);
+  assert.equal(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z', { groups: [g], mainLog: log() }).errors.length, 2);
+  assert.deepEqual(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z').errors, [], 'no routing given: nothing to check');
+});

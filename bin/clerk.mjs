@@ -173,7 +173,7 @@ if (sub) {
     args('--attendee').forEach(addAttendee);
     if ((args('--ratify').length || args('--set-aside').length) && !quorumNow().met) throw new Error(`${quorumText(quorumNow())}: --ratify/--set-aside refused; --consider and --edit are still allowed`);
     const items = A.ratifyItems(records, mainLog, parentLogs);
-    const pool = [...items, ...(isOwner ? groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))) : [])];
+    const pool = [...items, ...(isOwner ? [...groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))), ...A.unroutedItems(records, groupLogs, mainLog)] : [])];
     const pick = (p) => A.pickOne(pool, p, 'proposed decision'); // --ratify/--set-aside reach escalations too (clerk#132)
     const find = (p) => A.pickOne(pool, p);
     const item = (r) => ({ instanceId: r.instanceId, title: A.fv(r).title });
@@ -233,7 +233,7 @@ const sections = {
   1: { name: 'Decisions since the last session', items: A.ratifyItems(records, mainLog, parentLogs) },
   2: { name: 'Reports', items: isOwner ? runReports.flatMap((rr, i) => A.reportItems(rr.records, receivedIds, reports.filter((c) => runReports.some((x) => x.label === A.reportGroup(c)) ? A.reportGroup(c) === rr.label : !i), acked, rr.group)) : [] }, // one report issue per programme: a comment goes to the group its marker tags, else (untagged or unknown tag) to the first group, as on the desk
   3: { name: 'Exercises', items: A.exerciseItems(exerciseRecs, mainLog) },
-  4: { name: 'Decisions for this session', items: isOwner ? groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))) : [] },
+  4: { name: 'Decisions for this session', items: isOwner ? [...groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))), ...A.unroutedItems(records, groupLogs, mainLog)] : [] },
   5: { name: 'Merges', items: A.mergeItems(prs, W.gates.owner) },
 };
 // Next: the queue behind each group, live via gh REST (owner only; tolerant of failure). State: its pause, merged and budget.
