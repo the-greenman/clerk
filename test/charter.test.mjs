@@ -48,3 +48,12 @@ describe('clerk charter planner', () => {
     assert.throws(() => plan({}, { existingActors: ['agent:editor-builder'] }), /already exists/);
   });
 });
+
+describe('charter decision status (clerk#130)', () => {
+  test('the charter decision is written with a status its lifecycle agrees with, and owner steps name only allowed values', () => {
+    const p = planCharter({ ...opts }, { ...ctx });
+    const d = p.writes.find((w) => w.ref === 'charter' && w.op === 'create');
+    assert.equal(d.fieldValues.status, 'proposed');
+    assert.ok(!p.ownerSteps.some((s) => /ratified, if/.test(s)));
+  });
+});
