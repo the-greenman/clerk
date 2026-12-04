@@ -11,16 +11,16 @@ const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user
 const commit = (dir, name) => { writeFileSync(join(dir, name), name); git(dir, 'add', '.'); git(dir, 'commit', '-qm', name); };
 
 // a bare origin with two commits on main, and a clone that stopped at the first
-function fixture() {
+function fixture(branch = 'main') {
   const root = mkdtempSync(join(tmpdir(), 'mainline-'));
   const origin = join(root, 'origin.git'), work = join(root, 'work'), clone = join(root, 'clone');
-  git(root, 'init', '-q', '--bare', '-b', 'main', origin);
+  git(root, 'init', '-q', '--bare', '-b', branch, origin);
   git(root, 'clone', '-q', origin, work);
-  git(work, 'checkout', '-q', '-b', 'main');
+  git(work, 'checkout', '-q', '-b', branch);
   mkdirSync(join(work, '.srs'));
-  commit(work, '.srs/marker'); git(work, 'push', '-q', 'origin', 'main');
+  commit(work, '.srs/marker'); git(work, 'push', '-q', 'origin', branch);
   git(root, 'clone', '-q', origin, clone);
-  commit(work, 'b'); git(work, 'push', '-q', 'origin', 'main');
+  commit(work, 'b'); git(work, 'push', '-q', 'origin', branch);
   return { clone, work };
 }
 
@@ -61,4 +61,12 @@ test('--allow-stale reads the checkout anyway (it then fails on this fixture hav
   const r = spawnSync(process.execPath, [CLERK, 'desk', '--repo', clone, '--allow-stale'], { encoding: 'utf8' });
   assert.notEqual(r.status, 2);
   assert.doesNotMatch(r.stderr, /behind origin\/main/);
+});
+
+test('a programme whose default branch is master is judged against origin/master, not refused for not being main', () => {
+  const { clone, work } = fixture('master');
+  git(clone, 'pull', '-q');
+  assert.equal(checkMainLine(clone), null);
+  commit(work, 'c'); git(work, 'push', '-q', 'origin', 'master');
+  assert.match(checkMainLine(clone), /1 commit behind origin\/master/);
 });
