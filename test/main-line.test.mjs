@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkMainLine, mainLineProblem } from '../lib/adapters/main-line.mjs';
+
+const CLERK = new URL('../bin/clerk.mjs', import.meta.url).pathname;
+const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { cwd, encoding: 'utf8' }).trim();
+const commit = (dir, name) => { writeFileSync(join(dir, name), name); git(dir, 'add', '.'); git(dir, 'commit', '-qm', name); };
+
+// a bare origin with two commits on main, and a clone that stopped at the first
+function fixture() {
+  const root = mkdtempSync(join(tmpdir(), 'mainline-'));
+  const origin = join(root, 'origin.git'), work = join(root, 'work'), clone = join(root, 'clone');
+  git(root, 'init', '-q', '--bare', '-b', 'main', origin);
+  git(root, 'clone', '-q', origin, work);
+  git(work, 'checkout', '-q', '-b', 'main');
+  mkdirSync(join(work, '.srs'));
+  commit(work, '.srs/marker'); git(work, 'push', '-q', 'origin', 'main');
+  git(root, 'clone', '-q', origin, clone);
+  commit(work, 'b'); git(work, 'push', '-q', 'origin', 'main');
+  return { clone, work };
+}
+
+test('a checkout behind origin/main is refused, naming the lag', () => {
+  const p = checkMainLine(fixture().clone);
+  assert.match(p, /1 commit behind origin\/main/);
+  assert.match(p, /--allow-stale/);
+});
+
+test('a checkout on another branch is refused, naming the branch', () => {
+  const { work } = fixture();
+  git(work, 'checkout', '-q', '-b', 'docs/epic-grouping-criteria');
+  assert.match(checkMainLine(work), /branch "docs\/epic-grouping-criteria", not main/);
+});
+
+test('an up-to-date main checkout, and a detached HEAD at main, are fine', () => {
+  const { clone } = fixture();
+  git(clone, 'pull', '-q');
+  assert.equal(checkMainLine(clone), null);
+  git(clone, 'checkout', '-q', '--detach');
+  assert.equal(checkMainLine(clone), null);
+});
+
+test('what git cannot answer is not a problem', () => {
+  assert.equal(checkMainLine(mkdtempSync(join(tmpdir(), 'nogit-'))), null);
+  assert.equal(mainLineProblem({ branch: 'main', behind: null }), null);
+});
+
+test('clerk desk from a stale checkout refuses with exit 2, before reading anything', () => {
+  const { clone } = fixture();
+  const r = spawnSync(process.execPath, [CLERK, 'desk', '--repo', clone], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /1 commit behind origin\/main/);
+});
+
+test('--allow-stale reads the checkout anyway (it then fails on this fixture having no settings, not on staleness)', () => {
+  const { clone } = fixture();
+  const r = spawnSync(process.execPath, [CLERK, 'desk', '--repo', clone, '--allow-stale'], { encoding: 'utf8' });
+  assert.notEqual(r.status, 2);
+  assert.doesNotMatch(r.stderr, /behind origin\/main/);
+});
