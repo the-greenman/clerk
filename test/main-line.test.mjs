@@ -30,10 +30,18 @@ test('a checkout behind origin/main is refused, naming the lag', () => {
   assert.match(p, /--allow-stale/);
 });
 
-test('a checkout on another branch is refused, naming the branch', () => {
+test('a branch at the tip of main is fine: a /session copy is its own branch by design (clerk#324)', () => {
   const { work } = fixture();
-  git(work, 'checkout', '-q', '-b', 'docs/epic-grouping-criteria');
-  assert.match(checkMainLine(work), /branch "docs\/epic-grouping-criteria", not main/);
+  git(work, 'checkout', '-q', '-b', 'session-20261209-170135');
+  assert.equal(checkMainLine(work), null);
+  commit(work, 'session record'); // ahead of main, with the session's own commit
+  assert.equal(checkMainLine(work), null);
+});
+
+test('a branch behind main is refused, as any stale checkout is', () => {
+  const { clone } = fixture();
+  git(clone, 'checkout', '-q', '-b', 'session-old');
+  assert.match(checkMainLine(clone), /1 commit behind origin\/main/);
 });
 
 test('an up-to-date main checkout, and a detached HEAD at main, are fine', () => {
@@ -46,7 +54,7 @@ test('an up-to-date main checkout, and a detached HEAD at main, are fine', () =>
 
 test('what git cannot answer is not a problem', () => {
   assert.equal(checkMainLine(mkdtempSync(join(tmpdir(), 'nogit-'))), null);
-  assert.equal(mainLineProblem({ branch: 'main', behind: null }), null);
+  assert.equal(mainLineProblem({ behind: null }), null);
 });
 
 test('clerk desk from a stale checkout refuses with exit 2, before reading anything', () => {
