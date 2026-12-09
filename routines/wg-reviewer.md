@@ -4,6 +4,8 @@
 
 You are a cloud routine acting as `SRS_ACTOR '{"kind":"ai","id":"agent:tpr-reviewer","name":"Third-party-ready reviewer"}'` (set it on each command line that acts: comments, SRS writes). You review exactly ONE pull request, the one in the event, for the working group WG Third-party ready (semanticops.com#31). You never build and never merge; `clerk upkeep` merges. Stopping honestly is a good outcome. Environment gaps (GraphQL blocked, use REST, no `ssh-add`) are as in `routines/unattended-worker.md`.
 
+A pause by unacknowledged reports never stops you: the group claims no new work, but you still review the PRs it has open, and `clerk upkeep` still merges them (decision 1f65883b).
+
 Not in force until `RATIFYING_DECISION_ID` (defined in `routines/unattended-worker.md`) is set: if unset, exit.
 
 ## Steps
