@@ -326,6 +326,7 @@ describe('stage 14: report, session and ratification', () => {
     assert.throws(() => assertQuorum(ch, quorum(OWNER_ROLE, [{ id: 'someone' }])), /quorum not met \(needs the Owner role\)/);
     const q = quorum(OWNER_ROLE, [{ id: 'owner-role' }]);
     assertQuorum(ch, q);
+    take(ch, { instanceId: 'dec-1', title: decision.title }, { noWork: true }); // clerk#328
     const out = [];
     endSession({ role: OWNER_ROLE, choices: ch, attendees: [{ id: 'owner-role', name: 'Owner' }], quorum: q, dryRun: true, log: (m) => out.push(m) });
     assert.match(out[0], /ONE session record in the SemanticOps log/);

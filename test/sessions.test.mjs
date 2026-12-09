@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as A from '../lib/practice/agenda.mjs';
 import { quorum, quorumText, ROLES, rolesFor } from '../lib/practice/roles.mjs';
 import { groups, TPR as GROUP_MEMBERS } from './groups.fixture.mjs';
-import { take, assertQuorum, summarise, actsInOrder } from '../lib/practice/session.mjs';
+import { take, assertQuorum, summarise, actsInOrder, assertWork, parseWork } from '../lib/practice/session.mjs';
 import { endSession, postComments } from '../lib/adapters/session.mjs';
 
 const owner = { ...ROLES.owner, roleId: 'owner-role', logId: 'L' };
@@ -185,4 +185,22 @@ test('an escalation can be set aside: the pool resolves it, the plan carries set
   const choices = []; take(choices, { instanceId: e.instanceId, title: 'escal222' }, { action: 'setaside' });
   assert.match(summarise(choices, 'S'), /Set aside: escal222/);
   assert.throws(() => assertQuorum(choices, { met: false, needs: 'owner' }), /cannot ratify or set aside/);
+});
+
+test('a session refuses to close with a ratified decision that has neither work nor no-work (clerk#328)', () => {
+  const ch = []; take(ch, { instanceId: 'dddddddd-0', title: 'D' }, { action: 'ratify' });
+  const q = { met: true };
+  assert.throws(() => endSession({ role: owner, choices: ch, attendees: at('owner-role'), quorum: q, repos: ['clerk'], dryRun: true, log: () => {} }), /no-work/);
+  take(ch, { instanceId: 'dddddddd-0', title: 'D' }, { work: 'nowhere: x' });
+  assert.throws(() => endSession({ role: owner, choices: ch, attendees: at('owner-role'), quorum: q, repos: ['clerk'], dryRun: true, log: () => {} }), /governed repo/);
+  take(ch, { instanceId: 'dddddddd-0', title: 'D' }, { work: 'clerk: file it' });
+  const out = []; endSession({ role: owner, choices: ch, attendees: at('owner-role'), quorum: q, repos: ['clerk'], dryRun: true, log: (m) => out.push(m) });
+  assert.match(out.join('\n'), /work: clerk: file it/);
+  take(ch, { instanceId: 'dddddddd-0', title: 'D' }, { noWork: true });
+  assert.match(summarise(ch, 't'), /calls for no work/);
+});
+
+test('parseWork and assertWork (clerk#328)', () => {
+  assert.deepEqual(parseWork('clerk: file it', ['clerk']), { repo: 'clerk', title: 'file it' });
+  assertWork([{ id: 'x', title: 't', action: 'setaside' }, { id: 'y', title: 'u', action: 'consider' }], []); // only ratifying needs work
 });
