@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deskBody as body0 } from '../lib/practice/desk.mjs';
+import { deskBody as body0, heldBecause } from '../lib/practice/desk.mjs';
 const GATES = { auto: 'gate:auto-merge', owner: 'gate:owner-merge' }; // the programme's merge_gate bindings (test/workflow.fixture.json)
 const deskBody = (input) => body0({ gates: GATES, ...input });
 
@@ -176,4 +176,10 @@ test('clerk#319: an unrouted proposal in a group log reaches the owner desk', ()
   const d = { instanceId: 'cccccccc-1', record: { lifecycleState: 'proposed', createdBy: { id: 'claude-code' }, fieldValues: { title: 'Unrouted' } } };
   const g = { title: 'G', members: [{ role: 'steward', actor: 'agent:s' }], log: { memberInstanceIds: [{ instanceId: 'cccccccc-1' }] } };
   assert.match(needsYou(deskBody({ now: NOW, decisions: [d], ownerLog: { memberInstanceIds: [] }, groups: [g] })), /1 proposed decision to ratify:\*\* Unrouted \[cccccccc\]/);
+});
+
+test('a pause by unacknowledged reports does not hold an approved PR; an unreadable one does (decision 1f65883b)', () => {
+  const pr = { mergeStateStatus: 'CLEAN' };
+  assert.doesNotMatch(heldBecause(pr, { pause: 'paused: 2 reports unacknowledged', merged: 0, budget: 9 }), /paused/);
+  assert.match(heldBecause(pr, { pause: 'paused: reports unreadable' }), /group paused/);
 });
