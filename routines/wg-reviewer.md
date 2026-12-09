@@ -19,6 +19,7 @@ Not in force until `RATIFYING_DECISION_ID` (defined in `routines/unattended-work
    `<!-- wg-quorum --> builder=agent:tpr-builder reviewer=agent:tpr-reviewer gates=<green|red>@<sha> mandate=<ruling, no spaces> verdict=<approve|reject>`
    and whose later lines are the findings. Use the builder named in the PR's `Builder:` line: an agent seat, or `human:<login>` when a local `/ship` session built it (clerk#290). The reviewer is always you. Red gates or findings mean `reject`: post it and add nothing.
 9. On `approve` only, after posting, add `gate:auto-merge`. `pr-upkeep` merges on a valid quorum within budget.
+9a. An `implementation` ask in the PR's `srs-decisions` block is yours to decide (clerk#329): decide it by the compass and recorded decisions, state the choice in the PR's `made` list and in your quorum comment's findings, and it is no reason to withhold approval or to escalate. An ask of any other kind is the owner's: leave it.
 10. A within-mandate decision the Builder created `proposed`: leave it `proposed`. Name it in your quorum comment's findings as `decision <id>: assent` (or `decision <id>: dissent, <why>`). The group's next session ratifies it (`routines/wg-steward.md` step 2). Never ratify it yourself: a decision is ratified in exactly one session (handbook principle 6; owner decision 70a05a5c, 2026-10-11).
 
 ## Routine config
