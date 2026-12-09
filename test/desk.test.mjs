@@ -177,3 +177,11 @@ test('clerk#319: an unrouted proposal in a group log reaches the owner desk', ()
   const g = { title: 'G', members: [{ role: 'steward', actor: 'agent:s' }], log: { memberInstanceIds: [{ instanceId: 'cccccccc-1' }] } };
   assert.match(needsYou(deskBody({ now: NOW, decisions: [d], ownerLog: { memberInstanceIds: [] }, groups: [g] })), /1 proposed decision to ratify:\*\* Unrouted \[cccccccc\]/);
 });
+
+test('ratified decisions no issue cites are a Threads row for the agent, never Needs you (clerk#328)', () => {
+  const dec = { instanceId: 'cccccccc-0000', record: { typeName: 'decision', lifecycleState: 'ratified', updatedAt: '2026-12-01T00:00:00Z', fieldValues: { title: 'Tasks live as issues' } } };
+  const body = deskBody({ now: NOW, decisions: [dec], cited: new Set() });
+  assert.doesNotMatch(needsYou(body), /Tasks live as issues/);
+  assert.match(body.split('## Threads')[1], /Ratified, no issue \(1\).*Tasks live as issues \[cccccccc\].*agent/);
+  assert.doesNotMatch(deskBody({ now: NOW, decisions: [dec], cited: new Set(['cccccccc']) }), /Ratified, no issue/);
+});

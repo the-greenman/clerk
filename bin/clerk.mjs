@@ -190,11 +190,13 @@ if (sub) {
     if (argv[0] === 'comment') { postComments({ cli, programme, now, choices, transcript, dryRun, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto }); process.exit(0); } // discussion between sessions: no session record, no quorum
     args('--set-aside').forEach((p) => takeAct(item(pick(p)), { action: 'setaside' }));
     args('--ratify').flatMap((p) => (p === 'all' ? items : [pick(p)])).filter((r) => !choices.some((c) => c.id === r.instanceId)).forEach((r) => takeAct(item(r), { action: items.includes(r) ? 'ratify' : 'accept' })); // an escalation is accepted into the main log, as the TUI's [a]
+    args('--no-work').forEach((p) => { const c = choices.filter((x) => x.id.startsWith(p)); if (c.length !== 1) throw new Error(`--no-work ${p}: no single ratified decision in this session`); take(choices, { instanceId: c[0].id, title: c[0].title }, { noWork: true }); });
+    args('--work').forEach((w) => { const [p, ...t] = w.split('='), c = choices.filter((x) => x.id.startsWith(p)); if (c.length !== 1) throw new Error(`--work ${p}: no single ratified decision in this session`); take(choices, { instanceId: c[0].id, title: c[0].title }, { work: t.join('=') }); });
     args('--consider').forEach((p) => takeAct(item(find(p)), {}));
     const [fs, ts] = [args('--field'), args('--text')];
     args('--edit').forEach((p, i) => { if (!fs[i] || ts[i] === undefined) throw new Error('--edit <id> needs a matching --field and --text'); takeAct(item(find(p)), { edit: { field: fs[i], text: ts[i] } }); });
     if (dryRun) console.log(quorumText(quorumNow()));
-    endSession({ cli, programme, now, role, attendees, convened: 'ad-hoc', quorum: quorumNow(), transcript, dryRun, choices, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto });
+    endSession({ cli, programme, repos: REPOS, ghOwner: GH_OWNER, now, role, attendees, convened: 'ad-hoc', quorum: quorumNow(), transcript, dryRun, choices, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto });
   } catch (e) { die(e.message); }
   process.exit(0);
 }
@@ -311,7 +313,11 @@ async function walk(n) {
           takeAct(ref, { edit: { field: f, text: t } }); console.log('  edited in place at the end of the session (decision stays proposed)'); continue;
         }
         if (dec && n !== 3 && k === 'h') { takeAct(ref, { hold: true, note: await ask('note for later sessions (optional) > ') }); console.log('  held: considered, stays proposed'); break; }
-        if (n === 1 && (k === 'r' || k === 's')) { choice(k === 'r' ? 'ratify' : 'setaside'); console.log('  noted for the session'); break; }
+        if (n === 1 && (k === 'r' || k === 's')) {
+          choice(k === 'r' ? 'ratify' : 'setaside');
+          if (k === 'r') { const w = await ask('work this calls for ("<repo>: <one line>", or "none") > '); takeAct(ref, w.toLowerCase() === 'none' ? { noWork: true } : { work: w }); } // clerk#328
+          console.log('  noted for the session'); break;
+        }
         if (n === 2 && k === 'r') { // receiving needs only the acting role present; the +1 is the mechanical side effect, done now
           takeAct(ref, { action: 'receive', report: true, commentOnly: it.commentOnly });
           if (!it.comment) console.log('  received (no #31 comment to acknowledge)');
@@ -363,6 +369,6 @@ const keep = async () => {
   return (await ask(`type "discard" to drop all ${choices.length} item(s), anything else records them > `)).trim().toLowerCase() !== 'discard';
 };
 if (choices.length && (dryRun || await keep()))
-  endSession({ cli, programme, now, role, attendees, choices, quorum: quorumNow(), transcript, dryRun, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto });
+  endSession({ cli, programme, repos: REPOS, ghOwner: GH_OWNER, now, role, attendees, choices, quorum: quorumNow(), transcript, dryRun, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto });
 else if (choices.length) console.log('Nothing recorded.');
 if (!TTY) process.stdin.destroy(); // piped mode: end the line reader so the process exits

@@ -21,7 +21,6 @@
     "lib/practice/agenda.mjs: checksState",
     "lib/practice/agenda.mjs: escalationScreen",
     "lib/practice/agenda.mjs: fullScreen",
-    "lib/practice/agenda.mjs: fv",
     "lib/practice/agenda.mjs: parseReport",
     "lib/practice/agenda.mjs: reportTitle",
     "lib/practice/agenda.mjs: stalledLines",

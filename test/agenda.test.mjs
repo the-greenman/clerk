@@ -183,3 +183,17 @@ test('clerk#319: a proposed decision in a group log by a non-steward is unrouted
   assert.equal(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z', { groups: [g], mainLog: log() }).errors.length, 2);
   assert.deepEqual(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z').errors, [], 'no routing given: nothing to check');
 });
+
+test('unbuiltDecisions: ratified decisions no issue cites, minutes and no-work excepted (clerk#328)', () => {
+  const dec = (id, state, tags) => ({ instanceId: `${id}-0000-0000`, record: { typeName: 'decision', lifecycleState: state, tags, fieldValues: { title: id } } });
+  const rs = [dec('aaaaaaaa', 'ratified'), dec('bbbbbbbb', 'ratified'), dec('cccccccc', 'ratified'), dec('dddddddd', 'ratified', ['no-work']), dec('eeeeeeee', 'proposed')];
+  const cited = A.citedIdsFrom([
+    { title: 'Do the thing', text: 'Ruling: decision AAAAAAAA' },
+    { title: 'Session 2026-12-01: SemanticOps', text: 'Ratified: x [cccccccc]' }, // minutes do not count
+    { title: 'a comment', text: 'see bbbbbbbb' },
+  ]);
+  assert.equal(A.NO_WORK, 'no-work');
+  assert.deepEqual(A.unbuiltDecisions(rs, cited).map((r) => A.fv(r).title), ['cccccccc']);
+  assert.match(A.checkDecisions(rs, [], '2026-12-09T00:00:00Z', null, cited).warnings[0], /cccccccc.*no issue or PR cites it/);
+  assert.deepEqual(A.checkDecisions(rs, [], '2026-12-09T00:00:00Z').warnings, [], 'no citations read, no check');
+});
