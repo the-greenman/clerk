@@ -23,5 +23,8 @@ export const agents = [
 export const authorisedBy = [...Object.values(TPR).map((a) => auth(a, '834b61fd')), ...Object.values(FX).map((a) => auth(a, 'fx-role'))];
 export const containers = [{ containerId: 'c-tpr', title: 'WG Third-party ready' }, { containerId: 'c-fx', title: 'WG Fixture' }, { containerId: 'c-owner', title: 'SemanticOps decision log' }];
 
-export const groups = groupsFrom(roles, agents, authorisedBy, containers);
+// Both fixture groups are in force: a ratified charter decision and a delegates edge each (clerk#137).
+export const charters = ['WG Third-party ready', 'WG Fixture'].map((t, i) => ({ instanceId: `charter-${i}`, record: { lifecycleState: 'ratified', fieldValues: { title: `Charter: ${t}` } } }));
+export const delegates = [{ sourceId: 'owner-role', targetId: '834b61fd' }, { sourceId: 'owner-role', targetId: 'fx-role' }];
+export const groups = groupsFrom(roles, agents, authorisedBy, containers, [], delegates, charters);
 export const [tprGroup, fxGroup] = groups;
