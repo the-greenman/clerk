@@ -1,7 +1,7 @@
 // The charter planner: pure. A second group's plan, refusals, quorum validation.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { planCharter } from '../lib/practice/charter.mjs';
+import { planCharter, delegationFor } from '../lib/practice/charter.mjs';
 import { groups } from './groups.fixture.mjs';
 
 const opts = { title: 'WG Editor', epic: 'semanticops.com#29', label: 'wg:editor', repos: ['srs-web', 'srs-rust'], budget: 10, cycleClose: '11:30', quorumSeats: ['builder', 'reviewer', 'steward'], requiredSeat: 'reviewer' };
@@ -55,5 +55,21 @@ describe('charter decision status (clerk#130)', () => {
     const d = p.writes.find((w) => w.ref === 'charter' && w.op === 'create');
     assert.equal(d.fieldValues.status, 'proposed');
     assert.ok(!p.ownerSteps.some((s) => /ratified, if/.test(s)));
+  });
+});
+
+describe('chartering completes the group (clerk#137)', () => {
+  test('--domain writes holds-domain from the role to each domain; none given writes none', () => {
+    const rel = (p) => p.writes.filter((w) => w.type === 'com.semanticops.method/holds-domain').map((w) => [w.source, w.target]);
+    assert.deepEqual(rel(plan({ domains: ['d1', 'd2'] })), [['@role', 'd1'], ['@role', 'd2']]);
+    assert.deepEqual(rel(plan()), []);
+    assert.throws(() => plan({ domains: ['d1', 'd1'] }), /distinct/);
+  });
+  test('ratifying a Charter decision yields the delegates edge once, and nothing for any other decision', () => {
+    const gs = [{ title: 'WG Editor', roleId: 'role-ed' }];
+    assert.deepEqual(delegationFor('Charter: WG Editor', gs, 'owner'), { source: 'owner', target: 'role-ed' });
+    assert.equal(delegationFor('Charter: WG Editor', gs, 'owner', [{ sourceId: 'owner', targetId: 'role-ed' }]), null);
+    assert.equal(delegationFor('Charter: WG Other', gs, 'owner'), null);
+    assert.equal(delegationFor('Rule on x', gs, 'owner'), null);
   });
 });

@@ -137,3 +137,8 @@ test('isStaleBranch needs both age and distance', () => {
   assert.equal(isStaleBranch({ lastCommitAt: fresh, behindBy: 43 }, now), false);
   assert.equal(isStaleBranch({ lastCommitAt: old, behindBy: 3 }, now), false);
 });
+
+test('a group not in force is refused: it needs a ratified charter and a delegates edge (clerk#137)', () => {
+  const r = checkClaim({ ...base, issue: { ...issue }, groups: [{ ...fxGroup, inForce: false, delegated: false }] });
+  assert.ok(!r.ok && r.reasons.some((x) => /not in force/.test(x)), JSON.stringify(r.reasons));
+});
