@@ -58,6 +58,7 @@ const TOOLS = {
   'dream-inventory': ['dream/inventory.mjs', 'programme dream, layer 1: catalogue and vignette batches for the workflow, read-only (--out <dir> [--srs P] [--batch N] [--since YYYY-MM-DD])'],
   'dream-apply': ['dream/apply.mjs', 'programme dream, last layer: write kept links, comments and suggested problems as agent:programme-dream (--dir <dir> --container <dream container> [--date D] [--sp N]; never edits or deletes)'],
   'dream-depth': ['dream/depth.mjs', 'depth of context per domain, before and after a dream (read-only JSON; [--srs P])'],
+  story: ['story.mjs', 'vignettes verbatim by conversation: capture, conversation new, list --conversation|--topic, derived <id> (no affirm)'],
   doctor: ['doctor.mjs', 'self-test where it runs: srs CLI, settings, every repo readable, group state, SRS_ACTOR (--json; --post records it on the digest issue)'],
 };
 if (argv[0] === 'help' || argv[0] === '--help') {
