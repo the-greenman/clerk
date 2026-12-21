@@ -50,6 +50,7 @@ const TOOLS = {
   charter: ['charter.mjs', 'charter a working group as draft/proposed records for the owner to ratify (--dry-run prints the plan)'],
   domains: ['domains.mjs', 'every domain\'s focus, boundary and tensions (--json); affirm-tension <id> with both poles; set-axis <domain> <tension> --line N --yang <pole>; unset-axis <axis> (--dry-run)'],
   precedent: ['precedent.mjs', "does the group's own log, or a log of a boundary it narrows from, hold the decision it cites? exit 2 = not covered (<decision id> --group <wg:label|central> [--json])"],
+  'group-provision': ['group-provision.mjs', 'finish a chartered group (in force): its wg: label in each repo, its epic, a standing-job record per seat, and each seat\'s trigger body to create (dry run; --apply; --epic <repo#n> | --create-epic <repo>; --routine-id <seat>=<trig_id> writes the id back)'],
   groups: ['groups.mjs', 'print the working groups chartered in the records (--json)'],
   labels: ['labels.mjs', "every governed repo's labels against the programme's bindings: missing, stale, retired, unknown (--apply; --delete-retired --repo-name <r>; --json)"],
   'fetch-srs': ['fetch-pinned-srs.mjs', 'download the pinned srs CLI; prints SRS_CLI_PATH=...'],
