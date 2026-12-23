@@ -42,7 +42,7 @@ Map each instruction to clerk flags. Ask, rather than guess, when an instruction
 | set aside N | `--set-aside <id>` |
 | hold N (note) | `--consider <id>`; put the note in the session summary through the hold note if available, otherwise as a comment |
 | change N's resolution / why / options / review to "…" | `--edit <id> --field <resolution\|why\|options\|review\|question> --text "…"` (the decision stays proposed; the session considers it) |
-| comment on N: "…" (cite …) | `--comment` in the session via the TUI equivalent, or `clerk comment … --cite …` if it is between sessions |
+| comment on N: "…" | in the session: `--comment-on <id> --comment "…"` (a decision on the agenda or an unreceived report); with a citation, or between sessions: `clerk comment … --cite …` |
 | add attendee X | `--attendee <record id or prefix>` |
 | transcript at <path> | `--transcript <path>` |
 | receive report N | `--receive <report id>`: the session `receives` the run-report record and gives the thumbs-up on its report comment; needs no quorum. A report that is a comment only has the id `comment:<comment id>` |

@@ -110,7 +110,7 @@ const sub = argv[0] === 'session' || argv[0] === 'comment';
 const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
 const args = (n) => argv.flatMap((v, i) => (v === n ? [argv[i + 1]] : []));
 const die = (m) => { console.error('clerk: ' + m); process.exit(1); };
-const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--receive <report id>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
+const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--receive <report id>]... [--comment-on <id> --comment <text>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
 if (!arg('--as')) die(USAGE);
 const repo = resolve(arg('--repo') ?? die('--repo is required'));
 if (argv[0] !== 'comment' && !argv.includes('--allow-stale')) { const { checkMainLine } = await import('../lib/adapters/main-line.mjs'); const stale = checkMainLine(repo); if (stale) { console.error('clerk: ' + stale); process.exit(2); } } // agenda and session read the working tree (clerk#318)
@@ -195,18 +195,23 @@ if (sub) {
     args('--set-aside').forEach((p) => takeAct(item(pick(p)), { action: 'setaside' }));
     args('--ratify').flatMap((p) => (p === 'all' ? items : [pick(p)])).filter((r) => !choices.some((c) => c.id === r.instanceId)).forEach((r) => takeAct(item(r), { action: items.includes(r) ? 'ratify' : 'accept' })); // an escalation is accepted into the main log, as the TUI's [a]
     args('--consider').forEach((p) => takeAct(item(find(p)), {}));
-    const acks = []; // --receive: the TUI's [r]eceive on a report. No quorum; the report issue is acknowledged after the session is recorded.
-    if (args('--receive').length) {
-      if (!isOwner) throw new Error('--receive is the owner\'s act');
+    // Reports, as the TUI's Reports section: --receive receives one (no quorum; its report comment is acknowledged after the
+    // session is recorded), --comment-on <id> --comment <text> comments on a decision of the agenda or on an unreceived report.
+    const acks = []; let rp;
+    const reportPool = () => { if (rp) return rp; if (!isOwner) throw new Error('reports are the owner\'s to receive and answer');
       let rc = { reports: [], acked: new Set() };
       try { rc = loadReportComments(REPORT_ISSUE, GH_OWNER); } catch { console.log('Report issue unread: reports are received in the record only, not acknowledged there.'); }
-      const unreceived = A.sessionReportItems(runReports, receivedIds, rc.reports, rc.acked);
-      for (const p of args('--receive')) {
-        const it = A.pickOne(unreceived, p, 'unreceived report');
-        takeAct({ instanceId: it.instanceId, title: A.reportTitle(it) }, { action: 'receive', report: true, commentOnly: it.commentOnly });
-        if (it.comment && !rc.acked.has(it.comment.id)) acks.push(it.comment.id);
-      }
+      return (rp = { acked: rc.acked, items: A.sessionReportItems(runReports, receivedIds, rc.reports, rc.acked) }); };
+    const reportRef = (it) => ({ instanceId: it.instanceId, title: A.reportTitle(it) });
+    for (const p of args('--receive')) {
+      const it = A.pickOne(reportPool().items, p, 'unreceived report');
+      takeAct(reportRef(it), { action: 'receive', report: true, commentOnly: it.commentOnly });
+      if (it.comment && !reportPool().acked.has(it.comment.id)) acks.push(it.comment.id);
     }
+    const cts = args('--comment');
+    args('--comment-on').forEach((p, i) => { if (!cts[i]) throw new Error('--comment-on <id> needs a matching --comment <text>');
+      if (pool.some((r) => r.instanceId.startsWith(p))) return takeAct(item(find(p)), { comment: { text: cts[i] } });
+      takeAct(reportRef(A.pickOne(reportPool().items.filter((it) => it.recordId), p, 'decision on the agenda or unreceived report')), { report: true, comment: { text: cts[i] } }); });
     const [fs, ts] = [args('--field'), args('--text')];
     args('--edit').forEach((p, i) => { if (!fs[i] || ts[i] === undefined) throw new Error('--edit <id> needs a matching --field and --text'); takeAct(item(find(p)), { edit: { field: fs[i], text: ts[i] } }); });
     if (dryRun) console.log(quorumText(quorumNow()));
