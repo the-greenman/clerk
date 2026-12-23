@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deskBody as body0 } from '../lib/practice/desk.mjs';
+import { deskBody as body0, postGuard, guardWarning } from '../lib/practice/desk.mjs';
 const GATES = { auto: 'gate:auto-merge', owner: 'gate:owner-merge' }; // the programme's merge_gate bindings (test/workflow.fixture.json)
 const deskBody = (input) => body0({ gates: GATES, ...input });
 
@@ -176,4 +176,17 @@ test('clerk#319: an unrouted proposal in a group log reaches the owner desk', ()
   const d = { instanceId: 'cccccccc-1', record: { lifecycleState: 'proposed', createdBy: { id: 'claude-code' }, fieldValues: { title: 'Unrouted' } } };
   const g = { title: 'G', members: [{ role: 'steward', actor: 'agent:s' }], log: { memberInstanceIds: [{ instanceId: 'cccccccc-1' }] } };
   assert.match(needsYou(deskBody({ now: NOW, decisions: [d], ownerLog: { memberInstanceIds: [] }, groups: [g] })), /1 proposed decision to ratify:\*\* Unrouted \[cccccccc\]/);
+});
+
+test('postGuard refuses a desk built from rate-limited or mostly failed reads', () => {
+  assert.equal(postGuard({ attempted: 20, failed: 0, rateLimited: 0 }), null);
+  assert.equal(postGuard({ attempted: 20, failed: 10, rateLimited: 0 }), null); // exactly half is not more than half
+  assert.match(postGuard({ attempted: 20, failed: 11, rateLimited: 0 }), /11 of 20 reads failed/);
+  assert.match(postGuard({ attempted: 20, failed: 1, rateLimited: 1 }), /rate limit/);
+  assert.match(postGuard({ attempted: 9, failed: 9, rateLimited: 9 }), /rate limit/);
+  assert.equal(postGuard(undefined), null);
+});
+
+test('guardWarning heads a dry-run desk with why it would not be posted', () => {
+  assert.match(guardWarning('9 of 9 reads failed'), /^> \*\*Not posted, unreliable:\*\* 9 of 9 reads failed\./);
 });
