@@ -91,11 +91,12 @@ if (TOOLS[argv[0]] || argv[0] === 'desk') {
         process.exit(0);
       }
       const { gatherDesk, findDeskIssue, postDesk } = await import('../lib/adapters/desk.mjs');
-      const { deskBody } = await import('../lib/practice/desk.mjs');
+      const { deskBody, postGuard, guardWarning } = await import('../lib/practice/desk.mjs');
       const post = argv.includes('--post'), dry = argv.includes('--dry-run');
       let issue;
       if (post) { const { loadSettings, issueRef } = await import('../lib/adapters/settings.mjs'); const st = loadSettings(repo); issue = { owner: st.githubOwner, repo: issueRef(st.digestIssue, st.githubOwner).repo }; issue.n = findDeskIssue(issue.owner, issue.repo).number; }
-      const body = deskBody(await gatherDesk(repo));
+      const input = await gatherDesk(repo), why = postGuard(input.reads), body = (why ? guardWarning(why) : '') + deskBody(input);
+      if (post && why && !dry) { console.error(`clerk desk: not posting: ${why}`); process.exit(1); }
       if (!post) console.log(body);
       else if (dry) console.log(`[dry run] would rewrite the body of ${issue.owner}/${issue.repo}#${issue.n} with:\n\n${body}`);
       else { postDesk(issue.owner, issue.repo, issue.n, body); console.log(`rewrote ${issue.owner}/${issue.repo}#${issue.n}`); }
