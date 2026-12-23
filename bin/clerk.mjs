@@ -15,7 +15,7 @@ import { loadSettings, issueRef, programmeRepo } from '../lib/adapters/settings.
 import { authorise, quorum, quorumText, rolesFor } from '../lib/practice/roles.mjs';
 import { loadGroups } from '../lib/adapters/groups.mjs';
 import { mergePR } from '../lib/adapters/github.mjs';
-import { loadAgendaContext, loadOwnerAsks, loadReportComments, groupQueue, loadStalled } from '../lib/adapters/agenda.mjs';
+import { loadAgendaContext, loadOwnerAsks, cachedOwnerAsks, saveOwnerAsks, loadReportComments, groupQueue, loadStalled } from '../lib/adapters/agenda.mjs';
 import { agendaSections, agendaData, askLines } from '../lib/practice/session-agenda.mjs';
 import { loadWorkflow } from '../lib/adapters/workflow.mjs';
 
@@ -223,8 +223,11 @@ let reportsNote = null;
 const { reports, acked } = (() => { if (!isOwner) return { reports: [], acked: new Set() };
   try { return loadReportComments(REPORT_ISSUE, GH_OWNER); } catch (e) { reportsNote = `Reports unread: ${(e.message.split('\n').find((l) => /rate limit|HTTP|gh:/.test(l)) ?? e.message.split('\n')[0]).replace(/^gh: /, '').split('. ')[0]}.`; return { reports: [], acked: new Set() }; } })();
 // The owner's asks on GitHub (owner-merge PRs, needs-input issues): read with --scan, and for `agenda --json` alone they are the only scan.
-const asks = isOwner && scan ? loadOwnerAsks(GH_OWNER, REPOS, W) : { prs: [], questions: [], unread: [] };
-const asksNote = asks.unread.length ? `Merges and questions unread in: ${asks.unread.join(', ')}.` : null;
+// --cached takes them as last read (this command's last scan or clerk serve's desk snapshot, whichever is newer): no GitHub call.
+const cached = !scan && argv.includes('--cached');
+const asks = { prs: [], questions: [], unread: [], at: null, ...(!isOwner ? null : scan ? loadOwnerAsks(GH_OWNER, REPOS, W) : cached ? cachedOwnerAsks() : null) };
+if (isOwner && scan) saveOwnerAsks(asks);
+const asksNote = asks.unread.length ? `Merges and questions unread in: ${asks.unread.join(', ')}.` : cached && !asks.at ? 'Merges and questions: nothing read yet. Run with --scan, or start clerk serve.' : null;
 const jsonAgenda = argv[0] === 'agenda' && argv.includes('--json'), wide = scan && !jsonAgenda; // group state, queues and stalled work are not part of the agenda as data
 
 // Order follows a meeting: decisions since the last session, reports, decisions for this session, merges.
@@ -242,7 +245,7 @@ const isDec = (n) => n === 1 || n === 3 || n === 4; // record-backed items (3 = 
 const doneCount = (n) => (n === 5 ? doneIds[5].size : sections[n].items.filter((it) => choices.some((c) => c.id === it.instanceId && (n !== 2 || c.action === 'receive'))).length);
 const agenda = () => { header(); show(A.agendaLines({ done: { 1: doneCount(1), 2: doneCount(2), 3: doneCount(3), 4: doneCount(4), 5: doneCount(5) }, tally: A.tallyLine(choices, acted),
   stalled, ratify: sections[1].items, reports: sections[2].items, exercises: sections[3].items, decide: sections[4].items, merge: sections[5].items,
-  status: [...(reportsNote ? [reportsNote] : []), ...(asksNote ? [asksNote] : []), ...askLines(sections, now.toISOString()), ...(isOwner && !scan ? ['Not scanned: merges, questions (needs-input), group state and queues, stalled branches. Run with --scan to read them from GitHub (the desk has them too).'] : groupLogs.filter(() => isOwner).flatMap((gr) => { const g = gstate[gr.title], n = next[gr.title]; return [A.statusLine(gr.title, g.pause, g.merged, g.budget), ...(n && A.isDry(n.ready.length, n.budget) ? [A.forecast(n.ready.length, n.budget)] : [])]; }))] })); };
+  status: [...(reportsNote ? [reportsNote] : []), ...(asksNote ? [asksNote] : []), ...askLines(sections, now.toISOString()), ...(asks.at && !scan ? [`Merges and questions as read ${asks.at.slice(0, 16).replace('T', ' ')} UTC (--scan reads them now).`] : []), ...(isOwner && !scan ? ['Not scanned: merges, questions (needs-input), group state and queues, stalled branches. Run with --scan to read them from GitHub (the desk has them too).'] : groupLogs.filter(() => isOwner).flatMap((gr) => { const g = gstate[gr.title], n = next[gr.title]; return [A.statusLine(gr.title, g.pause, g.merged, g.budget), ...(n && A.isDry(n.ready.length, n.budget) ? [A.forecast(n.ready.length, n.budget)] : [])]; }))] })); };
 
 const choices = [];
 const keys = {
@@ -255,7 +258,7 @@ const keys = {
 
 if (argv[0] === 'agenda') { // read-only: the whole agenda with each item's essentials; no acts
   if (argv.includes('--json')) { // the agenda as data for clients: the same sections, each item with its origin, discussion and acts
-    const out = JSON.stringify({ role: arg('--as'), at: now.toISOString(), quorum: { met: quorumNow().met, text: quorumText(quorumNow()) }, notes: [reportsNote, asksNote].filter(Boolean), scanned: scan, sections: agendaData(sections, ctx) }) + '\n';
+    const out = JSON.stringify({ role: arg('--as'), at: now.toISOString(), quorum: { met: quorumNow().met, text: quorumText(quorumNow()) }, notes: [reportsNote, asksNote].filter(Boolean), scanned: scan, asks: { from: scan ? 'live' : asks.at ? 'cached' : null, at: asks.at }, sections: agendaData(sections, ctx) }) + '\n';
     await new Promise((done) => process.stdout.write(out, done)); // exit only once stdout has drained
     process.exit(0);
   }

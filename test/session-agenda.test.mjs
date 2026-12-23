@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaSections, agendaData, askLines, ACTS } from '../lib/practice/session-agenda.mjs';
+import { agendaSections, agendaData, askLines, asksFromDesk, ACTS } from '../lib/practice/session-agenda.mjs';
 
 const rec = (id, f = {}, extra = {}) => ({ instanceId: id, record: { fieldValues: { title: 'T ' + id, ...f }, lifecycleState: 'proposed', ...extra } });
 const log = (...ids) => ({ memberInstanceIds: ids.map((instanceId) => ({ instanceId })) });
@@ -56,4 +56,15 @@ test('asks that are not records: the owner\'s merges, ready or held, and the que
   assert.deepEqual(askLines(s, '2026-12-11T00:00:00Z'), ['Your merges that cannot merge yet: 2', '  r#2 blocked: a required check or review is missing: PR 2', '  r#4 still a draft: PR 4',
     'Questions waiting on you (needs-input), oldest first: 2', '  r#3 (40 days): Older', '  r#9 (10 days): Newer']);
   assert.deepEqual(agendaSections(ctx, { isOwner: false, questions })[6].items, []); // questions and reports are the owner's
+});
+
+test('asks from the desk snapshot: only owner-merge PRs, in the shape the sections take', () => {
+  const desk = { now: '2026-12-23T10:00:00Z', gates: { owner: 'gate:owner-merge', auto: 'gate:auto-merge' }, needsInput: [{ ref: 'r#3', title: 'Older', url: 'q3', createdAt: '2026-11-01T00:00:00Z' }],
+    prs: [{ repo: 'r', number: 1, title: 'Mine', url: 'u1', draft: false, labels: ['gate:owner-merge'], mergeState: 'CLEAN', checks: 'green', body: 'Decision asked: go?', updatedAt: 'x' },
+      { repo: 'r', number: 2, title: 'Held', url: 'u2', draft: false, labels: ['gate:owner-merge'], mergeState: 'DIRTY', checks: 'failing', body: '' },
+      { repo: 'r', number: 5, title: 'Not mine', url: 'u5', draft: false, labels: ['gate:auto-merge'], mergeState: 'CLEAN', checks: 'green', body: '' }] };
+  const asks = asksFromDesk(desk), data = agendaData(agendaSections(ctx, { isOwner: true, ownerMerge: desk.gates.owner, ...asks }), ctx);
+  assert.equal(asks.at, desk.now);
+  assert.deepEqual(data[4].items.map((i) => [i.id, i.kind, i.checks, i.heldBecause, i.asked]), [['r#1', 'merge', 'green', null, 'go?'], ['r#2', 'merge-held', 'failing', 'has merge conflicts', null]]);
+  assert.deepEqual(data[5].items.map((i) => [i.id, i.createdAt]), [['r#3', '2026-11-01T00:00:00Z']]);
 });
