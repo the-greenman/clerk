@@ -6,17 +6,17 @@ import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { OWNER_LOG } from '../lib/practice/roles.mjs';
 import { srsCli, srs, gh, groupState, openUrl } from '../lib/adapters/cli.mjs';
 import * as A from '../lib/practice/agenda.mjs';
 import * as D from '../lib/practice/discussion.mjs';
 import { stamp, take, FIELDS, EX_FIELDS, needsTranscript } from '../lib/practice/session.mjs';
 import { endSession, postComments } from '../lib/adapters/session.mjs';
 import { loadSettings, issueRef, programmeRepo } from '../lib/adapters/settings.mjs';
-import { authorise, resolveContext, quorum, quorumText, rolesFor } from '../lib/practice/roles.mjs';
+import { authorise, quorum, quorumText, rolesFor } from '../lib/practice/roles.mjs';
 import { loadGroups } from '../lib/adapters/groups.mjs';
 import { openPRsLabelled, mergePR } from '../lib/adapters/github.mjs';
-import { loadReports, loadReportComments, groupQueue, loadStalled } from '../lib/adapters/agenda.mjs';
+import { loadAgendaContext, loadReportComments, groupQueue, loadStalled } from '../lib/adapters/agenda.mjs';
+import { agendaSections, agendaData } from '../lib/practice/session-agenda.mjs';
 import { loadWorkflow } from '../lib/adapters/workflow.mjs';
 
 const argv = process.argv.slice(2);
@@ -110,7 +110,7 @@ const sub = argv[0] === 'session' || argv[0] === 'comment';
 const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
 const args = (n) => argv.flatMap((v, i) => (v === n ? [argv[i + 1]] : []));
 const die = (m) => { console.error('clerk: ' + m); process.exit(1); };
-const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--receive <report id>]... [--comment-on <id> --comment <text>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
+const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk agenda --repo <path> --as <role> [--json]   the whole agenda, read-only\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--receive <report id>]... [--comment-on <id> --comment <text>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
 if (!arg('--as')) die(USAGE);
 const repo = resolve(arg('--repo') ?? die('--repo is required'));
 if (argv[0] !== 'comment' && !argv.includes('--allow-stale')) { const { checkMainLine } = await import('../lib/adapters/main-line.mjs'); const stale = checkMainLine(repo); if (stale) { console.error('clerk: ' + stale); process.exit(2); } } // agenda and session read the working tree (clerk#318)
@@ -130,20 +130,8 @@ const GH_OWNER = settings.githubOwner;
 const REPORT_ISSUE = issueRef(settings.reportIssue, GH_OWNER).path;
 const programme = programmeRepo(repo);
 const S = (a, i) => srs(cli, repo, a, i);
-const listed = S(['record', 'list', '--type', 'governance/decision']);
-const records = listed.records ?? listed.instances;
-const containers = S(['container', 'list']).containers;
-const getLog = (id) => S(['container', 'get', id]).container;
-const ownerLog = getLog(containers.find((c) => c.title === OWNER_LOG).containerId);
-const rolesList = S(['record', 'list', '--type', 'governance/role']);
-const agentsList = S(['record', 'list', '--type', 'com.mudemocracy.stewardship/agent']);
-const people = [...(rolesList.records ?? rolesList.instances), ...(agentsList.records ?? agentsList.instances)]
-  .map((r) => ({ id: r.instanceId, name: r.record.fieldValues?.title ?? r.instanceId }));
-const role = resolveContext(roleCfg, rolesList.records ?? rolesList.instances, containers);
-const mainLog = getLog(role.logId);
-const groupLogs = groups.map((g) => ({ ...g, log: getLog(g.logId) })); // each chartered group's own decision log
-// Parent contexts: the SemanticOps log is the parent of every group log; the owner's log has none.
-const parentLogs = role.logId === ownerLog.containerId ? [] : [ownerLog];
+const ctx = loadAgendaContext(S, groups, roleCfg, isOwner);
+const { records, people, role, mainLog, groupLogs, parentLogs, consideredRels, sessionRecs, receivedIds, runReports, exerciseRecs, derivedRels, commentRecs, commentRels } = ctx;
 const selfId = role.agentId ?? role.roleId; // a group role attends as its own agent record, so quorum counts distinct members
 const attendees = [people.find((p) => p.id === selfId) ?? { id: selfId, name: arg('--as') }];
 const addAttendee = (idOrPrefix) => {
@@ -152,23 +140,6 @@ const addAttendee = (idOrPrefix) => {
   if (!attendees.some((a) => a.id === m[0].id)) attendees.push(m[0]);
 };
 const now = new Date();
-// Earlier sessions that took each decision up (`considers`); tolerant of a repository without the relation type.
-let consideredRels = [], sessionRecs = [];
-try {
-  consideredRels = S(['relation', 'list', '--type', 'com.semanticops.programme/considers']).relations ?? [];
-  const sl = S(['record', 'list', '--type', 'com.semanticops.programme/session']); sessionRecs = sl.records ?? sl.instances ?? [];
-} catch { /* no considers type yet: no history */ }
-const { receivedIds, runReports } = isOwner ? loadReports(S, groupLogs) : { receivedIds: new Set(), runReports: [] }; // owner-only Reports section
-let exerciseRecs = [], derivedRels = [];
-try { // exercises and the proposals they fed; tolerant of a repository without them
-  const el = S(['record', 'list', '--type', A.EXERCISE_TYPE]); exerciseRecs = el.records ?? el.instances ?? [];
-  derivedRels = S(['relation', 'list', '--type', 'derived-from']).relations ?? [];
-} catch { /* no exercises */ }
-let commentRecs = [], commentRels = [];
-try { // the comments package may be absent: no discussion
-  const cl = S(['record', 'list', '--type', D.COMMENT_TYPE]); commentRecs = cl.records ?? cl.instances ?? [];
-  commentRels = S(['relation', 'list', '--type', D.COMMENTS_ON]).relations ?? [];
-} catch { /* no discussion */ }
 const threadOf = (r) => D.thread(r.instanceId, commentRels, commentRecs);
 const history = (r) => A.consideredIn(r.instanceId, consideredRels, sessionRecs);
 const quorumNow = () => quorum(role, attendees, groups);
@@ -179,11 +150,11 @@ if (sub) {
   try {
     args('--attendee').forEach(addAttendee);
     if ((args('--ratify').length || args('--set-aside').length) && !quorumNow().met) throw new Error(`${quorumText(quorumNow())}: --ratify/--set-aside refused; --consider and --edit are still allowed`);
-    const items = A.ratifyItems(records, mainLog, parentLogs);
-    const pool = [...items, ...(isOwner ? [...groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))), ...A.unroutedItems(records, groupLogs, mainLog)] : [])];
+    const base = agendaSections(ctx, { isOwner }); // the same sections as the terminal's, without the GitHub reads
+    const items = base[1].items, pool = [...items, ...base[4].items], exercises = base[3].items;
     const pick = (p) => A.pickOne(pool, p, 'proposed decision'); // --ratify/--set-aside reach escalations too (clerk#132)
-    const find = (p) => A.pickOne(pool, p);
-    const item = (r) => ({ instanceId: r.instanceId, title: A.fv(r).title });
+    const find = (p) => A.pickOne([...pool, ...exercises], p); // what can be taken up, edited or commented on: decisions and exercises
+    const item = (r) => ({ instanceId: r.instanceId, title: A.fv(r).title, ...(exercises.includes(r) ? { exercise: true } : {}) });
     const choices = [];
     const takeAct = (it, patch) => take(choices, it, { ...patch, act: { at: new Date().toISOString() } }); // non-interactive: time only, no agenda position
     const transcript = arg('--transcript') && resolve(arg('--transcript'));
@@ -210,7 +181,7 @@ if (sub) {
     }
     const cts = args('--comment');
     args('--comment-on').forEach((p, i) => { if (!cts[i]) throw new Error('--comment-on <id> needs a matching --comment <text>');
-      if (pool.some((r) => r.instanceId.startsWith(p))) return takeAct(item(find(p)), { comment: { text: cts[i] } });
+      if ([...pool, ...exercises].some((r) => r.instanceId.startsWith(p))) return takeAct(item(find(p)), { comment: { text: cts[i] } });
       takeAct(reportRef(A.pickOne(reportPool().items.filter((it) => it.recordId), p, 'decision on the agenda or unreceived report')), { report: true, comment: { text: cts[i] } }); });
     const [fs, ts] = [args('--field'), args('--text')];
     args('--edit').forEach((p, i) => { if (!fs[i] || ts[i] === undefined) throw new Error('--edit <id> needs a matching --field and --text'); takeAct(item(find(p)), { edit: { field: fs[i], text: ts[i] } }); });
@@ -254,13 +225,7 @@ const { reports, acked } = (() => { if (!isOwner) return { reports: [], acked: n
 const prs = !isOwner || !scan ? [] : REPOS.flatMap((r) => { try { return openPRsLabelled(GH_OWNER, r, W.gates.owner); } catch (e) { console.error(`Merges: ${r} unreadable (${e.message.split('\n')[0]})`); return []; } });
 
 // Order follows a meeting: decisions since the last session, reports, decisions for this session, merges.
-const sections = {
-  1: { name: 'Decisions since the last session', items: A.ratifyItems(records, mainLog, parentLogs) },
-  2: { name: 'Reports', items: isOwner ? A.sessionReportItems(runReports, receivedIds, reports, acked) : [] },
-  3: { name: 'Exercises', items: A.exerciseItems(exerciseRecs, mainLog) },
-  4: { name: 'Decisions for this session', items: isOwner ? [...groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))), ...A.unroutedItems(records, groupLogs, mainLog)] : [] },
-  5: { name: 'Merges', items: A.mergeItems(prs, W.gates.owner) },
-};
+const sections = agendaSections(ctx, { reports, acked, prs, ownerMerge: W.gates.owner, isOwner });
 // Next: the queue behind each group, live via gh REST (owner only; tolerant of failure). State: its pause, merged and budget.
 const next = {}, gstate = {};
 for (const gr of isOwner && scan ? groupLogs : []) {
@@ -286,6 +251,11 @@ const keys = {
 };
 
 if (argv[0] === 'agenda') { // read-only: the whole agenda with each item's essentials; no acts
+  if (argv.includes('--json')) { // the agenda as data for clients: the same sections, each item with its origin, discussion and acts
+    const out = JSON.stringify({ role: arg('--as'), at: now.toISOString(), quorum: { met: quorumNow().met, text: quorumText(quorumNow()) }, notes: reportsNote ? [reportsNote] : [], scanned: scan, sections: agendaData(sections, ctx) }) + '\n';
+    await new Promise((done) => process.stdout.write(out, done)); // exit only once stdout has drained
+    process.exit(0);
+  }
   agenda();
   for (const n of [1, 2, 3, 4, 5]) for (const [i, it] of sections[n].items.entries()) show([`${sections[n].name} ${i + 1}/${sections[n].items.length}`, ...keys[n].screen(it)]);
   process.exit(0);
