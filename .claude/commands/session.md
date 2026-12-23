@@ -45,7 +45,7 @@ Map each instruction to clerk flags. Ask, rather than guess, when an instruction
 | comment on N: "…" (cite …) | `--comment` in the session via the TUI equivalent, or `clerk comment … --cite …` if it is between sessions |
 | add attendee X | `--attendee <record id or prefix>` |
 | transcript at <path> | `--transcript <path>` |
-| acknowledge the report | `gh api repos/the-greenman/semanticops.com/issues/comments/<id>/reactions -f content=+1` |
+| receive report N | `--receive <report id>`: the session `receives` the run-report record and gives the thumbs-up on its report comment; needs no quorum. A report that is a comment only (no record) still takes the `gh api …/reactions -f content=+1` call |
 | merge PR … | `gh api -X PUT repos/the-greenman/<repo>/pulls/<n>/merge -f merge_method=merge` (REST; works locally and in the cloud), only when the owner names it |
 
 Before writing, read the plan back with `--dry-run`:

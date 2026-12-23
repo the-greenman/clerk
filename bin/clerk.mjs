@@ -110,7 +110,7 @@ const sub = argv[0] === 'session' || argv[0] === 'comment';
 const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
 const args = (n) => argv.flatMap((v, i) => (v === n ? [argv[i + 1]] : []));
 const die = (m) => { console.error('clerk: ' + m); process.exit(1); };
-const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
+const USAGE = 'usage: clerk [session] --repo <srs-programme path> --as <role> [--dry-run] [--scan]\n  clerk session ... [--attendee <record-id>]... [--ratify <id|all>]... [--set-aside <id>]... [--consider <id>]... [--receive <report id>]... [--transcript <file>]\n                   clerk comment --repo <path> --as <role> --on <id> --text <text> [--reply-to <commentId>] [--cite <docId|url|transcript>] [--role-of-cite quoted-from|evidence]\n                   [--edit <id> --field <resolution|why|options|review|question> --text <text>]...  (--ratify/--set-aside need the context\'s quorum)';
 if (!arg('--as')) die(USAGE);
 const repo = resolve(arg('--repo') ?? die('--repo is required'));
 if (argv[0] !== 'comment' && !argv.includes('--allow-stale')) { const { checkMainLine } = await import('../lib/adapters/main-line.mjs'); const stale = checkMainLine(repo); if (stale) { console.error('clerk: ' + stale); process.exit(2); } } // agenda and session read the working tree (clerk#318)
@@ -173,6 +173,7 @@ const threadOf = (r) => D.thread(r.instanceId, commentRels, commentRecs);
 const history = (r) => A.consideredIn(r.instanceId, consideredRels, sessionRecs);
 const quorumNow = () => quorum(role, attendees, groups);
 
+const plusOne = (id) => { if (!dryRun) gh(['api', '-X', 'POST', `repos/${REPORT_ISSUE.split('/issues')[0]}/issues/comments/${id}/reactions`, '-f', 'content=+1']); };
 // Non-interactive: the same endSession the TUI ends with.
 if (sub) {
   try {
@@ -194,10 +195,23 @@ if (sub) {
     args('--set-aside').forEach((p) => takeAct(item(pick(p)), { action: 'setaside' }));
     args('--ratify').flatMap((p) => (p === 'all' ? items : [pick(p)])).filter((r) => !choices.some((c) => c.id === r.instanceId)).forEach((r) => takeAct(item(r), { action: items.includes(r) ? 'ratify' : 'accept' })); // an escalation is accepted into the main log, as the TUI's [a]
     args('--consider').forEach((p) => takeAct(item(find(p)), {}));
+    const acks = []; // --receive: the TUI's [r]eceive on a report. No quorum; the report issue is acknowledged after the session is recorded.
+    if (args('--receive').length) {
+      if (!isOwner) throw new Error('--receive is the owner\'s act');
+      let rc = { reports: [], acked: new Set() };
+      try { rc = loadReportComments(REPORT_ISSUE, GH_OWNER); } catch { console.log('Report issue unread: reports are received in the record only, not acknowledged there.'); }
+      const unreceived = A.sessionReportItems(runReports, receivedIds, rc.reports, rc.acked);
+      for (const p of args('--receive')) {
+        const it = A.pickOne(unreceived, p, 'unreceived report');
+        takeAct({ instanceId: it.instanceId, title: A.reportTitle(it) }, { action: 'receive', report: true, commentOnly: it.commentOnly });
+        if (it.comment && !rc.acked.has(it.comment.id)) acks.push(it.comment.id);
+      }
+    }
     const [fs, ts] = [args('--field'), args('--text')];
     args('--edit').forEach((p, i) => { if (!fs[i] || ts[i] === undefined) throw new Error('--edit <id> needs a matching --field and --text'); takeAct(item(find(p)), { edit: { field: fs[i], text: ts[i] } }); });
     if (dryRun) console.log(quorumText(quorumNow()));
     endSession({ cli, programme, now, role, attendees, convened: 'ad-hoc', quorum: quorumNow(), transcript, dryRun, choices, clerkedBy: arg('--clerked-by'), autoMerge: W.gates.auto });
+    for (const id of new Set(acks)) { plusOne(id); console.log(`${dryRun ? '[dry run] would acknowledge' : 'acknowledged'} report comment ${id} on the report issue, so the group keeps running`); }
   } catch (e) { die(e.message); }
   process.exit(0);
 }
@@ -237,7 +251,7 @@ const prs = !isOwner || !scan ? [] : REPOS.flatMap((r) => { try { return openPRs
 // Order follows a meeting: decisions since the last session, reports, decisions for this session, merges.
 const sections = {
   1: { name: 'Decisions since the last session', items: A.ratifyItems(records, mainLog, parentLogs) },
-  2: { name: 'Reports', items: isOwner ? runReports.flatMap((rr, i) => A.reportItems(rr.records, receivedIds, reports.filter((c) => runReports.some((x) => x.label === A.reportGroup(c)) ? A.reportGroup(c) === rr.label : !i), acked, rr.group)) : [] }, // one report issue per programme: a comment goes to the group its marker tags, else (untagged or unknown tag) to the first group, as on the desk
+  2: { name: 'Reports', items: isOwner ? A.sessionReportItems(runReports, receivedIds, reports, acked) : [] },
   3: { name: 'Exercises', items: A.exerciseItems(exerciseRecs, mainLog) },
   4: { name: 'Decisions for this session', items: isOwner ? [...groupLogs.flatMap((g) => A.escalationItems(records, g.log, mainLog, A.stewardsOf(g))), ...A.unroutedItems(records, groupLogs, mainLog)] : [] },
   5: { name: 'Merges', items: A.mergeItems(prs, W.gates.owner) },
@@ -258,7 +272,6 @@ const agenda = () => { header(); show(A.agendaLines({ done: { 1: doneCount(1), 2
   status: [...(reportsNote ? [reportsNote] : []), ...(isOwner && !scan ? ['Not scanned: merges, group state and queues, stalled branches. Run with --scan to read them from GitHub (the desk has them too).'] : groupLogs.filter(() => isOwner).flatMap((gr) => { const g = gstate[gr.title], n = next[gr.title]; return [A.statusLine(gr.title, g.pause, g.merged, g.budget), ...(n && A.isDry(n.ready.length, n.budget) ? [A.forecast(n.ready.length, n.budget)] : [])]; }))] })); };
 
 const choices = [];
-const plusOne = (id) => { if (!dryRun) gh(['api', '-X', 'POST', `repos/${REPORT_ISSUE.split('/issues')[0]}/issues/comments/${id}/reactions`, '-f', 'content=+1']); };
 const keys = {
   1: { prompt: '[r]atify [s]et aside [c]omment [v]iew discussion [e]dit [h]old [o]pen full [n]ext [q]uit > ', screen: (r) => A.decisionScreen(r, history(r), D.discussionLines(threadOf(r))) },
   2: { prompt: '[r]eceive [c]omment [o]pen [n]ext [q]uit > ', screen: (it) => A.reportScreen(it, { pause: gstate[it.group]?.pause, waiting: sections[4].items.length, exercises: sections[3].items.length, next: next[it.group] }) },
