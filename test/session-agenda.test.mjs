@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agendaSections, agendaData, ACTS } from '../lib/practice/session-agenda.mjs';
+import { agendaSections, agendaData, askLines, ACTS } from '../lib/practice/session-agenda.mjs';
 
 const rec = (id, f = {}, extra = {}) => ({ instanceId: id, record: { fieldValues: { title: 'T ' + id, ...f }, lifecycleState: 'proposed', ...extra } });
 const log = (...ids) => ({ memberInstanceIds: ids.map((instanceId) => ({ instanceId })) });
@@ -25,7 +25,7 @@ test('one agenda: the owner sees decisions, reports, exercises and escalations; 
 
 test('the agenda as data: each item says what it is, who it comes from, what it derives from, its discussion and its acts', () => {
   const data = agendaData(agendaSections(ctx, { isOwner: true }), ctx), item = (n) => data[n - 1].items[0];
-  assert.deepEqual(data.map((s) => s.n), [1, 2, 3, 4, 5]);
+  assert.deepEqual(data.map((s) => s.n), [1, 2, 3, 4, 5, 6]);
   const d = item(1);
   assert.deepEqual([d.kind, d.acts, d.fields.resolution, d.fields.why, d.derivedFrom], ['decision', ACTS.decision, 'Do it', 'Because', ['v1']]);
   assert.deepEqual(d.discussion.map((c) => [c.text, c.by.id, c.depth]), [['why?', 'human:o', 0]]);
@@ -40,4 +40,20 @@ test('a comment-only report can be received but not commented on in the record',
   const s = agendaSections({ ...ctx, runReports: [{ group: 'WG A', label: 'wg:a', records: [] }] }, { isOwner: true, reports: [{ id: 7, body: '<!-- wg-report cycle=2026-12-03 -->\nx', html_url: 'u7' }] });
   const it = agendaData(s, ctx)[1].items[0];
   assert.deepEqual([it.id, it.kind, it.acts, it.url], ['comment:7', 'report-comment', ['receive'], 'u7']);
+});
+
+test('asks that are not records: the owner\'s merges, ready or held, and the questions waiting on an answer, oldest first', () => {
+  const pr = (number, mergeStateStatus, extra = {}) => ({ repo: 'r', number, title: 'PR ' + number, body: 'Decision asked: merge the mirror?', url: 'u' + number, headSha: 's' + number, isDraft: false, mergeStateStatus, labels: [{ name: 'gate:owner-merge' }], statusCheckRollup: [], ...extra });
+  const questions = [{ repo: 'r', number: 9, title: 'Newer', url: 'q9', createdAt: '2026-12-01T00:00:00Z' }, { repo: 'r', number: 3, title: 'Older', url: 'q3', createdAt: '2026-11-01T00:00:00Z' }];
+  const s = agendaSections(ctx, { isOwner: true, prs: [pr(1, 'CLEAN'), pr(2, 'BLOCKED'), pr(4, 'CLEAN', { isDraft: true, body: 'nothing asked' })], ownerMerge: 'gate:owner-merge', questions });
+  assert.deepEqual([s[5].items.map((p) => p.number), s[5].held.map((p) => p.number), s[6].items.map((i) => i.number)], [[1], [2, 4], [3, 9]]);
+  const data = agendaData(s, ctx);
+  assert.deepEqual(data[4].items.map((i) => [i.id, i.kind, i.ready, i.heldBecause, i.asked, i.acts]), [
+    ['r#1', 'merge', true, null, 'merge the mirror?', ['merge']],
+    ['r#2', 'merge-held', false, 'blocked: a required check or review is missing', 'merge the mirror?', []],
+    ['r#4', 'merge-held', false, 'still a draft', null, []]]);
+  assert.deepEqual(data[5].items.map((i) => [i.id, i.kind, i.url, i.acts]), [['r#3', 'question', 'q3', []], ['r#9', 'question', 'q9', []]]);
+  assert.deepEqual(askLines(s, '2026-12-11T00:00:00Z'), ['Your merges that cannot merge yet: 2', '  r#2 blocked: a required check or review is missing: PR 2', '  r#4 still a draft: PR 4',
+    'Questions waiting on you (needs-input), oldest first: 2', '  r#3 (40 days): Older', '  r#9 (10 days): Newer']);
+  assert.deepEqual(agendaSections(ctx, { isOwner: false, questions })[6].items, []); // questions and reports are the owner's
 });
