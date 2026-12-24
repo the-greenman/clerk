@@ -44,11 +44,15 @@ Closing from a backlog needs no permission (owner, 2026-12-24). A defect that ca
 
 This is a reading, and it is offered as one. The owner takes it up, bends it or leaves it.
 
-## 5. Change one thing about how we work
+## 5. Dream
 
-Choose the smallest change that would carry a statement from step 4, in the place where it already belongs: a rule in the handbook, a check in a tool, a line in a brief. Say what would show it wrong. Prefer removing to adding.
+Take what steps 2 to 4 turned up and play some of it through, by `/dream`. The deep principles are the ground. A round finds something; the next round tries to break it.
 
-## 6. Close
+## 6. Change one thing about how we work
+
+Choose the smallest change that would carry a statement from step 4 or 5, in the place where it already belongs: a rule in the handbook, a check in a tool, a line in a brief. Say what would show it wrong. Prefer removing to adding.
+
+## 7. Close
 
 - A run report in the programme: what was let go, what was freed, the statements, the one change, and what this winter got wrong.
 - What it teaches about the cycle goes to the experiment, as a learning.
