@@ -457,7 +457,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 
 **Mover**: auto
 
-**Needs before it moves**: `gate:auto-merge` and clean; in the programme repository a PR with no gate label also merges on green, while `gate:owner-merge` and group labels still route as before; for a group, a valid quorum, within budget, not paused
+**Needs before it moves**: `gate:auto-merge` and clean; in the programme repository a PR with no gate label also merges on green, while `gate:owner-merge` and group labels still route as before; for a group, a valid quorum, within budget (a pause by unacknowledged reports does not hold it, decision 1f65883b)
 
 **Gap**:
 - Few PRs take this path: in the week to 10-23 every one of 254 merges went through the owner's account.
@@ -1257,9 +1257,9 @@ flowchart TD
   RP --> OS["Owner session: receives the report,<br/>ratifies or sets aside the escalation"]
 ```
 
-**Quorum and merge.** A group PR merges only when a builder and a *different* reviewer agree on the change, the gates are green, the cycle's budget is not spent and the group is not paused. The reviewer posts a `<!-- wg-quorum -->` comment; `pr-upkeep` checks it every 15 minutes and merges. A quorum approves the PR's change, not a commit (decision af1c9258): it holds on a later head whose own diff is unchanged, in a repository whose default branch requires status checks. A diff that changed, by a conflict resolution or any edit, needs a new review.
+**Quorum and merge.** A group PR merges only when a builder and a *different* reviewer agree on the change, the gates are green, the cycle's budget is not spent. A pause never holds a PR that is already open (decision 1f65883b). The reviewer posts a `<!-- wg-quorum -->` comment; `pr-upkeep` checks it every 15 minutes and merges. A quorum approves the PR's change, not a commit (decision af1c9258): it holds on a later head whose own diff is unchanged, in a repository whose default branch requires status checks. A diff that changed, by a conflict resolution or any edit, needs a new review.
 
-**Pause.** If the owner leaves two cycle reports unacknowledged, the group pauses: no new builds and no group merges, though reviews and escalations continue. Silence slows the group down rather than letting it run unwatched.
+**Pause.** If the owner leaves two cycle reports unacknowledged, the group pauses: it claims no new work and makes no decision, but it still reviews, repairs, rebases and merges the pull requests it already has open, within its mandate and budget. The owner's thumbs-up on a report comment, from the owner account, receives it, as does receiving it in a session (decision 1f65883b). Silence slows the group down rather than letting it run unwatched.
 
 **The central group.** Work with no `wg:` label belongs to the central group, SemanticOps, held by the Owner role. Its seats are the owner's builder and reviewer, plus agents `authorised-by` the Owner role, such as the nightly `agent:unattended-worker`. The central group never claims a delegated group's work.
 
@@ -1762,7 +1762,7 @@ Facts here were checked against clerk and srs-programme on 2026-10-11. The weekl
 
 #### Review and merge
 
-**Theory**: A group PR merges when its quorum is met: a builder and a different reviewer agree, and the gates are green, within the cycle's budget and while the group is not paused. Anything beyond the mandate escalates.
+**Theory**: A group PR merges when its quorum is met: a builder and a different reviewer agree, and the gates are green, within the cycle's budget; a pause stops new claims, never a PR already open (decision 1f65883b). Anything beyond the mandate escalates.
 
 **Status**: working
 

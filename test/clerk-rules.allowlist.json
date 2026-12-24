@@ -33,7 +33,6 @@
     "lib/practice/claim.mjs: openClaim",
     "lib/practice/desk.mjs: DESK_LABEL",
     "lib/practice/desk.mjs: ageDays",
-    "lib/practice/desk.mjs: heldBecause",
     "lib/practice/desk.mjs: threadOf",
     "lib/practice/discussion.mjs: COMMENTS_ON",
     "lib/practice/discussion.mjs: COMMENT_TYPE",

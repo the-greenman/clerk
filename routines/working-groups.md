@@ -133,16 +133,16 @@ flowchart TD
   VA -->|no| W4(["Wait: rejected"])
   VA -->|yes| NW{"Gates green, and sha = head<br/>or carried to it?<br/>(same own diff, repo requires checks)"}
   NW -->|no| W5(["Wait: quorum is for another change, or gates red"])
-  NW -->|yes| PA{"Group paused?"}
-  PA -->|yes| W6(["Wait: paused"])
-  PA -->|no| BU{"Delegated merges this cycle < 10?"}
+  NW -->|yes| PA{"Pause readable?<br/>(unacknowledged reports do not stop it)"}
+  PA -->|no| W6(["Wait: pause unreadable"])
+  PA -->|yes| BU{"Delegated merges this cycle < 10?"}
   BU -->|no| W7(["Wait: over budget"])
   BU -->|yes| CL{"Mergeable and checks green<br/>(CLEAN)?"}
   CL -->|no| W8(["Wait for state"])
   CL -->|yes| MG(["Merge, count 1 against the budget"])
 ```
 
-A quorum approves the PR's change, not a commit (decision af1c9258). It holds on a later head whose own diff (merge base to head) is the same file by file and line by line, context included, ignoring hunk headers, but only in a repository whose default branch requires status checks, so the head that merges has passed them. A diff that changed, or a comparison that cannot be read in full (a binary file, GitHub's 300-file limit), needs a new review. In those repositories upkeep updates a BEHIND group PR while its quorum holds, and the reviewer does not review it again. Upkeep leaves an unreviewed or rejected PR, and every group PR in any other repository, for the reviewer to update when it reviews, so the default branch moving never asks for a review by itself. `clerk quorum <repo#n>` prints the verdict. The merge names the head it checked, so a push between the check and the merge is refused by GitHub. Drafts and PRs whose base is not the default branch are never merged. If the budget count or the reports cannot be read, or the charter has no budget, the group is treated as over budget or paused (fail closed). The rules are `lib/practice/upkeep.mjs`.
+A quorum approves the PR's change, not a commit (decision af1c9258). It holds on a later head whose own diff (merge base to head) is the same file by file and line by line, context included, ignoring hunk headers, but only in a repository whose default branch requires status checks, so the head that merges has passed them. A diff that changed, or a comparison that cannot be read in full (a binary file, GitHub's 300-file limit), needs a new review. In those repositories upkeep updates a BEHIND group PR while its quorum holds, and the reviewer does not review it again. Upkeep leaves an unreviewed or rejected PR, and every group PR in any other repository, for the reviewer to update when it reviews, so the default branch moving never asks for a review by itself. `clerk quorum <repo#n>` prints the verdict. The merge names the head it checked, so a push between the check and the merge is refused by GitHub. Drafts and PRs whose base is not the default branch are never merged. If the budget count or the reports cannot be read, or the charter has no budget, the group is treated as over budget or paused (fail closed). Unacknowledged reports alone never hold a group PR already open (decision 1f65883b). The rules are `lib/practice/upkeep.mjs`.
 
 ## 6. Cycle, report and pause
 
@@ -155,7 +155,7 @@ flowchart TD
   A -->|yes| OK(["Acknowledged: group keeps going"])
   A -->|no| K{"The last 2 reports<br/>both unacknowledged?"}
   K -->|no| GO(["Group keeps going, within budget"])
-  K -->|yes| PS["Paused: no new builds, no group merges.<br/>Reviews and escalations continue."]
+  K -->|yes| PS["Paused: no new claims.<br/>Open PRs are still reviewed, repaired and merged."]
   PS --> A2{"Owner receives a report (or a thumbs-up)"}
   A2 --> GO
 ```

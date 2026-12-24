@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseQuorum, quorumVerdict, quorumReport, sameChange, budgetVerdict, cycleStart, countMerged, countOpen, pauseReports, pauseState, receivedReportIds, routePR, upkeepPlan, digestBody }
+import { parseQuorum, quorumVerdict, quorumReport, sameChange, budgetVerdict, cycleStart, countMerged, countOpen, pauseReports, pauseState, IN_FLIGHT_PAUSE, receivedReportIds, routePR, upkeepPlan, digestBody }
   from '../lib/practice/upkeep.mjs';
 const GATES = { auto: 'gate:auto-merge', owner: 'gate:owner-merge' }; // the programme's merge_gate bindings (test/workflow.fixture.json)
 
@@ -114,7 +114,7 @@ test('clerk#235: a run keeps a group PR current while its quorum holds, where ch
   assert.deepEqual(unprotected.actions, [], 'a repo without required checks: void, whatever the read said');
   assert.match(unprotected.waits['wg:x'][0], /quorum is for aaaaaaaa/);
   assert.deepEqual(upkeepPlan([{ repo: 'r', defaultBranch: 'main', requiredChecks: true, prs: [pr({ carried: true })] }], { 'wg:x': { budget: 0, merged: 0, pause: 'ok' } }, GATES).actions, [], 'a carried quorum still needs budget');
-  assert.deepEqual(upkeepPlan([{ repo: 'r', defaultBranch: 'main', requiredChecks: true, prs: [pr({ carried: true })] }], { 'wg:x': { budget: 9, merged: 0, pause: 'paused: x' } }, GATES).actions, [], 'and no pause');
+  assert.deepEqual(upkeepPlan([{ repo: 'r', defaultBranch: 'main', requiredChecks: true, prs: [pr({ carried: true })] }], { 'wg:x': { budget: 9, merged: 0, pause: 'paused: reports unreadable' } }, GATES).actions, [], 'and no readable pause');
 });
 
 test('clerk#89: a budget or count that is not a whole number blocks', () => {
@@ -224,9 +224,15 @@ test('a run: group merges need quorum, budget and no pause, and use up budget as
   assert.equal(plan.merged['wg:x'], 2);
   assert.equal(groups['wg:x'].merged, 1, 'the input is not changed');
 
-  const paused = upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(1, ['wg:x', 'gate:auto-merge'], { comments: [q()] })] }], { 'wg:x': { budget: 9, merged: 0, pause: 'paused: 2 reports unacknowledged' } }, GATES);
-  assert.deepEqual(paused.actions, []);
-  assert.deepEqual(paused.waits['wg:x'], ['r#1 pr 1 (paused: 2 reports unacknowledged)']);
+  const pausedPlan = (pause) => upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(1, ['wg:x', 'gate:auto-merge'], { comments: [q()] })] }], { 'wg:x': { budget: 9, merged: 0, pause } }, GATES);
+  // decision 1f65883b: unacknowledged reports stop new work, never a quorum-approved PR already open
+  assert.deepEqual(pausedPlan('paused: 2 reports unacknowledged').actions.map((a) => [a.do, a.number]), [['merge', 1]]);
+  for (const p of ['paused: reports unreadable', 'paused: no pause limit in the charter']) {
+    assert.deepEqual(pausedPlan(p).actions, [], `${p} fails closed`);
+    assert.deepEqual(pausedPlan(p).waits['wg:x'], [`r#1 pr 1 (${p})`]);
+  }
+  const spent = upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(1, ['wg:x', 'gate:auto-merge'], { comments: [q()] })] }], { 'wg:x': { budget: 1, merged: 1, pause: 'paused: 2 reports unacknowledged' } }, GATES);
+  assert.deepEqual(spent.actions, [], 'a pause does not lift the budget');
   const behind = upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(1, ['wg:x', 'gate:auto-merge'], { comments: [q()], state: 'BEHIND' })] }], { 'wg:x': { budget: 9, merged: 0, pause: 'ok' } }, GATES);
   assert.deepEqual(behind.waits['wg:x'], ['r#1 pr 1 (quorum ok, waiting for state BEHIND)'], 'a group PR is never updated here');
   assert.match(digestBody(plan, groups, '2026-10-20', GATES), /Working group: running - waiting \(`wg:x`, 2 of 2 merged this cycle\):\n- r#2/);
@@ -299,4 +305,10 @@ test('roomOf: budget - merged - open, 0 when a count is unknown (clerk#147)', as
   assert.equal(roomOf({ budget: 10, merged: 6, open: 2 }), 2);
   assert.equal(roomOf({ budget: 10, merged: 'unknown', open: 2 }), 0);
   assert.equal(roomOf(undefined), 0);
+});
+
+test('only the unacknowledged-reports pause lets in-flight work finish (IN_FLIGHT_PAUSE)', () => {
+  assert.ok(IN_FLIGHT_PAUSE.test('paused: 1 report unacknowledged'));
+  assert.ok(!IN_FLIGHT_PAUSE.test('paused: reports unreadable'));
+  assert.ok(!IN_FLIGHT_PAUSE.test('paused: no pause limit in the charter'));
 });
