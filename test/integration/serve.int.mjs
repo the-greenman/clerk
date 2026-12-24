@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SPEC, createService, execClerk, allowedHosts } from '../../scripts/serve.mjs';
-import { createSync } from '../../lib/adapters/sync.mjs';
+import { createSync, execRun } from '../../lib/adapters/sync.mjs';
 import { routes } from '../../lib/practice/api.mjs';
 import { specValidator } from '../lib/spec-validate.mjs';
 
@@ -16,7 +16,10 @@ const live = resolve(process.argv[2] ?? '');
 if (!process.argv[2]) { console.error('usage: serve.int.mjs <programme checkout>'); process.exit(2); }
 const clerkDir = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '');
 // pull: false: the test reads the checkouts as they stand, never fast-forwarding anyone's working copy
-const sync = createSync({ live, clerkDir, stateDir: mkdtempSync(join(tmpdir(), 'clerk-int-')), everyMinutes: 0, pull: false });
+// The desk refuses a checkout behind origin (clerk#318). This test reads the checkout as it stands, and the programme can gain a
+// commit during the six-minute job, so its desk read says so with --allow-stale: conformance is tested here, never freshness.
+const run = (cmd, args, o) => execRun(cmd, args.includes('desk') ? [...args, '--allow-stale'] : args, o);
+const sync = createSync({ live, clerkDir, stateDir: mkdtempSync(join(tmpdir(), 'clerk-int-')), everyMinutes: 0, pull: false, run });
 const hosts = new Set();
 const server = createServer(createService({ clerk: execClerk(live), sync, live, hosts }));
 await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
