@@ -48,6 +48,7 @@ Everything the programme runs, in one place. Programme data lives in srs-program
 | Script | Purpose | Reads | Writes | Called by |
 |---|---|---|---|---|
 | render-handbook.mjs | Validate `handbook/` (an SRS repository) and render its `handbook` Composition to `docs/handbook.md`; `--check` exits 1 on drift | `handbook/`, the clerk's pin (or `SRS_CLI_PATH`) | `docs/handbook.md` | owner, handbook watcher, validate.yml |
+| test/handbook-methodology.test.mjs | Fail when `handbook/packages/methodology/` (a copy of `packages/programme/`) differs in definition ids or versions; the message names the `srs package upgrade` fix (clerk#212) | both package directories | nothing | `npm test` |
 | render-policy.mjs | Check a programme's Confidence and care policy (the records in its settings' `care_policy_container`) and render its `confidence-and-care` Composition plus the signal catalogue to `<programme>/docs/confidence-and-care.md`; `--check` exits 1 on drift or on a policy the clerk cannot act on | the policy records, the programme's pin (or `SRS_CLI_PATH`) | `<programme>/docs/confidence-and-care.md` | `clerk render-policy`; owner, programme-validate.yml |
 | charter.mjs, roadmap.mjs, queue.mjs, steward-check.mjs, steward-audit.mjs, check-method.mjs, check-programme-conformance.mjs, fetch-pinned-srs.mjs, gh-project.mjs, upkeep.mjs, group-state.mjs, wt | Behind the commands above | see above | see above | `clerk <name>` |
 | lib/pinned-srs.mjs, lib/repo-arg.mjs | Pin lookup; `--repo` resolution | programme `validate.yml` | | scripts |
