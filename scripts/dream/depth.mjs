@@ -35,10 +35,18 @@ for (const p of problems) for (const [k, t] of outOf(p)) if (k === `${M}/held-by
   for (const v of vignettesOf(p)) slot.add(v);
   for (const [kk, s] of intoOf(p)) { if (kk === 'evidences') d.evidence.add(s); if (kk === `${M}/answers`) d.answers.add(s); }
 }
+// Words linked to the domain itself: a domain talked about before any problem is named there has depth too.
+for (const i of domains) {
+  const words = vignettesOf(i), n = label.get(i);
+  if (!words.size) continue;
+  const d = prof.get(n) || prof.set(n, { problems: new Map(), evidence: new Set(), answers: new Set() }).get(n);
+  d.said = new Set([...(d.said ?? []), ...words]);
+}
 const rows = [...prof].map(([domain, d]) => {
-  const all = new Set([...d.problems.values()].flatMap((s) => [...s])), days = [...new Set([...all].map((v) => vday.get(v)))].sort();
+  const said = d.said ?? new Set();
+  const all = new Set([...said, ...[...d.problems.values()].flatMap((s) => [...s])]), days = [...new Set([...all].map((v) => vday.get(v)))].sort();
   const recurring = [...d.problems].filter(([, vs]) => new Set([...vs].map((v) => vday.get(v))).size >= 2).map(([n]) => n).sort();
-  return { domain, problems: d.problems.size, problems_with_owner_words: [...d.problems.values()].filter((s) => s.size).length, vignettes: all.size, days: days.length,
+  return { domain, problems: d.problems.size, problems_with_owner_words: [...d.problems.values()].filter((s) => s.size).length, vignettes: all.size, said_of_domain: said.size, days: days.length,
     span: days.length ? `${days[0]} to ${days.at(-1)}` : '', recurring_problems: recurring.length, recurring, evidence: d.evidence.size, answers: d.answers.size };
 }).sort((a, b) => b.days - a.days || b.recurring_problems - a.recurring_problems || b.vignettes - a.vignettes);
-console.log(JSON.stringify({ domains_with_problems: rows.length, domain_names: new Set(domains.map((d) => label.get(d))).size, vignettes: vday.size, undated, rows }, null, 1));
+console.log(JSON.stringify({ domains_with_problems: rows.filter((r) => r.problems).length, domains_with_words: rows.filter((r) => r.vignettes).length, domain_names: new Set(domains.map((d) => label.get(d))).size, vignettes: vday.size, undated, rows }, null, 1));
