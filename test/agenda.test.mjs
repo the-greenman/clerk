@@ -183,3 +183,13 @@ test('clerk#319: a proposed decision in a group log by a non-steward is unrouted
   assert.equal(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z', { groups: [g], mainLog: log() }).errors.length, 2);
   assert.deepEqual(A.checkDecisions(rs, [], '2026-12-01T00:00:00Z').errors, [], 'no routing given: nothing to check');
 });
+
+test('a session lists every group\'s unreceived reports; a tagged comment goes to its group, an untagged one to the first', () => {
+  const rec = (id, date) => ({ instanceId: id, record: { fieldValues: { run_date: date, chose: 'x' } } });
+  const groups = [{ group: 'WG A', label: 'wg:a', records: [rec('a1', '2026-12-01'), rec('a2', '2026-12-02')] }, { group: 'WG B', label: 'wg:b', records: [rec('b1', '2026-12-01')] }];
+  const cs = [{ id: 1, body: '<!-- wg-report cycle=2026-12-01 group=wg:b -->' }, { id: 2, body: '<!-- wg-report cycle=2026-12-02 -->' }];
+  const out = A.sessionReportItems(groups, new Set(['a1']), cs, new Set());
+  assert.deepEqual(out.map((x) => [x.instanceId, x.group, x.comment?.id]), [['a2', 'WG A', 2], ['b1', 'WG B', 1]]);
+  assert.equal(A.pickOne(out, 'b1', 'unreceived report').group, 'WG B');
+  assert.throws(() => A.pickOne(out, 'a1', 'unreceived report'), /no single unreceived report/); // already received: not offered again
+});
