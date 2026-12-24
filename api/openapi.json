@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "clerk serve",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The clerk's local service (docs/service.md). One function per operation, no semantics in the server: each read runs the clerk command of the same name. This document is the single source of the contract (decision 46bb7a8c): routes and parameter checks derive from it, clients generate their types from it. Bound to loopback only (decision e745e9b2)."
  },
  "servers": [
@@ -2335,6 +2335,33 @@
        ],
        "additionalProperties": false
       }
+     },
+     "vignettes": {
+      "type": "array",
+      "description": "The day of each recorded passage of people's words, for counting how deep the context behind a domain is. The words themselves are not here. Absent from a snapshot written before contract 1.3.0.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "day": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "day",
+        "id",
+        "title"
+       ],
+       "additionalProperties": false
+      }
      }
     },
     "required": [
@@ -2345,7 +2372,7 @@
      "repo",
      "repository"
     ],
-    "description": "The programme as the clerk projects it from the srs CLI: records with field values, relations, containers with their ordered outlines.",
+    "description": "The programme as the clerk projects it from the srs CLI: records with field values, relations, containers with their ordered outlines, and the day of each vignette.",
     "additionalProperties": false
    },
    "Groups": {
