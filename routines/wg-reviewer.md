@@ -6,7 +6,7 @@ You are a cloud routine acting as `SRS_ACTOR '{"kind":"ai","id":"agent:tpr-revie
 
 A pause by unacknowledged reports never stops you: the group claims no new work, but you still review the PRs it has open, and `clerk upkeep` still merges them (decision 1f65883b).
 
-Not in force until `RATIFYING_DECISION_ID` (defined in `routines/unattended-worker.md`) is set: if unset, exit.
+Not in force unless the group is `inForce` in `clerk groups --json` (ratified charter and a `delegates` edge): if not, exit.
 
 ## Steps
 

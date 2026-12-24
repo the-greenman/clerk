@@ -17,6 +17,7 @@ const label = a.positionals[0];
 if (!label) { console.error('usage: clerk group-state <wg:label> --repo <programme> [--json]'); process.exit(2); }
 const groups = loadGroups(a.values.repo), g = groups.find((x) => x.label === label);
 if (!g) { console.error(`clerk group-state: no chartered group labelled "${label}" (known: ${groups.map((x) => x.label).join(', ')})`); process.exit(2); }
+if (!g.inForce) { console.error(`clerk group-state: ${label} is not in force (ratified charter: ${g.ratifyingDecision ? 'yes' : 'no'}, delegates edge: ${g.delegated ? 'yes' : 'no'}): build nothing for it`); process.exit(1); }
 const s = groupStates(loadSettings(a.values.repo), [g], loadWorkflow(a.values.repo).gates, undefined, a.values.repo)[label];
 const room = roomOf(s);
 const out = { label, pause: s.pause, cycleStart: s.cycleStart, merged: s.merged, open: s.open, budget: s.budget, room };

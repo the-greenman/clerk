@@ -63,7 +63,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  T(["Issue labelled ready, or a group PR merged"]) --> F{"Charter ratified?<br/>(RATIFYING_DECISION_ID set)"}
+  T(["Issue labelled ready, or a group PR merged"]) --> F{"Charter ratified?<br/>(clerk groups: inForce)"}
   F -->|no| Z0(["Stop: group not in force"])
   F -->|yes| P{"Group paused?<br/>(clerk group-state)"}
   P -->|paused| Z1(["Stop: no new builds"])

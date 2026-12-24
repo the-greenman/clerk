@@ -895,13 +895,24 @@
       "items": {
        "type": "string"
       }
+     },
+     "ratifyingDecision": {
+      "type": "string"
+     },
+     "delegated": {
+      "type": "boolean"
+     },
+     "inForce": {
+      "type": "boolean"
      }
     },
     "required": [
      "budget",
      "cycleClose",
+     "delegated",
      "domains",
      "id",
+     "inForce",
      "label",
      "logId",
      "maxUnacked",

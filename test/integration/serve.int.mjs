@@ -2,7 +2,7 @@
 // response is validated against api/openapi.json (conformance on live output, not fixtures). Needs SRS_CLI_PATH and, for the
 // GitHub-reading operations (desk, ground, queue, the desk snapshot), GH_TOKEN or a logged-in gh.
 //   node test/integration/serve.int.mjs <programme checkout>   (npm run test:integration -- <programme>)
-import { createServer } from 'node:http';
+import { createServer, request } from 'node:http';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -27,10 +27,17 @@ const validate = specValidator(SPEC);
 const since = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const QUERY = { explain: '?ref=semanticops.com%2338', ground: `?since=${since}` };
 
+// node:http, not fetch: fetch gives up after 300 s without headers, and the first sync (snapshot, then the desk's GitHub reads)
+// runs about that long, so the check failed or passed by seconds on any branch. The server's own command timeouts still bound it.
+const send = (method, url, headers) => new Promise((ok, no) => {
+  const q = request(url, { method, headers }, (res) => { let t = ''; res.on('data', (c) => (t += c)); res.on('end', () => { try { ok({ status: res.statusCode, body: JSON.parse(t) }); } catch (e) { no(e); } }); });
+  q.on('error', no); q.end();
+});
+
 let failed = 0;
 const check = async (method, r, headers = {}) => {
-  const res = await fetch(base + r.path + (QUERY[r.operationId] ?? ''), { method, headers });
-  const body = await res.json(), errs = validate(r.operationId, res.status, body);
+  const res = await send(method, base + r.path + (QUERY[r.operationId] ?? ''), headers);
+  const body = res.body, errs = validate(r.operationId, res.status, body);
   const label = `${method} ${r.path}${QUERY[r.operationId] ?? ''}`.padEnd(48);
   if (res.status !== 200 || errs.length) { failed++; console.log(`✗ ${label} ${res.status} ${body.ok ? '' : JSON.stringify(body.errors)}\n    ${errs.join('\n    ')}`); }
   else console.log(`✓ ${label} 200`);
