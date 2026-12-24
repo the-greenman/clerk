@@ -67,3 +67,10 @@ test('escalation: the proposed decision carries the question, where it came from
   assert.deepEqual([f.rationale, f.owner, f.status], ['Recommended: A. Provenance needs it.', 'human:owner', undefined]);
   assert.match(escalationNote('38b627c5-2bf3', ask), /^\*\*Asked of the owner as a proposed decision\*\* `38b627c5`: Does a source document/);
 });
+
+test('stopOf reads the stop form of routines/stops.md: the question alone, its options, and a change cited as repo#n', () => {
+  const ask = stopOf([{ body: 'landed_as: nothing: needs owner\nKind: meaning\nQuestion: Does a source document carry its digest?\nContext: x\nOptions:\nA. Add it. Leads to: y\nB. Drop the claim. Leads to: z\nRecommendation: A' }]);
+  assert.deepEqual([ask.question, ask.hasOptions, ask.saysDone], ['Does a source document carry its digest?', true, false]);
+  const done = stopOf([{ body: 'landed_as: nothing: already done by srs-rust#1700 (merged). Checked master.' }]);
+  assert.deepEqual([done.saysDone, done.cites.numbers], [true, [1700]]);
+});
