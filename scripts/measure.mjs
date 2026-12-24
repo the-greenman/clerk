@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // measure: indicator I1 for a cycle as an argument/measurement-result record (clerk#25). Dry run unless --write.
 //   node scripts/measure.mjs [--repo <programme>] (--group <wg:label> | --since YYYY-MM-DD [--until YYYY-MM-DD]) [--write] [--json]
-// --group takes the group's cycle from `group-state` (cycleStart to now). --write creates the record in the Suggestions
+// --group takes the group's cycle from `group-state` (cycleStart to now). --write creates the record in the Operations
 // --until is exclusive (a bare date means the start of that day). With --group the period ends at the run time (the steward runs at cycle close).
 // container as the session actor (SRS_ACTOR) and an `evidences` relation to the I1 indicator record. Idempotent per period.
 import { derive } from "./roadmap.mjs";
@@ -33,17 +33,18 @@ try {
   catch { roadmap = { epics: records.filter((r) => r.record.typeName === "epic").map((r) => ({ refs: r.record.fieldValues.issue_ref })) }; }
   const problems = problemsFrom(records, relations, affirmed);
   const rows = mergedSince(st.githubOwner, st.repos, since, until).map((ref) => { const f = fetchPR(st.githubOwner, ref); return groundPR({ pr: f.pr, issue: f.issue, problems, roadmap, groups, bugLabel: loadWorkflow(repo, cli).bug }); });
-  const result = i1Result({ stats: i1(rows), since, until, cycle });
+  const stats = i1(rows), result = i1Result({ stats, since, until, cycle });
   const indicator = records.find((r) => r.record.typeName === "indicator" && r.record.fieldValues.indicator_id === "I1");
   const existing = records.find((r) => r.record.typeName === "measurement-result" && r.record.fieldValues.result_id === result.result_id);
   let written = null;
   if (argv.includes("--write")) {
     if (existing) written = { skipped: `a result for ${result.result_id} already exists (${existing.instanceId})` };
+    else if (!stats.total) written = { skipped: "nothing was merged in the period: no result recorded" };
     else {
-      const suggestions = srs(cli, repo, ["container", "list"]).containers.find((c) => c.title === "Suggestions");
-      if (!suggestions) throw new Error("no Suggestions container in the programme");
+      const operations = srs(cli, repo, ["container", "list"]).containers.find((c) => c.title === "Operations");
+      if (!operations) throw new Error("no Operations container in the programme");
       if (!indicator) throw new Error("no I1 indicator record: create the indicator records first");
-      const rec = srs(cli, repo, ["record", "create", "--container", suggestions.containerId, "--type", "com.mudemocracy.argument/measurement-result"], { fieldValues: result }).record;
+      const rec = srs(cli, repo, ["record", "create", "--container", operations.containerId, "--type", "com.mudemocracy.argument/measurement-result"], { fieldValues: result }).record;
       srs(cli, repo, ["relation", "create"], { relationType: "evidences", sourceInstanceId: rec.instanceId ?? rec.id, targetInstanceId: indicator.instanceId });
       written = { id: rec.instanceId ?? rec.id };
     }
