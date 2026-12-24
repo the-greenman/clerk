@@ -48,7 +48,7 @@ Each run, after the general queue:
 
 ## On a stop
 
-Add the label `needs-input` to the issue, put the exact question in the run report, leave the claim comment in place, and go on to the next issue.
+A design choice is not a stop: At a choice between designs, take the path the compass and recorded decisions give, record which and why in the PR's `made` list, and continue (clerk#329). `needs-input` is only for an owner-kind question (meaning, product, policy, priority, money, a new dependency, a one-way door), written as question, options and recommendation so the owner can answer without reading a diff; an `implementation` ask is the reviewer's, never the owner's. Otherwise add the label `needs-input` to the issue, put the question, options and recommendation in the run report, leave the claim comment in place, and go on to the next issue.
 
 ## End of run
 

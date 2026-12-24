@@ -276,12 +276,30 @@ test('upkeep refuses to route without both gate labels: no merge rule runs on a 
   assert.throws(() => upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [P2] }], {}), /merge-gate labels missing/);
 });
 
-test('an owner-merge PR that asks nothing is listed back to an agent, never merged (clerk#165)', () => {
-  const pr = (number, body) => ({ number, title: `pr ${number}`, headSha: HEAD, body, ...P(['gate:owner-merge']) });
+test('an owner-merge PR that asks nothing routes by rule and is listed as reclassified (clerk#329)', () => {
+  const pr = (number, body, more = []) => ({ number, title: `pr ${number}`, headSha: HEAD, body, ...P(['gate:owner-merge', ...more]) });
+  const g = { 'wg:x': { budget: 9, merged: 0, pause: 'ok' } };
+  // without a group label: an ordinary auto PR, merged on green
   const plan = upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(1, 'plain'), pr(2, 'Decision asked: pick one.')] }], {}, GATES);
-  assert.deepEqual(plan.unasked, ['r#1 pr 1']);
-  assert.deepEqual(plan.actions, []);
-  assert.match(digestBody(plan, {}, '2026-10-23', GATES), /Owner merge that asks the owner nothing .*:\n- r#1 pr 1/);
+  assert.deepEqual(plan.unasked, ['r#1 pr 1 (routed as an auto PR)']);
+  assert.deepEqual(plan.actions.map((a) => [a.do, a.number]), [['merge', 1]]);
+  assert.match(digestBody(plan, {}, '2026-12-09', GATES), /Reclassified: asked the owner nothing .*:\n- r#1 pr 1/);
+  // with a group label: its group PR, waiting for a quorum
+  const wg = upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(3, 'plain', ['wg:x'])] }], g, GATES);
+  assert.deepEqual(wg.unasked, ['r#3 pr 3 (routed as wg:x)']);
+  assert.deepEqual(wg.actions, []);
+  assert.equal(routePR(pr(3, 'plain', ['wg:x']), { ...ctx }).kind, 'group');
+  assert.equal(routePR(pr(3, 'plain', ['wg:x']), { ...ctx }).needsQuorum, true);
+  // fail closed: an unparseable block, an unread body, and a cited decision stay with the owner
+  const own = (body) => routePR({ ...pr(4, body), body }, ctx).kind;
+  assert.equal(own('```srs-decisions\n{nope\n```'), 'owner');
+  assert.equal(own(undefined), 'owner');
+  assert.equal(own('```srs-decisions\n{"made":[{"id":"e745e9b2","title":"t"}]}\n```'), 'owner');
+  assert.equal(upkeepPlan([{ repo: 'r', defaultBranch: 'main', prs: [pr(4, '```srs-decisions\n{nope\n```')] }], {}, GATES).unasked.length, 0);
+  // an implementation-only ask asks the owner nothing
+  const impl = '```srs-decisions\n{"asks":[{"key":"a","kind":"implementation","question":"Vfs method?"}]}\n```';
+  assert.equal(own(impl), 'ordinary');
+  assert.equal(own('```srs-decisions\n{"asks":[{"key":"a","kind":"policy","question":"q?"}]}\n```'), 'owner');
 });
 
 // Every caller must hand groupStates the programme path, or its pause ignores `receives` and disagrees with upkeep (clerk#167: the desk's groupState missed it).

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDecisions, checkDecisions, askOptions, answersFrom, signComment, classifyComment, asksOwner, ownerQuestion, appliedDecisions, ownerHasWork } from '../lib/practice/pr-decisions.mjs';
+import { parseDecisions, checkDecisions, askOptions, answersFrom, signComment, classifyComment, asksOwner, ownerQuestion, appliedDecisions, ownerHasWork, ASK_KINDS } from '../lib/practice/pr-decisions.mjs';
 
 const block = (o) => `Answers: SP-12\n\n\`\`\`srs-decisions\n${JSON.stringify(o)}\n\`\`\`\n`;
 
@@ -207,4 +207,22 @@ test('srs#998 ask D1: the block as first filed misses each article; the rewrite 
 test('a technical ask names its technical context (DC-15)', () => {
   assert.match(checklist({ ...full, form: 'technical' }, { known })[0].text, /technical_context lacks component, constraint, evidence, weigh/);
   assert.deepEqual(checklist({ ...full, form: 'technical', technical_context: { component: 'c', constraint: 'k', evidence: 'e', weigh: 'w' } }, { known }), []);
+});
+
+test('an ask of kind implementation asks the owner nothing, and an owner gate on it is an error (clerk#329)', () => {
+  const G = { auto: 'gate:auto-merge', owner: 'gate:owner-merge' };
+  const blk = (asks) => `\`\`\`srs-decisions\n${JSON.stringify({ by: 'agent:a', asks })}\n\`\`\``;
+  const q = (kind) => ({ key: 'A1', ...(kind && { kind }), question: 'Which?', options: ['Do it: x', 'Do nothing: y'], recommend: 'Do it' });
+  const errs = (body) => checkDecisions(parseDecisions(body), { body, labels: ['gate:owner-merge'], gates: G }).filter((f) => f.level === 'error').map((f) => f.text);
+  assert.ok(ASK_KINDS.includes('implementation'));
+  assert.equal(asksOwner(parseDecisions(blk([q('implementation')]))), false);
+  assert.equal(asksOwner(parseDecisions(blk([q('policy')]))), true);
+  assert.equal(asksOwner(parseDecisions(blk([q()]))), true, 'no kind reads as the owner\'s');
+  assert.equal(asksOwner(parseDecisions(blk([q('implementation'), q('one-way-door')]))), true);
+  assert.match(errs(blk([q('implementation')])).join(), /every ask is of kind implementation/);
+  assert.deepEqual(errs(blk([q('policy')])), []);
+  assert.deepEqual(errs(blk([q()])), []);
+  assert.deepEqual(errs(blk([q('implementation'), q('priority')])), []);
+  const warn = checkDecisions(parseDecisions(blk([q('taste')])), {}).filter((f) => /kind "taste"/.test(f.text));
+  assert.equal(warn.length, 1);
 });
