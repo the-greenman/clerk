@@ -128,6 +128,7 @@ test('a rebase conflict aborts, holds, and keeps the write committed locally', a
   write(f.clone, 'new.json', 'mine\n');
   const res = await saveEntry(f.entry, opts(r));
   assert.match(res.held, /rebase/);
+  assert.match(res.held, /on new\.json:/, 'the hold names the conflicting file (clerk#345)');
   assert.equal(readFileSync(join(f.clone, 'new.json'), 'utf8'), 'mine\n');
   assert.equal(git(f.clone, 'rev-parse', '--abbrev-ref', 'HEAD'), 'served', 'not left mid-rebase');
   assert.equal(res.pending, 1);

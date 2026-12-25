@@ -61,7 +61,7 @@ Everything the programme runs, in one place. Programme data lives in srs-program
 | routines.mjs | Behind `clerk routines` (logic in `lib/practice/routines.mjs`) | see above | nothing | `clerk routines` |
 | serve.mjs, snapshot.mjs | Behind `clerk serve` and `clerk snapshot` (logic in `lib/practice/api.mjs`, `lib/adapters/sync.mjs`, `lib/adapters/snapshot.mjs`, `lib/adapters/desk-detail.mjs`) | see above | see above | `clerk <name>` |
 | *.test.mjs | Tests (`npm ci && npm test`; ajv is the only devDependency) | fixtures | | CI |
-| test/integration/serve.int.mjs | Tier 2: a real `clerk serve` against a programme checkout, every GET response validated against `api/openapi.json` (`npm run test:integration -- <programme>`; needs `SRS_CLI_PATH` and gh auth) | a programme checkout, GitHub | a temporary state dir | serve-integration.yml |
+| test/integration/serve.int.mjs | Tier 2: a real `clerk serve` against a programme checkout, every GET response validated against `api/openapi.json` (`npm run test:integration -- <programme>`; needs `SRS_CLI_PATH` and gh auth; exits 0 with SKIPPED when every failure is the GitHub installation rate limit, clerk#218) | a programme checkout, GitHub | a temporary state dir | serve-integration.yml |
 
 ## Settings
 
