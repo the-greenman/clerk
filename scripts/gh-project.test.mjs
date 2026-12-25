@@ -403,6 +403,16 @@ test("planStaleClaims reclaims a claim older than the threshold, leaves a fresh 
   assert.deepEqual(plan.map((p) => [p.num, p.action]), [[10, "reclaim"], [11, "fresh"]]);
 });
 
+test("planStaleClaims never reclaims a holon parent (has sub-issues); a leaf in the same state still is (clerk#350)", () => {
+  const now = 100 * HOUR;
+  const rows = [
+    srow({ num: 40, claimedAtMs: now - 48 * HOUR, subIssues: 3, labels: ["status: in progress"] }),
+    srow({ num: 41, claimedAtMs: now - 48 * HOUR, subIssues: 0, labels: ["status: in progress"] }),
+  ];
+  const plan = planStaleClaims(rows, now, 3 * HOUR);
+  assert.deepEqual(plan.map((p) => [p.num, p.action]), [[40, "holon"], [41, "reclaim"]]);
+});
+
 test("planStaleClaims treats age exactly at the threshold as stale (>=, not >)", () => {
   const now = 100 * HOUR;
   const rows = [srow({ num: 20, claimedAtMs: now - 24 * HOUR })];
