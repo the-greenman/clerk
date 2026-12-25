@@ -819,8 +819,7 @@ function planPromotions(rows) {
 // latest claim comment names an actor other than the owner's (`claimActor`, from claimTimes): an agent
 // claim under the owner's account must not leave a permanent owner assignment (clerk#68). No claim
 // comment, or no known ownerActor, leaves the assignee alone.
-// Returns [{ repo, num, key, itemId, claimedAtMs, action, ageMs, openClosingPr?, unassign? }] —
-// action: reclaim|fresh|needs-input|in-review|pr-closed-unmerged|unknown.
+// Returns [{ repo, num, key, itemId, claimedAtMs, action, ageMs, openClosingPr?, unassign? }]; action: reclaim|fresh|needs-input|holon|in-review|pr-closed-unmerged|unknown.
 function planStaleClaims(rows, nowMs, thresholdMs, { owner, ownerActor } = {}) {
   const out = [];
   for (const row of rows) {
@@ -837,6 +836,7 @@ function planStaleClaims(rows, nowMs, thresholdMs, { owner, ownerActor } = {}) {
     if (row.status !== COL.in_progress && !row.labels?.includes(WF.inProgress)) continue;
     if (row.labels?.includes(NEEDS_INPUT_LABEL)) { out.push({ ...base, action: "needs-input" }); continue; }
     if (row.openClosingPr) { out.push({ ...base, action: "in-review", openClosingPr: row.openClosingPr }); continue; }
+    if (row.subIssues > 0) { out.push({ ...base, action: "holon" }); continue; } // holon parent: held until it closes, silence is normal (#350)
     if (row.claimedAtMs == null) { out.push({ ...base, action: "unknown" }); continue; }
     const freshAsOf = Math.max(row.claimedAtMs, row.lastActivityMs ?? 0);
     const ageMs = nowMs - freshAsOf;
@@ -2026,7 +2026,7 @@ function cmdStaleClaims(argv) {
   // needs-input rows never reclaim, so skip their timeline read (one API call each); In review rows need only their PR.
   const annotated = candidates.map((r) => {
     if (inReview(r)) return { ...r, closedUnmerged: closedUnmerged(closingPrs(r.repo, r.num)) };
-    if (r.labels.includes(NEEDS_INPUT_LABEL)) return r;
+    if (r.labels.includes(NEEDS_INPUT_LABEL) || r.subIssues > 0) return r; // holon parents are never reclaimed: no timeline read
     const pr = openClosingPr(r.repo, r.num);
     // PR lookup failed: force `unknown` (no reclaim) instead of guessing "no PR".
     return { ...r, ...claimTimes(r.repo, r.num), ...(pr === undefined ? { claimedAtMs: null } : { openClosingPr: pr }) };
