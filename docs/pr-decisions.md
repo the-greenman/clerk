@@ -41,6 +41,7 @@ So the richer a group's soil (affirmed tensions, principles, its trigram), the m
 | error | An ask with fewer than two options. |
 | warn | An ask with no status-quo option ("Do nothing: …"), an option that does not say what it leads to, no `tension` and no `why_unplaced`, or a `recommend` that names none of its options. |
 | warn | An ask missing what the owner needs to judge it, one warning per gap, each naming its checklist article: see [What it takes to judge an ask](#what-it-takes-to-judge-an-ask). |
+| warn | An ask with no recorded check against decisions already taken: `askChecked: [{id, verdict}]`, verdict `covers` (cite it and drop the ask), `exception` (ask the exception, naming the decision), `conflicts` (a supersession question) or `none` (searched, nothing covers it; `id: null`). A `covers` verdict on an ask that is still asked warns too (clerk#179). The search is the asker's: the decision logs in scope, the change's group log first, then the boundaries it narrows from, never sideways (`srs find --similar` and `--text`). |
 | info | A decision record named in the prose but not in the block. |
 
 ## Well-formed asks
@@ -106,7 +107,8 @@ Every block and every agent comment names its actor (`"by": "agent:<id>"` in the
       "options": ["Keep 14d / 1d: stalled claims surface after two weeks, as today",
                   "7d / 1d: stalled claims surface twice as fast, with more false alarms",
                   { "action": "Make them settings", "leads_to": "each group sets its own rhythm", "pole": "fast" }],
-      "recommend": "Make them settings", "why": "Groups differ in rhythm", "blocks": "merge" }
+      "recommend": "Make them settings", "why": "Groups differ in rhythm", "blocks": "merge",
+      "askChecked": [{ "id": null, "verdict": "none" }] }
   ],
   "review": { "builder": "agent:clerk-builder", "focus": "the stalled-claims query" }
 }
@@ -117,7 +119,7 @@ Every block and every agent comment names its actor (`"by": "agent:<id>"` in the
 |---|---|
 | `answers` | Problem ids (SP-nn) the PR answers. Same as the clerk's `Answers:` line. |
 | `made` | Decisions the PR made or executes: a decision record (`id`, 8-hex or full) or an inline one (`title`, `kind` from the seven kinds, `why`). Inline decisions that pass the four tests should become records. |
-| `asks` | Decisions it needs from the owner. `key` is unique within the PR. `id` names a `proposed` decision record when there is one. `options` and `recommend` make the ask answerable in one click; `blocks` says whether merge waits on it (`merge` or `none`). See [Well-formed asks](#well-formed-asks). |
+| `asks` | Decisions it needs from the owner. `key` is unique within the PR. `id` names a `proposed` decision record when there is one. `askChecked` records the search against decisions already taken (`consulted` lists what was weighed; `askChecked` says what each found did to this ask). `options` and `recommend` make the ask answerable in one click; `blocks` says whether merge waits on it (`merge` or `none`). See [Well-formed asks](#well-formed-asks). |
 | `review` | Who built it and what a reviewer should look at. |
 
 ## Replies, as PR comments
