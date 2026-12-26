@@ -26,7 +26,7 @@ test('a ruling needs a record; a broken block is reported', () => {
 });
 
 test('a merge-blocking ask must be answered before merge', () => {
-  const d = parseDecisions(block({ by: 'a', asks: [{ key: 'A1', question: 'q', small: true, statement: 'We will x.', why: 'w', tension: '3-9', options: ['Do x: x happens', 'Do nothing: y stays'], recommend: 'Do x', blocks: 'merge' }] }));
+  const d = parseDecisions(block({ by: 'a', asks: [{ key: 'A1', question: 'q', small: true, statement: 'We will x.', why: 'w', tension: '3-9', options: ['Do x: x happens', 'Do nothing: y stays'], recommend: 'Do x', blocks: 'merge', askChecked: [{ id: null, verdict: 'none' }] }] }));
   assert.equal(checkDecisions(d)[0].level, 'ok');
   assert.ok(checkDecisions(d, { merging: true }).some((f) => f.level === 'error'));
   const answered = answersFrom(['<!-- srs:answer ask=A1 choice="x" -->\n**Decision A1:** x']);
@@ -50,7 +50,7 @@ test('an ask offers two or more options, a status quo, and says where each leads
   assert.ok(w.some((t) => /"Do x" does not say what it leads to/.test(t)));
   assert.ok(w.some((t) => /no tension and no why_unplaced/.test(t)));
   assert.ok(w.some((t) => /none of its options/.test(t)));
-  const ok = ask({ small: true, statement: 'We will x.', why: 'w', why_unplaced: 'no compass for this domain yet', options: [{ action: 'Do x', leads_to: 'x', pole: 'p' }, { action: 'Do nothing', leads_to: 'y stays' }], recommend: 'Do x' });
+  const ok = ask({ small: true, statement: 'We will x.', why: 'w', why_unplaced: 'no compass for this domain yet', options: [{ action: 'Do x', leads_to: 'x', pole: 'p' }, { action: 'Do nothing', leads_to: 'y stays' }], recommend: 'Do x', askChecked: [{ id: null, verdict: 'none' }] });
   assert.equal(ok[0].level, 'ok');
 });
 
@@ -207,4 +207,16 @@ test('srs#998 ask D1: the block as first filed misses each article; the rewrite 
 test('a technical ask names its technical context (DC-15)', () => {
   assert.match(checklist({ ...full, form: 'technical' }, { known })[0].text, /technical_context lacks component, constraint, evidence, weigh/);
   assert.deepEqual(checklist({ ...full, form: 'technical', technical_context: { component: 'c', constraint: 'k', evidence: 'e', weigh: 'w' } }, { known }), []);
+});
+
+test('an ask is checked against decisions already taken (clerk#179): four verdicts', () => {
+  const run = (askChecked) => checkDecisions(parseDecisions(block({ by: 'a', asks: [{ key: 'A1', question: 'q?', options: ['Do x: y', 'Do nothing: z'], askChecked }] }))).filter((f) => /askChecked|check against|covers it/.test(f.text));
+  assert.match(run(undefined)[0].text, /records no check against decisions already taken/);
+  assert.match(run([])[0].text, /records no check/);
+  assert.equal(run([{ id: null, verdict: 'none' }]).length, 0, 'searched, nothing covers it');
+  assert.equal(run([{ id: '4445b9cf', verdict: 'exception' }]).length, 0);
+  assert.equal(run([{ id: '4445b9cf', verdict: 'conflicts' }]).length, 0);
+  assert.match(run([{ id: '4445b9cf', verdict: 'covers' }])[0].text, /cite it in "made" and drop the ask/);
+  assert.match(run([{ id: null, verdict: 'covers' }])[0].text, /names no decision id/);
+  assert.match(run([{ id: 'x', verdict: 'maybe' }])[0].text, /not one of covers, exception, conflicts, none/);
 });
