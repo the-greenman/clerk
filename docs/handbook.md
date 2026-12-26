@@ -976,7 +976,7 @@ Our semantics (domains, problems, tensions, principles, decisions) are developed
 
 1. **Capture verbatim.** When the owner explains the work (a story, a frustration, a theory, a ruling given in conversation; never a bare instruction, as above), record it before acting on it, as a Tier-0 note in the conversation's container (see above; before it exists, in **Narrative explorations**, `80b283ef`). One vignette per thought: a short title with the date, a `narrative` section holding the owner's words exactly as written, typos included, and a `source` section ("The owner, in conversation with <agent>, <date>; recorded verbatim"). Never paraphrase, summarise or tidy a vignette; an agent's reading of it goes into the records derived from it.
 2. **Vignettes, not a whole.** Vignettes are interconnected and need not agree. Never merge them into one document.
-3. **Derive, and point back.** A record that comes from a vignette (a problem, remedy, principle, domain, axis or pole, decision, exercise) is written as a suggestion with `derived-from` to the vignette. Look before you create: when a record already holds the meaning (a problem SP-nn, a remedy), relate to it with `evidences` instead (remedy 662030b3).
+3. **Derive, and point back.** A record that comes from a vignette (a problem, remedy, principle, domain, axis or pole, decision, exercise) is written as a suggestion with `derived-from` to the vignette. Look before you create: when a record already holds the meaning (a problem SP-nn, a remedy), relate to it with `evidences` instead (remedy 662030b3). The same holds before you make a measure, a tool, a process or a name: look for the earlier attempts, then say whether you are continuing one, changing it or refounding it. Refounding is allowed when it is chosen with that in view, and never by accident (owner, 2026-12-24, vignette 6e719db0; problem b19e7ccf).
 4. **Keep contradictions.** When a vignette contradicts another vignette, a record or the practice running today, never resolve it silently: record it, citing both, as a problem or a comment on the record (SP-104 is one). Paradox is how a domain is explored.
 5. **Cycles and spirals.** Return to the vignettes, cluster and synthesise them (the synthesiser reads a conversation's vignettes against the records derived from them, to catch drift as it evolves), and let the owner refine them; the records follow the narrative, never the other way. Domains emerge from this and are refined, all within the base domain *Semantic engineering in practice*.
 6. **Affirm the story.** The owner ticks or denies a derived record beside the words it came from (srs-web#617). Until then it is a suggestion, and work does not wait on it: confidence grades care, it does not gate. **Never ask the owner to affirm records in chat.** Affirmation is its own layer (*The affirmation layer*): the affirmation editor, not built yet (srs-web#617 is its first part), and the Affirmation review meetings, where the owner can see the structure beside the conversation it came from. A yes given in chat, without seeing that structure, is a fake decision (owner, 2026-10-25). Suggest the record and continue in the mode `clerk care` gives.
@@ -1822,12 +1822,15 @@ Facts here were checked against clerk and srs-programme on 2026-10-11. The weekl
 
 Each report records the indicators with one line each: useful, noisy or misleading. At period close a retrospective decision keeps, changes or drops each one.
 
+**The retrospective is held as a winter**, with the owner: `/winter` (`.claude/commands/winter.md`). The owner says when it begins and when it turns. It looks back, frees finished work that is stuck, lets go of what is not used (a Rebel proposes, a Challenger refutes), reads the decisions that have not settled together for what they share, and changes one thing about how we work. The first was held on 2026-12-24 without a recipe, and the command is what was learned from it. Its brief of 2026-11-03 (b875e3c8) had waited until then for a session of its own.
+
 **Gap**:
 - I2 to I4 have no computation, so they have no result records (clerk#25 does not invent them).
 - No result carries an evaluator yet: the useful/noisy/misleading line waits for the owner's session.
+- One winter has been held. Whether the command repeats what it did is not known until the second.
 
 **Open questions**:
-- Who rules on the retrospective: the owner's session, every time?
+- Who holds a winter when more than one person works here, and may a group hold its own?
 
 **Test**: Stage 15: 3 passing (routine drift, I1, measurement-result); pending: I2 to I4, revisit_when, the retrospective loop.
 
