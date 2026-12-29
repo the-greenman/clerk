@@ -935,7 +935,7 @@ The elements that keep each step moving are listed on the step (Maintained by). 
 5. **Suggest the obvious remedy.** A suggested remedy that answers the problem.
 6. **Never wait.** Recording a stop never waits on anything and never replaces fixing it.
 
-A new cause also gets a row in the table above. To read the stops: `srs find --tag flow-stop --repo <programme>`, then `relation neighbours` on a stage's exercise to count its stops. These counts are the data for choosing remedies and evolving the practice.
+A new cause also gets a row in the table above. To read the stops: `clerk flow --stops` counts the findings per stage (the count, the latest date and the problems most evidenced), lists the findings that evidence no stage, and the desk repeats it (one Running fine line per stage with stops; unplaced stops under Needs you). The raw read is `srs find --tag flow-stop --repo <programme>`, then `relation neighbours` on a stage's exercise. These counts are the data for choosing remedies and evolving the practice.
 
 
 #### Driving a unit (holon) to delivery
