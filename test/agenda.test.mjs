@@ -153,6 +153,7 @@ test('a report marker may tag its group; the cycle reads the same either way', (
   const counted = (n) => ({ body: `<!-- wg-report cycle=2026-10-14 group=wg:a for-owner=${n} -->\nreport` });
   assert.deepEqual([A.reportGroup(counted(0)), A.forOwner(counted(0)), A.forOwner(counted(3)), A.forOwner(counted('none')), A.forOwner(tagged), A.forOwner(undefined)], ['wg:a', 0, 3, null, null, null]);
   assert.equal(A.isReport({ body: 'Re: wg-report cycle=2026-10-14 (u)' }), false);
+  assert.equal(A.reportCycle({ body: '<!-- wg-report group=wg:a -->', created_at: '2026-10-14T11:30:00Z' }), '2026-10-14');
   const six = [1, 2, 3, 4, 5, 6].map((id) => ({ id, author_association: 'OWNER', ...counted(id < 3 ? 0 : 1) }));
   assert.deepEqual(A.agendaReports(six, 2).map((c) => c.id), [1, 2, 5, 6]);
   assert.deepEqual(A.sessionReportItems([{ group: 'A', label: 'wg:a', records: [] }], new Set(), A.agendaReports(six, 2), new Set()).map((x) => x.comment.id), [5, 6]);
