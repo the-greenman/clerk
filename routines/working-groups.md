@@ -8,7 +8,7 @@ The rules live in the group's charter records in srs-programme (not in this repo
 
 The group has four members: Steward, Builder, Reviewer and the Analyst (scout; added by decision b447e8ea, still `proposed`, so not yet ratified), whose standing job is to keep the queue fed. It acts only when the latest cycle report forecasts "Queue running dry", finds ruling-backed work in conformance gaps and unimplemented rulings, and files it as ready issues for the Builder. It never builds, reviews, merges or sets a priority; anything needing a new ruling becomes a proposed decision for the owner, not work.
 
-Current settings: cycle closes daily at 11:30 UTC · budget 10 delegated merges per cycle · pause after 2 unacknowledged reports.
+Current settings: cycle closes daily at 11:30 UTC · budget 10 delegated merges per cycle · pause after 2 unacknowledged reports that bring the owner something new.
 
 ## 1. Who acts, and what starts them
 
@@ -153,7 +153,7 @@ flowchart TD
   D --> P["Report posted on semanticops.com#31<br/>first line: wg-report marker"]
   P --> A{"Owner receives it in a session, or reacts with a thumbs-up?"}
   A -->|yes| OK(["Acknowledged: group keeps going"])
-  A -->|no| K{"The last 2 reports<br/>both unacknowledged?"}
+  A -->|no| K{"The last 2 reports with something new for the owner<br/>both unacknowledged?"}
   K -->|no| GO(["Group keeps going, within budget"])
   K -->|yes| PS["Paused: no new claims.<br/>Open PRs are still reviewed, repaired and merged."]
   PS --> A2{"Owner receives a report (or a thumbs-up)"}
