@@ -19,6 +19,16 @@ test('a paused group puts its unreceived reports first in Needs you', () => {
   assert.match(rows[1], /assigned to you/);
 });
 
+test('a report with nothing new for the owner is a count under Running fine; one with news says what it brings (clerk#330)', () => {
+  const c = (id, date, n, text) => ({ ...report(id, date), body: `<!-- wg-report cycle=${date} group=wg:A for-owner=${n} -->\nA: cycle\n1. Decisions for you: ${text}` });
+  const quiet = deskBody({ now: NOW, groups: [group('A', 'ok')], reportComments: [c(1, '2026-10-13', 0, 'none new')] });
+  assert.match(quiet, /## Needs you\n\nNothing needs you\./);
+  assert.match(quiet.split('## Running fine')[1], /- 1 group report with nothing new for you: no receipt needed\./);
+  const mixed = needsYou(deskBody({ now: NOW, groups: [group('A', 'ok')], reportComments: [c(1, '2026-10-13', 0, 'none new'), c(2, '2026-10-14', 1, 'may X replace Y?')] }));
+  assert.match(mixed, /unreceived:\*\* A \(cycles 10-14\)/);
+  assert.match(mixed, /1 unreceived; .* 10-14: may X replace Y\?/);
+});
+
 test('an assigned issue shows its age in days', () => {
   const body = deskBody({ now: NOW, assigned: [{ repo: 'srs-web', number: 563, title: 't', url: 'https://x/563', createdAt: '2026-10-05T07:00:00Z' }] });
   assert.match(needsYou(body), /\[srs-web#563\]\(https:\/\/x\/563\) \(10 days\)/);

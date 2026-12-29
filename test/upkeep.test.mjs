@@ -160,6 +160,13 @@ test('a group pauses when its latest reports are all unacknowledged', () => {
   assert.equal(pauseState(rs([rep(7, L), rep(8)]), new Set(), 2), 'paused: 2 reports unacknowledged', 'untagged reports count for every group');
   assert.equal(pauseState(pauseReports([rep(6), rep(7), rep(8)], L, 3), new Set(), 3), 'paused: 3 reports unacknowledged', 'the limit is the charter\'s');
   assert.equal(pauseState(rs([rep(7), rep(8)]), null, 2), 'paused: reports unreadable', 'fail closed');
+  // clerk#330: a report with nothing new for the owner asks for no receipt
+  const n = (id, x) => { const r = rep(id, L); return { ...r, body: r.body.replace(' -->', ` for-owner=${x} -->`) }; };
+  assert.equal(pauseState(rs([n(6, 0), n(7, 0), n(8, 0)]), new Set(), 2), 'ok', 'only empty reports');
+  assert.equal(pauseState(rs([n(7, 1), n(8, 0)]), new Set(), 2), 'ok', 'one with news');
+  assert.equal(pauseState(rs([n(6, 1), n(7, 0), n(8, 2)]), new Set(), 2), 'paused: 2 reports unacknowledged', 'an empty report between two does not hide them');
+  assert.equal(pauseState(rs([n(6, 1), n(7, 2), n(8, 0)]), new Set(), 2), 'paused: 2 reports unacknowledged', 'an empty report does not lift a pause');
+  assert.equal(pauseState(rs([rep(7, L), n(8, 'none')]), new Set(), 2), 'paused: 2 reports unacknowledged', 'no count, or not a number, counts as before');
   assert.equal(pauseState(null, new Set(), 2), 'paused: reports unreadable');
   assert.equal(pauseState([], new Set(), undefined), 'paused: no pause limit in the charter');
 });

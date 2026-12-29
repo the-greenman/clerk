@@ -150,6 +150,8 @@ test('a report marker may tag its group; the cycle reads the same either way', (
   assert.equal(A.reportGroup(tagged), 'wg:agent-editor');
   assert.equal(A.reportCycle(plain), '2026-10-14');
   assert.equal(A.reportGroup(plain), undefined);
+  const counted = (n) => ({ body: `<!-- wg-report cycle=2026-10-14 group=wg:a for-owner=${n} -->\nreport` });
+  assert.deepEqual([A.reportGroup(counted(0)), A.forOwner(counted(0)), A.forOwner(counted(3)), A.forOwner(counted('none')), A.forOwner(tagged), A.forOwner(undefined)], ['wg:a', 0, 3, null, null, null]);
 });
 
 // Stalled work (clerk#38): read-only, three kinds, N configurable.
