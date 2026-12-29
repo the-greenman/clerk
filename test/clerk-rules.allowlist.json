@@ -16,7 +16,6 @@
   },
   "5": [
     "lib/practice/agenda.mjs: EXERCISE_TYPE",
-    "lib/practice/agenda.mjs: REPORT_MARK",
     "lib/practice/agenda.mjs: STALLED_DEFAULTS",
     "lib/practice/agenda.mjs: checksState",
     "lib/practice/agenda.mjs: escalationScreen",

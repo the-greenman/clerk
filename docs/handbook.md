@@ -914,7 +914,7 @@ The elements that keep each step moving are listed on the step (Maintained by). 
 | `ready` issues nobody takes | no lane label (Routing to a group), or the routine cannot reach the repo | `clerk queue`, the routine's run log |
 | A group merges nothing | builder or reviewer trigger missing or disabled | `clerk routines --check <dump>` |
 | A decision you were asked for never appears in a session | it exists only as PR text, or is in no decision log | `clerk desk` ("in no log") |
-| A group stops | two unreceived reports | `clerk desk`, then a session's Reports |
+| A group stops | two unreceived reports that bring the owner something new | `clerk desk`, then a session's Reports |
 | A working-group PR with an approving quorum does not merge | its own diff changed after the review, or its repository requires no status checks, so the quorum does not carry (decision af1c9258) | `clerk quorum <repo#n>`; `clerk upkeep` digest, the group's waits |
 | Sibling PRs of one issue conflict | tasks of one sequence built in parallel, appending to one file (finding 9dfbda06) | `clerk pr-tree` (overlap) |
 | Two PRs make the same change | two issues for one fix (finding 2ea3eb56) | `clerk pr-tree`, a search of open PRs before building |
@@ -1259,7 +1259,7 @@ flowchart TD
 
 **Quorum and merge.** A group PR merges only when a builder and a *different* reviewer agree on the change, the gates are green, the cycle's budget is not spent. A pause never holds a PR that is already open (decision 1f65883b). The reviewer posts a `<!-- wg-quorum -->` comment; `pr-upkeep` checks it every 15 minutes and merges. A quorum approves the PR's change, not a commit (decision af1c9258): it holds on a later head whose own diff is unchanged, in a repository whose default branch requires status checks. A diff that changed, by a conflict resolution or any edit, needs a new review.
 
-**Pause.** If the owner leaves two cycle reports unacknowledged, each bringing something new for the owner, the group pauses: it claims no new work and makes no decision, but it still reviews, repairs, rebases and merges the pull requests it already has open, within its mandate and budget. The owner's thumbs-up on a report comment, from the owner account, receives it, as does receiving it in a session (decision 1f65883b). A report that brings the owner nothing new asks for no receipt (decision d1aa198b, clerk#330): its first line says `for-owner=0`, and the desk only counts it. Silence slows the group down rather than letting it run unwatched.
+**Pause.** If the owner leaves two cycle reports unacknowledged, each bringing something new for the owner, the group pauses: it claims no new work and makes no decision, but it still reviews, repairs, rebases and merges the pull requests it already has open, within its mandate and budget. The owner's thumbs-up on a report comment, from the owner account, receives it, as does receiving it in a session (decision 1f65883b). A report that brings the owner nothing new asks for no receipt (decision d1aa198b, clerk#330): its first line says `for-owner=0`, and the desk only counts it. An item counts once, in the report that first brings it. So one item left waiting never pauses a group by itself, however old it is: the desk keeps showing it. Silence slows the group down rather than letting it run unwatched.
 
 **The central group.** Work with no `wg:` label belongs to the central group, SemanticOps, held by the Owner role. Its seats are the owner's builder and reviewer, plus agents `authorised-by` the Owner role, such as the nightly `agent:unattended-worker`. The central group never claims a delegated group's work.
 
@@ -1699,7 +1699,7 @@ Facts here were checked against clerk and srs-programme on 2026-10-11. The weekl
 **Status**: partial
 
 **Practice**:
-- **WG Third-party ready** (semanticops.com#31, `wg:third-party-ready`): in force. Charter decision `00567bf1`, group role `834b61fd` (the Owner role `delegates` to it), decision log `88c32389`. Charter fields on the role: quorum of 2 with the reviewer required, budget 10 delegated merges per cycle, cycle close 11:30 UTC, pause after 2 unacknowledged reports.
+- **WG Third-party ready** (semanticops.com#31, `wg:third-party-ready`): in force. Charter decision `00567bf1`, group role `834b61fd` (the Owner role `delegates` to it), decision log `88c32389`. Charter fields on the role: quorum of 2 with the reviewer required, budget 10 delegated merges per cycle, cycle close 11:30 UTC, pause after 2 unacknowledged reports that bring the owner something new.
 - **WG Agent-supported editor** (semanticops.com#29, `wg:agent-editor`): chartered by `clerk charter`, charter decision `384a704a`, role `1fc9ce85`, log `e509eb61`.
 - **WG SRS operations** (`wg:srs-ops`): proposed only, not chartered (clerk#56, `plans/wg-srs-operations.md`). Domain SRS operations, five seats (steward, analyst, synthesizer, builder, reviewer), each seat built on a stance (chapter "Stances").
 - **Central group** (SemanticOps, the Owner role) holds all work with no `wg:` label.

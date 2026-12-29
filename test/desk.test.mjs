@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { agendaReports } from '../lib/practice/agenda.mjs';
 import { deskBody as body0, heldBecause, postGuard, guardWarning } from '../lib/practice/desk.mjs';
 const GATES = { auto: 'gate:auto-merge', owner: 'gate:owner-merge' }; // the programme's merge_gate bindings (test/workflow.fixture.json)
 const deskBody = (input) => body0({ gates: GATES, ...input });
@@ -24,6 +25,10 @@ test('a report with nothing new for the owner is a count under Running fine; one
   const quiet = deskBody({ now: NOW, groups: [group('A', 'ok')], reportComments: [c(1, '2026-10-13', 0, 'none new')] });
   assert.match(quiet, /## Needs you\n\nNothing needs you\./);
   assert.match(quiet.split('## Running fine')[1], /- 1 group report with nothing new for you: no receipt needed\./);
+  // older than the comments the desk checks: its record is still not an unread report
+  const days = ['09', '10', '11', '12', '13', '14', '15'], many = days.map((d, i) => c(i + 1, `2026-10-${d}`, 0, 'none new'));
+  const recs = days.map((d) => ({ instanceId: `r${d}`, record: { fieldValues: { run_date: `2026-10-${d}`, chose: 'x' } } }));
+  assert.match(deskBody({ now: NOW, groups: [{ ...group('A', 'ok'), runReports: recs }], reportComments: agendaReports(many) }), /Nothing needs you\./);
   const mixed = needsYou(deskBody({ now: NOW, groups: [group('A', 'ok')], reportComments: [c(1, '2026-10-13', 0, 'none new'), c(2, '2026-10-14', 1, 'may X replace Y?')] }));
   assert.match(mixed, /unreceived:\*\* A \(cycles 10-14\)/);
   assert.match(mixed, /1 unreceived; .* 10-14: may X replace Y\?/);

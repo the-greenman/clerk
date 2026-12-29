@@ -167,6 +167,9 @@ test('a group pauses when its latest reports are all unacknowledged', () => {
   assert.equal(pauseState(rs([n(6, 1), n(7, 0), n(8, 2)]), new Set(), 2), 'paused: 2 reports unacknowledged', 'an empty report between two does not hide them');
   assert.equal(pauseState(rs([n(6, 1), n(7, 2), n(8, 0)]), new Set(), 2), 'paused: 2 reports unacknowledged', 'an empty report does not lift a pause');
   assert.equal(pauseState(rs([rep(7, L), n(8, 'none')]), new Set(), 2), 'paused: 2 reports unacknowledged', 'no count, or not a number, counts as before');
+  for (const line of [`<!-- wg-report cycle=2026-10-08 for-owner=2 group=${L} -->`, `<!-- wg-report cycle=2026-10-08 group=${L} for-owner= -->`, `<!-- wg-report cycle=2026-10-08 group=${L} for-owner=2 items -->`,
+    `<!-- wg-report cycle=2026-10-08 group=${L} for-owner=2-->`, `\n<!--  wg-report  cycle=2026-10-08  group=${L}  for-owner=2 extra=1 -->`, `<!-- wg-report group=${L} -->`])
+    assert.equal(pauseState(rs([rep(7, L), { ...rep(8, L), body: `${line}\nreport` }]), new Set(), 2), 'paused: 2 reports unacknowledged', `still a report: ${line}`);
   assert.equal(pauseState(null, new Set(), 2), 'paused: reports unreadable');
   assert.equal(pauseState([], new Set(), undefined), 'paused: no pause limit in the charter');
 });
