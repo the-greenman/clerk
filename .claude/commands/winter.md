@@ -3,7 +3,7 @@ description: Hold a winter with the owner - let go of what is not used, read wha
 argument-hint: "[since <date of the last winter>]"
 ---
 
-A winter is the pruning half of the cycle of information, and it is how the retrospective is held (handbook, *Measurement and retrospective*). It works on how we work. Output is the wrong thing to count in it. **The owner says when it begins and when it turns.** No date and no agent does.
+A winter slows the making of things, so that we can look inward at how we work out whether we are making the right things. It is still generative: new understanding is made in it, and it is a chance to make changes without the pressure of delivering ongoing work (owner, 2026-12-29). Letting go is one step of it. It is how the retrospective is held (handbook, *Measurement and retrospective*). It works on how we work. Output is the wrong thing to count in it. **The owner says when it begins and when it turns.** No date and no agent does.
 
 Take the steps in order. The owner can stop after any of them. Write as you go, so that a stopped winter still leaves something.
 
@@ -50,7 +50,7 @@ Take what steps 2 to 4 turned up and play some of it through, by `/dream`. The d
 
 ## 6. Change one thing about how we work
 
-Choose the smallest change that would carry a statement from step 4 or 5, in the place where it already belongs: a rule in the handbook, a check in a tool, a line in a brief. Say what would show it wrong. Prefer removing to adding.
+Choose the smallest change that would carry a statement from step 4 or 5, in the place where it already belongs: a rule in the handbook, a check in a tool, a line in a brief. Say what would show it wrong. When two changes would do the same, take the one that removes something.
 
 ## 7. Close
 
