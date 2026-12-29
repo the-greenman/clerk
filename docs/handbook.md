@@ -1944,7 +1944,10 @@ next_action: what happens, and who does it, once it is decided
 Decision asked: <one sentence: the choice between the courses of action in the srs-decisions block (docs/pr-decisions.md, Well-formed asks)>
 Unblocks: <what proceeds once it is answered>
 If not now: <what waits, and the cost of waiting>
+Checked: <the decision logs searched (the change's group first, then the boundaries it narrows from) and what each found: covers | exception | conflicts | none>
 ```
+
+The `Checked:` line is the prose form of `askChecked` in the srs-decisions block (clerk#179). A decision that **covers** the ask is cited in `made` and the ask is dropped; the owner can also answer any ask "already decided: <id>" (see `/session`).
 
 **T7. Escalation** is the existing one: one proposed decision with the fact, why it matters, the options and their consequences, and a recommendation ([decision-log.md](decision-log.md)).
 

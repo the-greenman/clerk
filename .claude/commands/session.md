@@ -46,6 +46,7 @@ Map each instruction to clerk flags. Ask, rather than guess, when an instruction
 | add attendee X | `--attendee <record id or prefix>` |
 | transcript at <path> | `--transcript <path>` |
 | receive report N | `--receive <report id>`: the session `receives` the run-report record and gives the thumbs-up on its report comment; needs no quorum. A report that is a comment only has the id `comment:<comment id>` |
+| already decided: <id> (on an ask or a decision) | the ask is covered by a decision already taken (clerk#179). Check the id is a decision record in scope (`srs find --type com.semanticops.method/decision --text <id>`), then answer the PR ask with the reply comment `<!-- srs:answer ask=<key> choice="Already decided: <id>" -->` (docs/pr-decisions.md), and ask the builder to cite it in `made`; for a proposed decision, `--comment-on <id> --comment "Already decided: <id>"` and set it aside only if the owner says so |
 | merge PR … | `gh api -X PUT repos/the-greenman/<repo>/pulls/<n>/merge -f merge_method=merge` (REST; works locally and in the cloud), only when the owner names it |
 
 Before writing, read the plan back with `--dry-run`:
