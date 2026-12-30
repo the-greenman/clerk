@@ -5,7 +5,7 @@ on:
   push:
   pull_request:
 env:
-  SRS_RUST_CLI_TAG: v0.1.0-build.735
+  SRS_RUST_CLI_TAG: v0.1.0-build.737
 jobs:
   handbook:
     runs-on: ubuntu-latest
