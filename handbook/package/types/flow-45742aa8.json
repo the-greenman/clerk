@@ -1,0 +1,62 @@
+{
+  "id": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "namespace": "com.semanticops.handbook",
+  "name": "flow",
+  "version": 1,
+  "description": "A named journey through the parts of the development flow. Its container walks them in order.",
+  "fields": [
+    {
+      "fieldId": "9f37ca46-6e84-4e2b-b9bc-96e6b8412bfa",
+      "order": 0,
+      "required": true
+    },
+    {
+      "fieldId": "21641147-46a0-4343-bdab-4e0a26ed2226",
+      "order": 1,
+      "required": true,
+      "displayLabel": "What it carries"
+    },
+    {
+      "fieldId": "61d9eea2-4ace-4fd0-ae26-d716caba8186",
+      "order": 2,
+      "required": true,
+      "displayLabel": "Starts when"
+    },
+    {
+      "fieldId": "b8115a53-502b-407a-8214-d8ccf3f0d5cb",
+      "order": 3,
+      "required": true,
+      "displayLabel": "Ends with"
+    },
+    {
+      "fieldId": "cb37bd04-e9aa-4504-bc41-d8374ca3a52a",
+      "order": 4,
+      "required": true,
+      "displayLabel": "Works today"
+    },
+    {
+      "fieldId": "8901b97c-1728-4545-9aad-e89b8682b4e7",
+      "order": 5,
+      "required": false,
+      "displayLabel": "Gap"
+    },
+    {
+      "fieldId": "fb3d43a0-445f-4594-82fc-52ec99759fb0",
+      "order": 6,
+      "required": true,
+      "displayLabel": "Confidence"
+    },
+    {
+      "fieldId": "cd0512ef-53f7-404d-b739-5e5ac8319686",
+      "order": 7,
+      "required": true,
+      "displayLabel": "Evidence"
+    }
+  ],
+  "identityFieldId": "9f37ca46-6e84-4e2b-b9bc-96e6b8412bfa",
+  "aiGuidance": {
+    "purpose": "One kind of journey (a bug, a holon, a spec change). The record is the identity of a container whose members, in order, are the flow-step records it passes through. A step may be in many flows and is never copied."
+  },
+  "createdAt": "2026-12-30T10:25:30.666557914+00:00",
+  "$schema": "https://srs.semanticops.com/schema/2.0/type.json"
+}

@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-30T10:25:35.391899524+00:00",
+  "fields": [
+    {
+      "definitionId": "9aabee0d-c0a7-470a-b72d-a49bfe5e7964",
+      "definitionType": "field",
+      "namespace": "com.semanticops.comments",
+      "name": "proposed_relation",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    },
+    {
+      "definitionId": "d34c8983-3b82-49b0-ac59-acd7ead5180a",
+      "definitionType": "field",
+      "namespace": "com.semanticops.comments",
+      "name": "comment_text",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    },
+    {
+      "definitionId": "fc28c45f-ecf2-4ded-b152-f9cbf93074c4",
+      "definitionType": "field",
+      "namespace": "com.semanticops.comments",
+      "name": "kind",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    }
+  ],
+  "types": [
+    {
+      "definitionId": "11cd0a5f-8c3f-4ec2-a055-5b9f56c5b0bc",
+      "definitionType": "type",
+      "namespace": "com.semanticops.comments",
+      "name": "comment",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    },
+    {
+      "definitionId": "11cd0a5f-8c3f-4ec2-a055-5b9f56c5b0bc",
+      "definitionType": "type",
+      "namespace": "com.semanticops.comments",
+      "name": "comment",
+      "version": 2,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    }
+  ],
+  "views": [],
+  "blueprints": [],
+  "protocols": [],
+  "relationTypes": [
+    {
+      "definitionId": "94dc4240-84d2-49c2-863a-6af431cd3fcb",
+      "definitionType": "relation-type",
+      "namespace": "com.semanticops.comments",
+      "name": "com.semanticops.comments/comments-on",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    },
+    {
+      "definitionId": "9657efc7-286b-4acc-8570-041c346ebe54",
+      "definitionType": "relation-type",
+      "namespace": "com.semanticops.comments",
+      "name": "com.semanticops.comments/proposes-link-to",
+      "version": 1,
+      "mode": "upstream-tracked",
+      "importedAt": "2026-12-30T10:25:35.391899524+00:00",
+      "sourcePackageId": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+      "sourcePackageName": "com.semanticops.comments",
+      "sourcePackageVersion": "1.1.0",
+      "conflictState": "clean"
+    }
+  ]
+}

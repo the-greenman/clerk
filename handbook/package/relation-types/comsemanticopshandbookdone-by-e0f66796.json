@@ -1,0 +1,13 @@
+{
+  "id": "e0f66796-d8d8-4310-a7fa-1d6766a0cf25",
+  "version": 1,
+  "key": "com.semanticops.handbook/done-by",
+  "namespace": "com.semanticops.handbook",
+  "label": "Done by",
+  "description": "The part is carried out by this element: a role, agent, routine, workflow, command or client.",
+  "category": "association",
+  "createdAt": "2026-12-30T10:25:30.737822177+00:00",
+  "canonicalDirection": "source is the flow-step; target is the element that acts",
+  "status": "active",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}

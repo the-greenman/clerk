@@ -1,0 +1,13 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json",
+  "canonicalDirection": "Comment proposes link to Target",
+  "category": "association",
+  "createdAt": "2026-10-28T00:00:00Z",
+  "description": "A suggestion comment proposes a link from the record it comments on to the target (comment -> target); its proposed_relation field names the relation type.",
+  "id": "9657efc7-286b-4acc-8570-041c346ebe54",
+  "irreflexive": true,
+  "key": "com.semanticops.comments/proposes-link-to",
+  "label": "proposes link to",
+  "namespace": "com.semanticops.comments",
+  "version": 1
+}

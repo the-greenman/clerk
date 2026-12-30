@@ -1,0 +1,27 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/package-manifest.json",
+  "title": "comments",
+  "description": "",
+  "status": "active",
+  "createdAt": "2026-12-30T10:25:35.391590876+00:00",
+  "fields": [
+    "fields/proposedrelation-9aabee0d.json",
+    "fields/commenttext-d34c8983.json",
+    "fields/kind-fc28c45f.json"
+  ],
+  "types": [
+    "types/comment-11cd0a5f.json",
+    "types/comment-11cd0a5f-v2.json"
+  ],
+  "relationTypes": [
+    "relation-types/comsemanticopscommentscomments-on-94dc4240.json",
+    "relation-types/comsemanticopscommentsproposes-link-to-9657efc7.json"
+  ],
+  "views": [],
+  "compositions": [],
+  "blueprints": [],
+  "id": "9092f84e-fb94-4f81-a523-0f7ef5b02194",
+  "namespace": "com.semanticops.comments",
+  "name": "comments",
+  "version": "1.1.0"
+}

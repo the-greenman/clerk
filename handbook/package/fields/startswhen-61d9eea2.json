@@ -1,0 +1,15 @@
+{
+  "id": "61d9eea2-4ace-4fd0-ae26-d716caba8186",
+  "namespace": "com.semanticops.handbook",
+  "name": "starts_when",
+  "version": 1,
+  "description": "What starts this flow.",
+  "aiGuidance": {
+    "purpose": "The event or need that puts something into the flow, in one sentence."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "markdown"
+  },
+  "createdAt": "2026-12-30T10:25:16.164286094+00:00"
+}

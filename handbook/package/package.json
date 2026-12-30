@@ -28,16 +28,25 @@
     "fields/remedies-45245ff3.json",
     "fields/evidence-cd0512ef.json",
     "fields/flow-21b97e1a.json",
-    "fields/maintainedby-59709e3d.json"
+    "fields/maintainedby-59709e3d.json",
+    "fields/kind-bb1d6bca-v2.json",
+    "fields/startswhen-61d9eea2.json",
+    "fields/endswith-b8115a53.json"
   ],
   "types": [
     "types/chapter-1b1c9741.json",
     "types/stage-700789ba.json",
     "types/element-ad49acae.json",
-    "types/flow-step-918b144e.json"
+    "types/flow-step-918b144e.json",
+    "types/flow-step-918b144e-v2.json",
+    "types/element-ad49acae-v2.json",
+    "types/flow-45742aa8.json"
   ],
   "relationTypes": [
-    "relation-types/comsemanticopshandbookflows-to-425e9040.json"
+    "relation-types/comsemanticopshandbookflows-to-425e9040.json",
+    "relation-types/comsemanticopshandbookdone-by-e0f66796.json",
+    "relation-types/comsemanticopshandbookreads-1b5425f0.json",
+    "relation-types/comsemanticopshandbookwrites-44d9b67f.json"
   ],
   "views": [
     "views/chapter-view-1db1fffa.json",

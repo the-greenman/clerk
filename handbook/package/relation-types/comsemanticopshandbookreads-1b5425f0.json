@@ -1,0 +1,13 @@
+{
+  "id": "1b5425f0-2452-42f6-9975-b8ac57d3ee6d",
+  "version": 1,
+  "key": "com.semanticops.handbook/reads",
+  "namespace": "com.semanticops.handbook",
+  "label": "Reads",
+  "description": "The part needs this element to do its work.",
+  "category": "association",
+  "createdAt": "2026-12-30T10:25:30.810680493+00:00",
+  "canonicalDirection": "source is the flow-step; target is the element read",
+  "status": "active",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}
