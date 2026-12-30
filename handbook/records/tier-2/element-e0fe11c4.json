@@ -1,0 +1,21 @@
+{
+  "instanceId": "e0fe11c4-78c0-4ac6-874a-46138e5336f4",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk flow",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Shows the links an issue has and lacks, and where work stopped."
+  },
+  "createdAt": "2026-12-30T10:52:16.615505569+00:00",
+  "updatedAt": "2026-12-30T10:52:16.615511202+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

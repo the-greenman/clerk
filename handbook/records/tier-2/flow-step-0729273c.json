@@ -1,0 +1,26 @@
+{
+  "instanceId": "0729273c-1f4f-473c-8057-100860437a9b",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Write and merge",
+    "meaning": "One session record, its links, an acts file, then a signed self-merging pull request.",
+    "status": "working",
+    "mover_kind": "auto",
+    "gaps": [
+      "A failure half way leaves half a session behind; the words are printed so they are not lost."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. lib/adapters/session.mjs:75-155"
+  },
+  "createdAt": "2026-12-30T10:52:28.973923342+00:00",
+  "updatedAt": "2026-12-30T10:52:28.973930457+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

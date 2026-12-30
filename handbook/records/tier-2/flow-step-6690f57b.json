@@ -1,0 +1,27 @@
+{
+  "instanceId": "6690f57b-02eb-4d86-b08b-69f7fe242293",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Update or arm the branch",
+    "meaning": "Bring a behind branch up to date, or let GitHub merge it by itself once required checks pass.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "arming only in srs-programme or repos with required checks",
+    "gaps": [
+      "A group pull request that has not passed review is not kept up to date, so it falls further behind."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. upkeep.mjs:routePR; open pull request list 2026-12-30"
+  },
+  "createdAt": "2026-12-30T10:52:25.851450319+00:00",
+  "updatedAt": "2026-12-30T10:52:25.851456916+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

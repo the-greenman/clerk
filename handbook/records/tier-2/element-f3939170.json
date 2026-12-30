@@ -1,0 +1,21 @@
+{
+  "instanceId": "f3939170-f840-41aa-8288-79e12b7797b5",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk questions",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Lists held issues and escalates one."
+  },
+  "createdAt": "2026-12-30T10:52:16.151333683+00:00",
+  "updatedAt": "2026-12-30T10:52:16.151343127+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

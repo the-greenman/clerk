@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Development flow</title>
+<meta name="claude:search" content="A zoomable map of a software team's development flow: conversation, meaning, remedies, issues, building, review, release and learning. Open a stage to see its steps, open a step to see what happens inside it, follow one journey through, and leave notes on any part. Also: process map, workflow diagram.">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#23282d);--ink:light-dark(#101214,#f1f3f5);--soft:light-dark(#4a535b,#aab4bd);--line:light-dark(#aab4bc,#48525b);--red:light-dark(#c91d11,#ff6a5c);--head:light-dark(#101214,#0b0d0f);--sel:light-dark(#101214,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:start;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--head);color:#fff;padding:8px max(16px,2vw);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+header h1{font-size:20px;font-weight:600;margin-inline-end:auto}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{flex:none;padding:10px 12px;min-height:44px;border-bottom:3px solid transparent;color:#c3ccd3}
+nav button[aria-current=true]{color:#fff;border-color:#ff6a5c}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px max(16px,2vw) 0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-inline-end:auto}
+.crumbs button{min-height:44px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.crumbs b{font-weight:600}
+select{height:44px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:0 8px;font-size:16px;max-width:100%}
+.key{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;color:var(--soft)}
+.key button{display:flex;align-items:center;gap:7px;min-height:44px}
+.key button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+#stage{overflow:auto;padding:14px max(16px,2vw) 60px}
+#side{overflow:auto;background:var(--card);padding:18px 20px 60px;border-inline-start:1px solid var(--line)}
+main.wide{grid-template-columns:minmax(0,1fr)}main.wide #side{display:none}
+.zoom{animation:zoom .28s ease-out}.zoomout{animation:zoomout .28s ease-out}
+@keyframes zoom{from{transform:scale(.86);opacity:.2}}@keyframes zoomout{from{transform:scale(1.1);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.zoom,.zoomout{animation:none}}
+
+/* the mark every part carries: what it means depends on the lens */
+.m{flex:none;display:inline-block;width:13px;height:13px;border:2px solid var(--ink);border-radius:3px}
+.m.full{background:var(--ink)}.m.half{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.m.none{border-style:dashed;border-color:var(--soft)}.m.red{background:var(--red);border-color:var(--red)}
+
+/* the whole */
+.ring{position:relative;display:grid;gap:40px 40px;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1600px;margin:auto;padding-inline:34px;
+ grid-template-areas:"p0 p1 p2 p3 p4" "b1 b1 b0 b0 b0" "p8 p8 p7 p6 p5"}
+.ring.plain{grid-template-areas:none}.ring.plain>.phase{grid-area:auto!important} /* another number of stages than nine and two: no drawn ring, plain rows */
+.ring svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.phase{background:var(--card);border-radius:6px;padding:12px 14px 14px;border-top:5px solid var(--ink);position:relative;align-self:stretch}
+.phase.beside{border-top-style:dashed;border-top-width:3px;border-color:var(--soft)}
+.phase h2{font-size:22px;font-weight:600}
+.phase>button{display:block;width:100%}
+.phase>button:hover h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.phase p{font-size:14px;line-height:1.4;color:var(--soft);margin:3px 0 8px}
+.phase .way{color:var(--ink);margin:0 0 6px}
+.phase ul{list-style:none;padding:0}
+.phase ul{columns:200px 3;column-gap:18px}
+.phase li button{display:flex;align-items:baseline;gap:8px;width:100%;font-size:14.5px;line-height:1.3;padding:5px 0;break-inside:avoid}
+.phase li{break-inside:avoid}.phase li .m{translate:0 1px}
+.phase li button:hover{text-decoration:underline;text-underline-offset:3px}
+.dim{opacity:.4}.dim .dim{opacity:1}
+.n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:light-dark(#fff,#16191c);font:600 12px/20px Inter;text-align:center;padding:0 5px}
+.note{flex:none;margin-inline-start:auto;font:600 12px/18px Inter;border:1.5px solid var(--red);color:var(--red);border-radius:3px;padding:0 5px}
+
+/* inside a phase or a step */
+.intro{max-width:760px;margin-bottom:18px}.intro h2{font-size:clamp(26px,3vw,38px);font-weight:600}.intro p{margin-top:6px;font-size:17px}
+.ports{display:flex;flex-wrap:wrap;gap:6px 10px;margin-bottom:26px;font-size:14px;align-items:center;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:4px;padding:5px 9px;font-size:14px;line-height:1.35;color:var(--ink)}
+button.chip:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.flow{position:relative;display:grid;gap:62px;max-width:1080px}
+.flow>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px;align-items:stretch}
+.step{position:relative;background:var(--card);border-radius:6px;border:2px solid transparent;max-width:520px;width:100%;justify-self:center}
+.step.theory{border:2px dashed var(--soft);background:color-mix(in srgb,var(--card) 60%,var(--bg))}
+.step.sel{border:2px solid var(--sel)}
+.step>.hit{display:block;width:100%;padding:12px 14px}
+.step h3{font-size:18px;font-weight:600;display:flex;gap:9px;align-items:center}
+.step p{font-size:14.5px;line-height:1.42;color:var(--soft);margin-top:5px}
+.step .who{color:var(--ink);font-size:13.5px}
+.open{display:block;width:100%;border-top:1px solid var(--line);padding:9px 14px;min-height:44px;font-size:14px;font-weight:500}
+.open:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.jump{padding:0 14px 12px;display:grid;gap:4px;font-size:13.5px}
+.jump button{color:var(--soft)}.jump button b{color:var(--ink);font-weight:600}.jump button:hover b{text-decoration:underline}
+.when{position:absolute;transform:translateY(-100%);font-size:13.5px;line-height:1.25;max-width:230px;color:var(--ink)}.when.l{transform:translate(-100%,-100%);text-align:end}.when.top{transform:none}.when.l.top{transform:translateX(-100%)}
+.io{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:26px;max-width:1080px}
+.io h3,#side h3{font-size:14px;font-weight:600;margin-bottom:6px;font-family:Inter}
+.io div{display:flex;flex-wrap:wrap;gap:6px;align-content:start}.io h3{flex-basis:100%}
+
+#side h2{font-size:24px;font-weight:600;margin-bottom:6px}
+#side section{margin-top:18px}#side .chips{display:flex;flex-wrap:wrap;gap:6px}
+#side p,#side li{font-size:15px;line-height:1.48}#side ul{padding-inline-start:18px}#side li+li{margin-top:6px}
+#side .facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:14px}#side .facts span{display:flex;gap:7px;align-items:center}
+#side details{margin-top:18px;font-size:14px;color:var(--soft)}#side details p{font-size:14px;overflow-wrap:anywhere}
+summary{min-height:32px;cursor:pointer}
+.go{display:grid;gap:8px}.go button{font-size:15px;line-height:1.4}.go button b{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.notes{border-top:3px solid var(--red);padding-top:12px}
+.notes blockquote{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.notes small{display:block;color:var(--soft);font-size:13px}
+.notes small button{text-decoration:underline;min-height:32px;margin-inline-start:8px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:9px;font-size:16px;resize:vertical}
+.go2{background:var(--ink);color:var(--card);border-radius:4px;min-height:44px;padding:0 18px;font-weight:600;margin-top:8px}
+.msg{font-size:14px;color:var(--soft);margin-top:6px}
+
+/* lists: flows, records, notes */
+.list{max-width:1500px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}.list>h2{font-size:clamp(26px,3vw,38px);font-weight:600}.list>p{max-width:680px;margin:6px 0 22px}
+.fl{background:var(--card);border-radius:6px;padding:16px 18px}
+.fl h3{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center}.fl p{margin-top:4px;font-size:15px}
+.walk{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;margin-top:12px}
+.walk li{display:flex;align-items:center}.walk li:not(:last-child)::after{content:"";width:16px;height:2px;background:var(--line)}
+.walk .chip{min-height:34px}
+.fl .show{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:6px;font-size:14.5px}
+th,td{text-align:start;vertical-align:top;padding:9px 12px;border-top:1px solid var(--line)}thead th{border:0;font-weight:600}
+td button{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}td div{display:flex;flex-wrap:wrap;gap:3px 12px}
+.flag{color:var(--red);font-weight:600}
+.back,.self{display:none}
+@media(max-width:1000px){
+ main{display:block;overflow:auto}#stage{overflow:visible}#side{border:0;border-top:3px solid var(--ink);position:fixed;inset:auto 0 0 0;max-height:72%;box-shadow:0 -8px 30px #0005;z-index:5}
+ .self{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}#side:empty{display:none}.back{display:block;position:sticky;top:-18px;background:var(--card);width:100%;min-height:44px;font-weight:600;margin-top:-10px;z-index:1}
+ .ring{gap:32px 22px;padding-inline:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"p0 p8" "p1 p8" "p2 p7" "p3 p6" "p4 p5" "b0 b0" "b1 b1"}
+}
+@media(max-width:620px){
+ .bar{gap:0 10px;padding-top:4px}.bar label{flex:1 1 40%;font-size:13px;color:var(--soft)}.bar select{width:100%;color:var(--ink)}.crumbs{flex-basis:100%;margin:0}.crumbs b{line-height:44px}.key{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}.key button{flex:none}
+ .ring{gap:28px 20px}.phase{padding:9px 10px 10px}.phase h2{font-size:18px}.phase:not(.beside) p{display:none}.phase li button{font-size:13.5px;gap:6px;min-height:32px;align-items:center}
+ .row{grid-auto-flow:row;gap:14px}.io{grid-template-columns:1fr}.flow{gap:52px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 12px}.stack td::before{content:attr(data-l);color:var(--soft);display:block;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><h1>Development flow</h1><nav aria-label="Views" id="views"></nav></header>
+<div class="bar" id="bar"></div>
+<main id="main"><div id="stage"><p>Drawing the flow…</p></div><aside id="side" aria-label="About the chosen part"></aside></main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// the records hold a little markdown: code, bold and italics are all this page draws
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|\W)\*([^*\n]+)\*(?=\W|$)/g,'$1<i>$2</i>');
+const LENS={who:{name:'Who moves it',of:p=>p.owner?'red':{auto:'full',routine:'half',manual:''}[p.mover_kind]??'none',key:[['red','The owner'],['full','Automatic'],['half','An AI routine'],['','By hand, in a session'],['none','Nobody']]},
+ works:{name:'Works today',of:p=>({working:'full',partial:'half','theory only':'red'}[p.status]??'none'),key:[['full','Works'],['half','Partly'],['red','Written, not happening'],['none','Not judged']]}};
+let D,P,E,S={view:'map',at:null,sel:null,el:null,flow:'',lens:'who',only:null},notes=[],db=null,dbState='wait',lastDepth=0;
+const kids=id=>D.parts.filter(p=>p.parent===id),mark=(p,l=S.lens)=>`<span class="m ${LENS[l].of(p)}"></span>`;
+const up=p=>p?.parent?P.get(p.parent):null,path=p=>{const a=[];for(;p;p=up(p))a.unshift(p);return a};
+const phaseOf=p=>path(p)[0],inside=(p,id)=>path(p).some(x=>x.id===id);
+const flow=()=>D.flows.find(f=>f.id===S.flow),order=p=>{const f=flow();if(!f)return 0;const i=f.steps.findIndex(s=>s===p.id||inside(P.get(s),p.id));return i+1};
+const lit=p=>(!S.flow||order(p)>0)&&(S.only===null||LENS[S.lens].of(p)===S.only||kids(p.id).some(k=>LENS[S.lens].of(k)===S.only));
+const count=p=>notes.filter(n=>inside(P.get(n.part),p.id)).length+D.comments.filter(c=>inside(P.get(c.part),p.id)).length;
+const badge=p=>{const n=count(p);return n?`<span class="note" title="${n} note${n>1?'s':''}">${n}</span>`:''};
+const num=p=>{const n=order(p);return n?`<span class="n">${n}</span>`:''};
+const slug=p=>p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+p.id.slice(0,4);
+const whoText=p=>p.who.map(i=>E.get(i)?.title).filter(Boolean).join(', ');
+
+function bar(){
+ $('#views').innerHTML=[['map','Map'],['flows',`Journeys (${D.flows.length})`],['records','Records'],['notes',`Notes (${notes.length+D.comments.length})`]].map(([k,t])=>`<button data-view="${k}" aria-current="${S.view===k}">${t}</button>`).join('');
+ if(S.view!=='map'){$('#bar').innerHTML='';return}
+ const at=S.at&&P.get(S.at);
+ $('#bar').innerHTML=`<div class="crumbs">${at?`<button data-go="">Whole flow</button>`+path(at).map(p=>p===at?`<span>›</span><b>${esc(p.title)}</b>`:`<span>›</span><button data-go="${p.id}">${esc(p.title)}</button>`).join(''):'<b>The whole flow</b>'}</div>
+ <label>Follow <select id="flow"><option value="">every journey</option>${D.flows.map(f=>`<option value="${f.id}" ${f.id===S.flow?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label>
+ <label>Show <select id="lens">${Object.entries(LENS).map(([k,l])=>`<option value="${k}" ${k===S.lens?'selected':''}>${l.name.toLowerCase()}</option>`).join('')}</select></label>
+ <div class="key" role="group" aria-label="Show only">${LENS[S.lens].key.map(([c,t])=>`<button data-only="${c}" aria-pressed="${S.only===c}"><span class="m ${c}"></span>${t}</button>`).join('')}</div>`;
+}
+
+// the loop is the arrows between stages that carry no condition, followed round from the first stage; the rest sit beside it
+function loop(){const l=[];let p=kids(null)[0];while(p&&!l.includes(p)){l.push(p);const e=D.edges.find(e=>e.from===p.id&&!e.when);p=e&&P.get(e.to)}return l}
+function whole(){
+ const ring=loop(),top=[...ring,...kids(null).filter(p=>!ring.includes(p))],RING=ring.length;
+ const ways=p=>{const t=(l,k,w)=>l.length?`<p class="way">${w} ${l.map(e=>`<b>${esc(P.get(e[k]).title)}</b>, ${md(e.when)}`).join('; ')}</p>`:'';return t(D.edges.filter(e=>e.to===p.id&&ring.some(x=>x.id===e.from)),'from','From')+t(D.edges.filter(e=>e.from===p.id&&ring.some(x=>x.id===e.to)),'to','Back to')};
+ return `<div class="ring ${RING===9&&top.length===11?'':'plain'}"><svg aria-hidden="true"></svg>${top.map((p,i)=>`<div class="phase ${i>=RING?'beside':''} ${lit(p)||kids(p.id).some(lit)?'':'dim'}" data-i="${i}" style="grid-area:${i<RING?'p'+i:'b'+(i-RING)}">
+ <button data-go="${p.id}"><h2>${esc(p.title)}</h2><p>${esc(p.meaning)}</p></button>${i>=RING?ways(p):''}
+ <ul>${kids(p.id).map(s=>`<li><button data-pick="${s.id}" class="${lit(s)?'':'dim'}">${num(s)||mark(s)}<span>${esc(s.title)}</span>${badge(s)}</button></li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+const arrow=(x1,y1,x2,y2,o='')=>`<path d="M${x1} ${y1}${o||`L${x2} ${y2}`}" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#a)"/>`;
+const defs='<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+function drawRing(){
+ const r=$('.ring');if(!r)return;const box=i=>{const e=r.querySelector(`[data-i="${i}"]`);return{l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2}};
+ const RING=loop().length;let s=defs;for(let i=0;i<RING;i++){const a=box(i),b=box((i+1)%RING);
+  const row=a.t<b.b&&b.t<a.b,y=Math.max(a.t,b.t)+26;
+  if(row)s+=a.r<b.l?arrow(a.r+4,y,b.l-5,y):arrow(a.l-4,y,b.r+5,y);
+  else if(Math.abs(b.t-a.b)<60)s+=arrow(a.r-22,a.b+3,a.r-22,b.t-6);
+  else if(Math.abs(a.t-b.b)<60)s+=arrow(b.l+22,a.t-3,b.l+22,b.b+6);
+  // two stages with something between them: go round the outside
+  else{const right=a.x>r.offsetWidth/2,x=right?r.offsetWidth-8:8,p=right?a.r+3:a.l-3,q=right?b.r+6:b.l-6,ya=a.t+40,yb=b.t+40;s+=arrow(p,ya,0,0,`H${x}V${yb}H${q}`)}}
+ r.querySelector('svg').innerHTML=s;
+}
+
+// steps of one part, in rows: a row holds what can happen at the same point; an arrow joins one row to the next
+// an arrow from a move to another step's move also joins the two steps, where no arrow says so already
+let now=[];
+function edgesIn(at){
+ const child=id=>{let p=P.get(id);while(p&&p.parent!==at.id)p=up(p);return p?.id},seen=new Set(D.edges.map(e=>e.from+e.to));
+ return[...D.edges,...D.edges.map(e=>({...e,from:child(e.from),to:child(e.to)})).filter(e=>e.from&&e.to&&e.from!==e.to&&!seen.has(e.from+e.to)&&seen.add(e.from+e.to))];
+}
+function rows(list){
+ const ids=list.map(p=>p.id),at=new Map(ids.map((id,i)=>[id,i])),rank=new Map(ids.map(id=>[id,0]));
+ const ahead=now.filter(e=>at.has(e.from)&&at.has(e.to)&&at.get(e.from)<at.get(e.to));
+ for(const id of ids)for(const e of ahead)if(e.from===id)rank.set(e.to,Math.max(rank.get(e.to),rank.get(id)+1));
+ const linked=new Set(ahead.flatMap(e=>[e.from,e.to]));let last=-1;
+ for(const id of ids)if(!linked.has(id))rank.set(id,last+1),last=rank.get(id);else last=Math.max(last,rank.get(id));
+ const out=[];for(const p of list)(out[rank.get(p.id)]??=[]).push(p);
+ const leads=p=>ahead.some(e=>e.from===p.id&&rank.get(e.to)===rank.get(p.id)+1); // a long row is split so those that lead on stay next to where they lead
+ return out.filter(Boolean).map(r=>r.length>4?r.sort((a,b)=>leads(a)-leads(b)):r).flatMap(r=>r.length>4?[r.slice(0,Math.ceil(r.length/2)),r.slice(Math.ceil(r.length/2))]:[r]);
+}
+function part(at){
+ now=edgesIn(at);const list=kids(at.id),rs=rows(list),rowOf=new Map(rs.flatMap((r,i)=>r.map(p=>[p.id,i])));
+ const near=e=>rowOf.has(e.from)&&rowOf.has(e.to)&&rowOf.get(e.to)===rowOf.get(e.from)+1&&(innerWidth>620||(rs[rowOf.get(e.from)].length===1&&rs[rowOf.get(e.to)].length===1));
+ const far=p=>now.filter(e=>e.from===p.id&&!near(e)&&!inside(P.get(e.to),p.id));
+ const ins=D.edges.filter(e=>!inside(P.get(e.from),at.id)&&inside(P.get(e.to),at.id)),step=id=>path(P.get(id))[1],uniq=[...new Set(ins.map(e=>step(e.from)).filter(Boolean))].filter(p=>!inside(p,at.id)&&!inside(at,p.id));
+ const io=at.depth>0?`<div class="io">${[['Done by',at.who],['Reads',at.reads],['Writes',at.writes]].map(([t,l])=>`<div><h3>${t}</h3>${l.map(chip).join('')||'<span class="msg">Not recorded</span>'}</div>`).join('')}</div>`:'';
+ return `<div class="intro"><h2>${esc(at.title)}</h2><p>${esc(at.meaning)}</p><button class="self" data-self>Details and notes${badge(at)}</button></div>
+ ${uniq.length?`<div class="ports">Arrives from ${uniq.map(p=>`<button class="chip" data-pick="${p.id}">${esc(p.title)}</button>`).join('')}</div>`:''}${io}
+ <div class="flow"><svg aria-hidden="true"></svg>${rs.map(r=>`<div class="row">${r.map(p=>`<div class="step ${p.status==='theory only'?'theory':''} ${lit(p)?'':'dim'} ${S.sel===p.id?'sel':''}" data-id="${p.id}">
+  <button class="hit" data-sel="${p.id}"><h3>${num(p)}${mark(p)}<span>${esc(p.title)}</span>${badge(p)}</h3><p>${esc(p.meaning)}</p>${whoText(p)?`<p class="who">${esc(whoText(p))}</p>`:''}</button>
+  ${far(p).length?`<div class="jump">${far(p).map(e=>`<button data-pick="${e.to}">then <b>${esc(P.get(e.to).title)}</b>${e.when?`, ${md(e.when)}`:''}</button>`).join('')}</div>`:''}
+  ${kids(p.id).length?`<button class="open" data-go="${p.id}">Look inside: ${kids(p.id).length} moves</button>`:''}</div>`).join('')}</div>`).join('')}</div>`;
+}
+function drawFlow(){
+ const f=$('.flow');if(!f)return;f.querySelectorAll('.when').forEach(w=>w.remove());
+ const o=f.getBoundingClientRect(),b=id=>{const r=f.querySelector(`[data-id="${id}"]`)?.getBoundingClientRect();return r&&{x:r.left-o.left+r.width/2,t:r.top-o.top,b:r.bottom-o.top}};
+ let s=defs;const say=[],drawn=[];
+ for(const e of now){const p=b(e.from),q=b(e.to);if(!p||!q||q.t<p.b)continue;const A=f.querySelector(`[data-id="${e.from}"]`).parentNode,B=f.querySelector(`[data-id="${e.to}"]`).parentNode;if(A.nextElementSibling!==B||(innerWidth<=620&&(A.children.length>1||B.children.length>1)))continue;
+  const m=(p.b+q.t)/2;s+=arrow(p.x,p.b+4,0,0,`C${p.x} ${m} ${q.x} ${m} ${q.x} ${q.t-7}`);drawn.push([e,p,q])}
+ // a label sits by its arrowhead; where several arrows meet, by the start of each instead, so they never overlap
+ for(const[e,p,q]of drawn)if(e.when){const meet=drawn.some(([d])=>d!==e&&d.to===e.to&&d.when&&d.when!==e.when),l=meet?q.x>p.x+9:q.x<p.x-9;say.push(meet?[p.x+(l?-13:13),p.b+4,e.when,l,1]:[q.x+(l?-13:13),q.t-6,e.when,l])}
+ f.firstElementChild.innerHTML=s;
+ for(const[x,y,t,l,top]of say){const w=document.createElement('div');w.className='when'+(l?' l':'')+(top?' top':'');w.innerHTML=md(t);w.style.left=x+'px';if(l)w.style.maxWidth=Math.min(230,x)+'px';w.style.top=y+'px';f.append(w)}
+}
+// a record type or relation is titled by its package name; people read the name without the package
+const nm=e=>{if(!['type','relation'].includes(e.kind))return e.title;const t=e.title.replace(/\b[a-z]+\/(?=[a-z])/g,'').replace(/[-_]/g,' ').replace(/^(.+) and \1$/,'$1');return t[0].toUpperCase()+t.slice(1)};
+const chip=id=>{const e=E.get(id);return e?`<button class="chip" data-el="${id}">${esc(nm(e))}</button>`:''};
+
+function side(){
+ const el=S.el&&E.get(S.el),p=S.sel?P.get(S.sel):S.at?P.get(S.at):null;
+ $('#main').classList.toggle('wide',S.view!=='map'&&!el||(!el&&!p));
+ if(el){$('#side').innerHTML=`<button class="back" data-shut>Close</button><h2>${esc(nm(el))}</h2><p>${md(el.meaning)}</p><div class="facts"><span>${esc(el.kind.replace('-',' '))}${nm(el)===el.title?'':`: ${esc(el.title)}`}</span><span>Lives in ${md(el.home)}</span></div>
+  ${[['who','Carries out'],['writes','Written by'],['reads','Read by']].map(([k,t])=>{const l=D.parts.filter(q=>q[k].includes(el.id));return l.length?`<section><h3>${t}</h3><div class="go">${l.map(q=>`<button data-pick="${q.id}"><b>${esc(q.title)}</b> in ${esc(phaseOf(q).title)}</button>`).join('')}</div></section>`:''}).join('')}`;return}
+ if(!p){$('#side').innerHTML='';return}
+ if(innerWidth<=1000&&!S.sel){$('#side').innerHTML='';return}
+ const out=D.edges.filter(e=>e.from===p.id),sec=(t,h)=>h?`<section><h3>${t}</h3>${h}</section>`:'',draft=load('draft-'+p.id)??'';
+ const mine=notes.filter(n=>n.part===p.id),said=D.comments.filter(c=>c.part===p.id);
+ $('#side').innerHTML=`<button class="back" data-shut>Close</button><h2>${esc(p.title)}</h2><p>${esc(p.meaning)}</p>
+ ${p.depth?`<div class="facts"><span>${mark(p,'who')}${esc(LENS.who.key.find(k=>k[0]===LENS.who.of(p))[1])}</span><span>${mark(p,'works')}${esc(LENS.works.key.find(k=>k[0]===LENS.works.of(p))[1])}</span></div>`:''}
+ ${sec('Done by',p.who.length?`<div class="chips">${p.who.map(chip).join('')}</div>`:'')}
+ ${sec('Moves on when',p.needs?`<p>${md(p.needs)}</p>`:'')}
+ ${sec('Goes on to',out.length?`<div class="go">${out.map(e=>`<button data-pick="${e.to}"><b>${esc(P.get(e.to).title)}</b>${e.when?`, ${md(e.when)}`:''}</button>`).join('')}</div>`:'')}
+ ${sec('Reads',p.reads.length?`<div class="chips">${p.reads.map(chip).join('')}</div>`:'')}
+ ${sec('Writes',p.writes.length?`<div class="chips">${p.writes.map(chip).join('')}</div>`:'')}
+ ${sec('Where it goes wrong',p.gaps?.length?`<ul>${p.gaps.map(g=>`<li>${md(g)}</li>`).join('')}</ul>`:'')}
+ <section class="notes"><h3>Notes on this part</h3>${said.map(c=>`<blockquote>${esc(c.text)}<small>${esc(c.by??'')} · recorded</small></blockquote>`).join('')}${mine.map(n=>`<blockquote>${esc(n.text)}<small>${esc(new Date(n.at).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))}<button data-del="${esc(n.id)}">Remove</button></small></blockquote>`).join('')}
+ <label for="note" class="msg">What is wrong, missing or worth keeping here?</label><textarea id="note" data-part="${p.id}">${esc(draft)}</textarea><button class="go2" data-save="${p.id}">Save note</button><p class="msg" id="msg" role="status">${dbState==='none'?'Notes can only be saved when this page is open on claude.ai. Your text is kept on this device.':''}</p></section>
+ ${p.theory||p.evidence?`<details><summary>Why it is so, and how we know</summary>${p.theory?`<p>${md(p.theory)}</p><br>`:''}<p>${md(p.evidence)}</p><p>Confidence: ${esc(p.confidence_level)}</p></details>`:''}`;
+}
+
+const FL=()=>`<div class="list"><h2>Journeys</h2><p>Different work takes different ways through the same parts. Open one on the map to see only its path.</p><div class="cols">${D.flows.map(f=>`<div class="fl"><h3>${mark(f,'works')}<span>${esc(f.title)}</span></h3><p>${md(f.meaning)}</p><p><b>Starts with</b> ${md(f.starts_when)}</p><p><b>Ends with</b> ${md(f.ends_with)}</p><ol class="walk">${f.steps.map(id=>P.get(id)).map(p=>`<li><button class="chip" data-pick="${p.id}" data-in="${f.id}">${mark(p,'who')}${esc(p.title)}</button></li>`).join('')}</ol>${f.gaps?.length?`<p>${f.gaps.map(md).join('<br>')}</p>`:''}<button class="show" data-follow="${f.id}">Follow it on the map</button></div>`).join('')}</div></div>`;
+function REC(){
+ const act=['role','agent','routine','workflow','command','client'],things=D.elements.filter(e=>!act.includes(e.kind)),use=(e,k)=>D.parts.filter(p=>p[k].includes(e.id));
+ const row=e=>{const w=use(e,'writes'),r=use(e,'reads'),b=l=>l.length&&`<div>${l.map(p=>`<button data-pick="${p.id}">${esc(p.title)}</button>`).join('')}</div>`;return[w.length&&r.length?1:0,`<tr><td data-l="What"><button data-el="${e.id}">${esc(nm(e))}</button></td><td data-l="Lives in">${md(e.home)}</td><td data-l="Written by">${b(w)||'<span class="flag">nothing on this map</span>'}</td><td data-l="Read by">${b(r)||'<span class="flag">nothing on this map</span>'}</td></tr>`]};
+ return `<div class="list"><h2>What is recorded, and who reads it</h2><p>A thing that is written and never read is work without a use. A thing that is read and never written comes from outside this map, or from a step we have missed. Those come first.</p><table class="stack"><thead><tr><th>What</th><th>Lives in</th><th>Written by</th><th>Read by</th></tr></thead><tbody>${things.map(row).sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('')}</tbody></table></div>`;
+}
+const NOTES=()=>`<div class="list"><h2>Notes</h2><p>${notes.length||D.comments.length?'Everything written on the map, newest first.':'Nothing yet. Open a part on the map and write what is wrong, missing or worth keeping.'}</p><div class="cols">${[...notes.map(n=>({...n,when:n.at})),...D.comments.map(c=>({...c,when:c.at}))].sort((a,b)=>String(b.when).localeCompare(String(a.when))).map(n=>{const p=P.get(n.part);return p?`<div class="fl"><h3><button data-pick="${p.id}">${path(p).map(x=>esc(x.title)).join(' › ')}</button></h3><p style="white-space:pre-wrap">${esc(n.text)}</p></div>`:''}).join('')}</div></div>`;
+
+function draw(anim){
+ bar();const st=$('#stage'),at=S.at&&P.get(S.at),d=at?at.depth+1:0;
+ st.innerHTML=S.view==='flows'?FL():S.view==='records'?REC():S.view==='notes'?NOTES():at?part(at):whole();
+ if(anim){st.firstElementChild&&[...st.children].forEach(c=>c.classList.add(d<lastDepth?'zoomout':'zoom'));st.scrollTop=0;if(innerWidth<=1000)$('#main').scrollTop=0}
+ lastDepth=d;side();requestAnimationFrame(arrows);
+}
+const arrows=()=>{drawRing();drawFlow()};
+function go(id,sel=null){S.view='map';S.at=id||null;S.sel=sel;S.el=null;const p=P.get(sel||id);history.replaceState(null,'','#'+(p?slug(p):'whole'));draw(true);if(sel)$(`[data-id="${sel}"]`)?.scrollIntoView({block:'center'})}
+const pick=id=>{const p=P.get(id);go(p.parent,id)}; // show a part where it sits: one level up, chosen
+const load=k=>{try{return localStorage.getItem('flow-'+k)}catch{return null}},keep=(k,v)=>{try{v?localStorage.setItem('flow-'+k,v):localStorage.removeItem('flow-'+k)}catch{}};
+function fromHash(){const h=location.hash.slice(1),p=D.parts.find(p=>slug(p)===h);if(p)kids(p.id).length?go(p.id):pick(p.id);else draw()}
+
+async function save(id){
+ const t=$('#note').value.trim(),m=$('#msg');if(!t)return;if(!db){m.textContent='Not saved: notes need this page open on claude.ai. Your text is kept on this device.';return}
+ m.textContent='Saving…';try{await db.doc('notes/'+crypto.randomUUID()).set({part:id,title:P.get(id).title,text:t,at:new Date().toISOString()});keep('draft-'+id,'');if($('#note')?.dataset.part===id)$('#note').value='';side()}catch(e){m.textContent='Not saved. Your text is still here; try again.'}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('view'in d){S.view=d.view;S.sel=S.el=null;draw(true)}else if('go'in d)go(d.go);else if('sel'in d){S.sel=S.sel===d.sel?null:d.sel;S.el=null;document.querySelectorAll('.step').forEach(x=>x.classList.toggle('sel',x.dataset.id===S.sel));side()}
+ else if('pick'in d){if(d.in)S.flow=d.in;pick(d.pick)}else if('self'in d){S.sel=S.at;side()}else if('el'in d){S.el=d.el;side()}else if('only'in d){S.only=S.only===d.only?null:d.only;draw()}
+ else if('follow'in d){S.flow=d.follow;go(null)}else if('shut'in d){S.el=S.sel=null;document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));side()}else if('save'in d)save(d.save);
+ else if('del'in d)db?.doc('notes/'+d.del).delete().catch(()=>{$('#msg').textContent='Not removed; try again.'})});
+document.addEventListener('change',e=>{if(e.target.id==='flow'){S.flow=e.target.value;draw()}if(e.target.id==='lens'){S.lens=e.target.value;S.only=null;draw()}});
+document.addEventListener('input',e=>{if(e.target.id==='note')keep('draft-'+e.target.dataset.part,e.target.value)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest?.('textarea,select')){if(S.el||S.sel){S.el=S.sel=null;draw()}else if(S.at)go(P.get(S.at).parent)}});
+const seen=new ResizeObserver(()=>D&&arrows());seen.observe($('#stage'));document.fonts?.ready.then(()=>D&&arrows());
+$('#stage').addEventListener('animationend',()=>arrows()); // measured mid-zoom, the arrows would land short
+addEventListener('hashchange',()=>D&&fromHash());
+
+fetch('flow.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
+ D=d;E=new Map(d.elements.map(e=>[e.id,e]));P=new Map(d.parts.map(p=>[p.id,p]));
+ // ponytail: "the owner" is any part done by the Owner role that a person moves; a field if that ever misreads
+ for(const p of d.parts)p.owner=p.mover_kind==='manual'&&p.who.some(i=>E.get(i)?.title==='Owner');
+ fromHash();
+ db=await window.claude?.use?.('db')??null;dbState=db?'on':'none';side();
+ db?.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>({id:x.id,...x.data()})).filter(n=>P.has(n.part));const t=$('#note'),busy=document.activeElement===t;if(busy){bar()}else draw()},()=>{});
+}).catch(()=>{$('#stage').innerHTML='<p>The map could not be read. Reload the page to try again.</p>'});
+}
+</script>
+</body>
+</html>

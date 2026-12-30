@@ -1,0 +1,24 @@
+{
+  "instanceId": "138bf363-ea41-43fe-8ddc-dfec57efbdb3",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "From words to affirmed meaning",
+    "meaning": "How something said becomes meaning the work can rest on.",
+    "starts_when": "The owner explains something about the work.",
+    "ends_with": "Suggested records linked to the words; some forked into Affirmed.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "Capture and derive happen; no affirmation since 2026-11-10"
+  },
+  "createdAt": "2026-12-30T10:53:45.367124521+00:00",
+  "updatedAt": "2026-12-30T10:53:45.367131826+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

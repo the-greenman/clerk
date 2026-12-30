@@ -1,0 +1,23 @@
+{
+  "instanceId": "dde328e0-2aaa-458f-be42-f6829ea88317",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Propose the work",
+    "meaning": "Accepted requests become filed issues with a problem, under an epic.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook 'Intake'"
+  },
+  "createdAt": "2026-12-30T10:52:21.265077785+00:00",
+  "updatedAt": "2026-12-30T10:52:21.265085142+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

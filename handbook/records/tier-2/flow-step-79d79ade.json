@@ -1,30 +1,33 @@
 {
   "instanceId": "79d79ade-6979-44a6-9387-7dfbdc1d400c",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Ratified once, at its level",
+    "meaning": "One session at the owning level ratifies or sets aside, with that level's quorum.",
+    "status": "working",
     "flow": "decision",
     "moved_by": "the owner's session (`/session`); for the spec, RFC acceptance",
     "mover_kind": "manual",
     "needs": "a `proposed` decision recorded in a decision log",
     "theory": "Ratified in exactly one session, at the level that owns it, with that level's quorum (handbook, Decisions).",
     "gaps": [
-      "Two ratification models (sessions for the programme, RFC acceptance for the spec). Merges taken in a session are not minuted; interrupted sessions leave partial minutes; an exercise closes only when someone records what it led to (the exercise lifecycle, srs-programme#533)."
+      "The last session was 2026-12-17.",
+      "The programme ratifies in a session and the specification by accepting an RFC: two ways for one act."
     ],
     "remedies": "H6; C11 clerk#166",
     "measure": "decisions.proposed",
     "confidence_level": "medium",
-    "evidence": "handbook; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)",
+    "evidence": "handbook; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk session (/session)",
       "record: programme/session"
     ]
   },
   "createdAt": "2026-10-24T12:33:00.133497361+00:00",
-  "updatedAt": "2026-11-10T13:44:26.379885718+00:00",
+  "updatedAt": "2026-12-30T10:52:28.753969847+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

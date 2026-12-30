@@ -1,0 +1,21 @@
+{
+  "instanceId": "0c0d1272-0660-425e-af7b-6e6dbb888ede",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Clerk handbook",
+    "kind": "record",
+    "home": "clerk",
+    "meaning": "How the work is meant to go, including this map."
+  },
+  "createdAt": "2026-12-30T10:52:18.425636026+00:00",
+  "updatedAt": "2026-12-30T10:52:18.425641015+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

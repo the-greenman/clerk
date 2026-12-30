@@ -1,0 +1,24 @@
+{
+  "instanceId": "9b9a455a-7112-4171-be8a-4f91f9bae2f9",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A record written from a session",
+    "meaning": "How a record gets from a session to everyone.",
+    "starts_when": "Something worth recording.",
+    "ends_with": "The record on main, readable by every session.",
+    "status": "working",
+    "confidence_level": "low",
+    "evidence": "clerk docs/registry-save.md; the self-merging record pull requests"
+  },
+  "createdAt": "2026-12-30T10:53:48.069415506+00:00",
+  "updatedAt": "2026-12-30T10:53:48.069422608+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

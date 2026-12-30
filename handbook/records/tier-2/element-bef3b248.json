@@ -1,0 +1,21 @@
+{
+  "instanceId": "bef3b248-c298-453d-8923-86e9d722148b",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk merge",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Merges one pull request at the head the owner reviewed."
+  },
+  "createdAt": "2026-12-30T10:52:16.355789994+00:00",
+  "updatedAt": "2026-12-30T10:52:16.355796874+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json",
+  "canonicalDirection": "Comment comments on Target",
+  "category": "association",
+  "createdAt": "2026-10-08T15:16:01.452332087+00:00",
+  "description": "Comment comments on any record (comment -> target).",
+  "id": "94dc4240-84d2-49c2-863a-6af431cd3fcb",
+  "irreflexive": true,
+  "key": "com.semanticops.comments/comments-on",
+  "label": "comments on",
+  "namespace": "com.semanticops.comments",
+  "version": 1
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "190156c4-5a82-40be-bce2-368c961899a9",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Session agent",
+    "kind": "agent",
+    "home": "a live chat, or a sub-agent it starts",
+    "meaning": "An AI agent working in a session a person can see. Today it carries most of the steps that nothing else does."
+  },
+  "createdAt": "2026-12-30T10:52:14.789074852+00:00",
+  "updatedAt": "2026-12-30T10:52:14.789083899+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

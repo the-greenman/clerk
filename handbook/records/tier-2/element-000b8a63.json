@@ -1,0 +1,21 @@
+{
+  "instanceId": "000b8a63-5b85-489a-939e-d80eebf4acda",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk steward",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Reopens issues closed with no merged change."
+  },
+  "createdAt": "2026-12-30T10:52:13.008345657+00:00",
+  "updatedAt": "2026-12-30T10:52:13.008353057+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

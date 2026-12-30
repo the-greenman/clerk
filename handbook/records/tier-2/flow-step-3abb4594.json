@@ -1,0 +1,26 @@
+{
+  "instanceId": "3abb4594-169d-48e2-961e-ac62ef823cce",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Suggest a new record",
+    "meaning": "Write it in the agent's own name, never as the owner's.",
+    "status": "working",
+    "mover_kind": "manual",
+    "gaps": [
+      "Two agents can suggest the same thing in different words; only a search beforehand prevents it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-programme CLAUDE.md 'Suggestions and the human layer'"
+  },
+  "createdAt": "2026-12-30T10:52:21.533441895+00:00",
+  "updatedAt": "2026-12-30T10:52:21.533448882+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,24 @@
+{
+  "instanceId": "38bcb72b-c908-4244-ac11-1eb83fb90616",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A working-group issue",
+    "meaning": "Work inside a group that may merge on its own verdict, within a budget.",
+    "starts_when": "An issue labelled wg: and ready.",
+    "ends_with": "A pull request merged on the group's quorum, a cycle report to the owner.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "srs-rust#1773 (editor-builder, quorum, merged after 447h); both groups paused 2026-12-29"
+  },
+  "createdAt": "2026-12-30T10:53:46.214880308+00:00",
+  "updatedAt": "2026-12-30T10:53:46.214887806+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

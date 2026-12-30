@@ -1,0 +1,23 @@
+{
+  "instanceId": "ac74c741-7e73-45ab-9851-3362d55ad758",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Write the drafts",
+    "meaning": "Create the charter records and a proposed decision, then open a pull request.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. lib/practice/charter.mjs planCharter"
+  },
+  "createdAt": "2026-12-30T10:52:24.140180237+00:00",
+  "updatedAt": "2026-12-30T10:52:24.140187580+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

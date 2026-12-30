@@ -1,0 +1,15 @@
+{
+  "id": "b8115a53-502b-407a-8214-d8ccf3f0d5cb",
+  "namespace": "com.semanticops.handbook",
+  "name": "ends_with",
+  "version": 1,
+  "description": "What this flow leaves behind.",
+  "aiGuidance": {
+    "purpose": "What exists at the end that did not exist at the start, in one sentence."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "format": "markdown"
+  },
+  "createdAt": "2026-12-30T10:25:16.236061942+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "instanceId": "3a63c01d-e19c-44b3-936e-348d543b9d11",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Decide the PR's path",
+    "meaning": "Skip drafts and other bases; owner-gated ones are only kept up to date; group ones need a quorum; the rest follow the gate label.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "both gate label names readable",
+    "gaps": [
+      "Outside srs-programme, a pull request with no route label is listed and never merged."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. upkeep.mjs routePR"
+  },
+  "createdAt": "2026-12-30T10:52:25.717695510+00:00",
+  "updatedAt": "2026-12-30T10:52:25.717703641+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

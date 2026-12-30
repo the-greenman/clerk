@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "6ca729df-5cd4-4c1d-be71-304a2971ceb1",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "2a144025-1b31-422f-9b71-08e0a477b9ea",
+  "targetInstanceId": "8fe9ae02-a202-40d9-86b3-79377179324f",
+  "createdAt": "2026-12-30T10:52:36.016340861+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the checks pass"
+}

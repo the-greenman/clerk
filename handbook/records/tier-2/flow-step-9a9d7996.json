@@ -1,0 +1,24 @@
+{
+  "instanceId": "9a9d7996-17a3-41e0-b6a3-7a7937f87185",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Release the engine",
+    "meaning": "Every merge to the engine produces binaries and browser bindings, held as a draft until real data still loads.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "push to srs-rust master",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-rust release.yml; v0.1.0-build.735, 2026-12-30"
+  },
+  "createdAt": "2026-12-30T10:52:26.257657333+00:00",
+  "updatedAt": "2026-12-30T10:52:26.257664456+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

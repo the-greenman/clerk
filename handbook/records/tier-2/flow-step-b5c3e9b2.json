@@ -1,0 +1,24 @@
+{
+  "instanceId": "b5c3e9b2-dd34-41a6-a218-b85106496753",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Check room and pause",
+    "meaning": "Before claiming, confirm the group is in force, not paused and under budget.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "pause ok and room > 0.",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. scripts/group-state.mjs; lib/practice/upkeep.mjs pauseState"
+  },
+  "createdAt": "2026-12-30T10:52:24.408657636+00:00",
+  "updatedAt": "2026-12-30T10:52:24.408664184+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

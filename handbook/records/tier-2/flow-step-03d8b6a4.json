@@ -1,0 +1,28 @@
+{
+  "instanceId": "03d8b6a4-4d6b-4bea-8214-6f4387455598",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Repair a stuck pull request",
+    "meaning": "A pull request with conflicts, a red gate or a rejection has to be fixed by someone before it can merge.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "someone notices",
+    "gaps": [
+      "No routine wakes on a conflict or a rejection. A routine repairs its own open work only when it next runs, and work from a live session has nobody.",
+      "Conflicting pull requests have waited up to a month in several repositories."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/routines/wg-builder.md 'Routine config'; open pull request list 2026-12-30"
+  },
+  "createdAt": "2026-12-30T10:52:25.992785258+00:00",
+  "updatedAt": "2026-12-30T10:52:25.992792430+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

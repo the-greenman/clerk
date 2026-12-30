@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "9592581d-f35c-4004-a44f-04fb1c44bca0",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "7daf8c1c-ea49-4a52-89b8-d6b5c79cfa50",
+  "targetInstanceId": "ad6edb9b-6047-4baf-9ae7-df6714954c1a",
+  "createdAt": "2026-12-30T10:52:44.125782984+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "settled: the work is free again"
+}

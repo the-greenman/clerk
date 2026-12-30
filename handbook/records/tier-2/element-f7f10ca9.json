@@ -1,0 +1,21 @@
+{
+  "instanceId": "f7f10ca9-b83b-49ae-82f5-c76c40929161",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk claim",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Refuses or records a claim on an issue."
+  },
+  "createdAt": "2026-12-30T10:52:15.212820761+00:00",
+  "updatedAt": "2026-12-30T10:52:15.212829390+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

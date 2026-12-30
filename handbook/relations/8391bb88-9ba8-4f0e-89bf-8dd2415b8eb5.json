@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "8391bb88-9ba8-4f0e-89bf-8dd2415b8eb5",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "c233ecd4-af70-494b-8463-9491a3d30437",
+  "targetInstanceId": "15acb7f6-1bb4-4dd4-af76-96e108aa0cd1",
+  "createdAt": "2026-12-30T10:52:34.924332565+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "outside the mandate"
+}

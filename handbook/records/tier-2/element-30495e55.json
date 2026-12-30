@@ -1,0 +1,21 @@
+{
+  "instanceId": "30495e55-494e-47f5-8927-b5e0f6c13678",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Conversation container",
+    "kind": "container",
+    "home": "srs-programme",
+    "meaning": "One per chat, named and dated, holding its vignettes in order."
+  },
+  "createdAt": "2026-12-30T10:52:19.451427553+00:00",
+  "updatedAt": "2026-12-30T10:52:19.451433400+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

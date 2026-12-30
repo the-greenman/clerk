@@ -1,0 +1,27 @@
+{
+  "instanceId": "f95ae768-8df9-4520-bc62-b6a961ea0337",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Record where work stopped",
+    "meaning": "When the process itself blocks or loses work, write it as a finding so the stops can be counted.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "a stop noticed by someone",
+    "gaps": [
+      "The same stop is recorded again and again, and nothing obliges a fix."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/lib/practice/stops.mjs (merged 2026-12-28, clerk#237); about 49 flow-stop records, 6 in December"
+  },
+  "createdAt": "2026-12-30T10:52:27.106185601+00:00",
+  "updatedAt": "2026-12-30T10:52:27.106195913+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

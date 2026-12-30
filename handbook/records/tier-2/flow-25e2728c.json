@@ -1,0 +1,24 @@
+{
+  "instanceId": "25e2728c-7068-4cec-83d8-dd3ded30b3ff",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A choice inside a PR",
+    "meaning": "What happens when building raises a choice.",
+    "starts_when": "A builder makes or needs a choice.",
+    "ends_with": "A cited choice, a group ruling, or an owner answer.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "docs/pr-decisions.md; 23 of 472 merged pull requests mention the block"
+  },
+  "createdAt": "2026-12-30T10:53:46.886751941+00:00",
+  "updatedAt": "2026-12-30T10:53:46.886761677+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

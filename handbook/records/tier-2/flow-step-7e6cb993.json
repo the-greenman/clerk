@@ -1,0 +1,24 @@
+{
+  "instanceId": "7e6cb993-3b2c-4efb-9c64-0b21d77ab734",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Walk the delivery",
+    "meaning": "Write down every step to done, predict what will stop it, and split it if it cannot be delivered safely.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "each item shaped and each dependency an edge",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/handbook.md holon steps 2, 5-7"
+  },
+  "createdAt": "2026-12-30T10:52:22.961388902+00:00",
+  "updatedAt": "2026-12-30T10:52:22.961395882+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

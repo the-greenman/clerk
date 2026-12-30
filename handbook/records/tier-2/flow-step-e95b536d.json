@@ -1,0 +1,29 @@
+{
+  "instanceId": "e95b536d-79ac-4902-b4ce-5d4cc65c6d71",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Advance the pinned builds",
+    "meaning": "Each user of the engine names one exact build; someone must move that name for a fix to arrive.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "a promoted release; with a revision rise, the migrated data in the same change",
+    "gaps": [
+      "Nothing moves a pin on a schedule. On 2026-12-30 the pins stood at builds 729 and 705 and the latest was 735.",
+      "There are at least seven places to change; the written steps name three. Some repositories notice a stale pin, and none moves it.",
+      "An old pin can show migrated data as empty."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. files listed in reads; srs-web#842"
+  },
+  "createdAt": "2026-12-30T10:52:26.513195452+00:00",
+  "updatedAt": "2026-12-30T10:52:26.513202397+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

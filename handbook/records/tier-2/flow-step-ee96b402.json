@@ -1,0 +1,27 @@
+{
+  "instanceId": "ee96b402-7c01-4421-bade-4875b25fa4bc",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Accept the RFC",
+    "meaning": "The owner decides whether the change becomes part of the specification.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "a pull request body that states the change without opening a file; open questions listed with options",
+    "gaps": [
+      "Waits for the owner. Three drafts were open on 2026-12-30."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. rfc.md Stage 5-6; srs#1113 opened and merged 2026-12-21 with gate:owner-merge"
+  },
+  "createdAt": "2026-12-30T10:52:29.039467312+00:00",
+  "updatedAt": "2026-12-30T10:52:29.039472907+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

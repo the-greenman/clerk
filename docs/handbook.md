@@ -75,7 +75,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Theory**: Work run in a chat window is lost when the window closes. Work that is in the flow (an issue, placed, in a sequence) is found again from the desk by any session (owner, 2026-10-25). The srs-context brief "Resuming work" points every new session here. From Find, a session resuming a sequence goes to its next task (Claim and build); new work starts at Story.
 
 **Gap**:
-- The flow keeper, which joins the dots the desk reads, has no schedule yet (clerk#201).
+- The owner desk carries 33 held issues, the oldest 159 days, and 23 reports nobody has received, so real questions are hard to pick out.
+- Claims up to 57 days old still show as work in progress.
 
 **Acting on it**: clerk#203; clerk#204; clerk#201; clerk#112 (a sequence becomes a unit)
 
@@ -88,7 +89,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - context: srs-context brief "Resuming work"
 - command: clerk flow --chain
 
-**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports; desk staleness, discovery 16
+**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports; desk staleness, discovery 16; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Claim and build, Story
 
@@ -104,7 +105,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Theory**: All problems and domains evolve from stories (owner, 2026-10-25). The method is the chapter *Narrative explorations: how meaning grows*. Vignettes are collated by conversation (the note) and by topic across sessions (the tag).
 
 **Gap**:
-- No clerk command captures a vignette or lists them by conversation and topic; agents use `srs note create` (clerk#199).
+- Nothing enforces capture: it rests on the agent noticing in the moment.
 
 **Acting on it**: clerk#199 (clerk story); remedy 74a2cbd2
 
@@ -114,9 +115,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: srs note create (pinned CLI)
 - container: Narrative explorations (80b283ef)
 
-**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports
+**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Derive
+**Flows to**: A decision arises, Derive
 
 
 ##### Derive
@@ -130,7 +131,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Theory**: Records follow the narrative (decision 77e04b19, proposed). Affirming them is not a step of this flow: it is its own layer (*The affirmation layer*), and work never waits on it.
 
 **Gap**:
-- Nothing lists the vignettes that have no derived or linked record yet (clerk#199).
+- 73 of 571 vignettes have no derived or linked record.
+- Nothing holds suggestions back, so they pile up: 215 suggested problems, 47 with no affirmed copy.
 
 **Acting on it**: clerk#199; remedy 2910ac1e (affirm in context)
 
@@ -140,9 +142,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: srs relation create (pinned CLI)
 - command: srs record list
 
-**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports
+**Evidence**: owner, 2026-10-25, verbatim in srs-programme Narrative explorations (note 71d4c10a); clerk#197 run reports; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Domain
+**Flows to**: Domain, Explore as an exercise, Problem, Recorded, Review suggestions
 
 
 ##### Domain
@@ -154,7 +156,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: purpose, in scope and out of scope
 
 **Gap**:
-- All seven domains are affirmed (by 2026-10-20). Axes are placed in Semantic records only (3 of 3); the other domains have none, so their group leans cannot settle a choice yet (`clerk domains`).
+- 26 domains are suggested and 19 of them affirmed; nothing has been affirmed since 2026-11-10.
+- Tensions are placed in few domains, so a group lean can rarely settle a choice.
 
 **Acting on it**: Axes PRs clerk#135, srs-programme#206, srs-lab#18, srs-context#58 (unblocked by cdd272a3, ratified 2026-10-24)
 
@@ -168,9 +171,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: clerk domains
 - command: clerk check
 
-**Evidence**: the former hand-typed Flow at a glance table, row 1 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); `clerk check` 2026-10-24
+**Evidence**: the former hand-typed Flow at a glance table, row 1 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); `clerk check` 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Persona in domain
+**Flows to**: Persona in domain, Review suggestions
 
 **Part of stage**: Domain
 
@@ -184,7 +187,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: `refines` a shared persona, `in-domain` exactly one domain
 
 **Gap**:
-- Four problems are held by no affirmed persona-in-domain.
+- 3 of 24 suggestions have no affirmed copy.
 
 **Acting on it**: Finish the domain walks (audit, session item)
 
@@ -197,7 +200,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - client: srs-lab control room (affirmation rounds)
 - command: clerk check
 
-**Evidence**: the former hand-typed Flow at a glance table, row 2 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 2 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Problem
 
@@ -213,7 +216,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: `held-by` a persona-in-domain (the principle 2 gate, warn level)
 
 **Gap**:
-- Problems are nearly all affirmed (97 of 100 suggestions have an affirmed copy). Real-use problems reach issues but no queue.
+- 168 of 215 suggested problems are affirmed; none since 2026-11-10.
+- A problem met in real use reaches an issue but no queue.
 
 **Acting on it**: H7 (real use is an occasion)
 
@@ -227,9 +231,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - client: srs-web Method editor
 - command: clerk check
 
-**Evidence**: the former hand-typed Flow at a glance table, row 3 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126)
+**Evidence**: the former hand-typed Flow at a glance table, row 3 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Remedy
+**Flows to**: Placement and sequence, Remedy, Review suggestions
 
 **Part of stage**: Problem
 
@@ -243,7 +247,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: `answers` affirmed problems, a falsifier
 
 **Gap**:
-- The decision problems (SP-64, SP-69, SP-71, SP-72, SP-91, SP-92, SP-93) have no remedy; only SP-63 has one, the owner desk.
+- Falsifiers are written and never tested.
+- 11 suggested remedies have no affirmed copy, and a group change that rests on one is rejected at review.
 
 **Measure**: problems.unanswered
 
@@ -253,9 +258,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - client: srs-web Method editor
 - command: clerk check
 
-**Evidence**: the former hand-typed Flow at a glance table, row 4 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126)
+**Evidence**: the former hand-typed Flow at a glance table, row 4 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Objective, period, epic
+**Flows to**: Objective, period, epic, Placement and sequence, Review suggestions
 
 **Part of stage**: Remedy
 
@@ -264,12 +269,13 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 
 **Moved by**: the owner ranks; `roadmap --apply` (daily) derives priority
 
-**Mover**: auto
+**Mover**: manual
 
 **Needs before it moves**: an epic `implements` a remedy and `serves` a ranked objective
 
 **Gap**:
-- Epic 5746dee3 answers no affirmed problem. Four of the seven roadmap epics sit in semanticops.com, which has had no commit since 2026-10-07.
+- Ranking is by hand and rare: one period record, dated 2026-10-08, with no successor. Only the priority worked out from it is automatic.
+- An epic nobody ranked is parked.
 
 **Measure**: epics.ungrounded
 
@@ -280,7 +286,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - workflow: derive-priority.yml
 - record: programme/period, programme/objective, programme/epic
 
-**Evidence**: the former hand-typed Flow at a glance table, row 5 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 5 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Placement and sequence
 
@@ -298,8 +304,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Theory**: Confidence grades care, it does not gate work (decision 9d50126b, ratified 2026-10-24): an issue that names a suggested problem is worked in the care mode the policy gives; only no problem, or an unknown or set-aside one, stops it. A unit of work that must survive a closed chat is a sequence (clerk#197 is the first); the desk lists it until clerk#112 makes it a unit of its own.
 
 **Gap**:
-- No command suggests a placement (problem, domain, group, epic) for a new item (clerk#200).
-- `clerk queue` and the briefs do not read the care mode yet (clerk#156 phase 4).
+- Not every issue has the shape: 11 of 18 in srs-rust and 6 of 15 in clerk name a problem since 2026-11-30 (bugs need none).
+- An issue with no lane or group label is taken by no routine.
 
 **Acting on it**: clerk#200 (clerk place); clerk#156 phase 4; clerk#112; decision 9d50126b
 
@@ -318,9 +324,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: /ship
 - command: clerk board explain
 
-**Evidence**: the former hand-typed Flow at a glance table, row 6 (live 2026-10-16); clerk#156; work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 6 (live 2026-10-16); clerk#156; work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Routing to a group
+**Flows to**: Drive a unit to delivery, Routing to a group
 
 **Part of stage**: Intake
 
@@ -329,15 +335,14 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 
 **Moved by**: the flow keeper (joins the lane dot by its rule), then topup
 
-**Mover**: manual
+**Mover**: routine
 
 **Needs before it moves**: the group whose charter holds the problem's domain gets its `wg:` label; a domain no group holds goes to `lane:unattended`
 
 **Theory**: Ruled: D4, D5 and D15 (ratified 2026-10-16).
 
 **Gap**:
-- The flow keeper has run by hand but has no schedule yet (clerk#201); until it does, an unrouted item waits for the next session that joins it.
-- Two holding groups, or a domain read only from the repository, is a choice for a person, listed in the flow keeper's report.
+- Two groups holding one domain is a choice for a person, listed in the process digest.
 
 **Acting on it**: clerk#201; clerk#196 (strength slots in topup); C13 clerk#124
 
@@ -353,7 +358,7 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - label: the group's wg: label
 - record: governance/role (holds-domain)
 
-**Evidence**: the former hand-typed Flow at a glance table, row 7 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 7 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Ready
 
@@ -369,7 +374,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: routed to a lane, not blocked, not `needs-input`, on the board; target about six
 
 **Gap**:
-- Feeds only routed issues; 19 issues wait on `needs-input`, the oldest 93 days.
+- Held issues are not fed: about 25 across four repositories.
+- Bugs never enter Ready; they have a queue of their own.
 
 **Acting on it**: H5, C10 (held questions reach the owner)
 
@@ -383,9 +389,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - label: ready
 - label: promote-request
 
-**Evidence**: the former hand-typed Flow at a glance table, row 8 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 8 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Claim and build
+**Flows to**: Claim and build, Find
 
 **Part of stage**: Priority and queue
 
@@ -399,7 +405,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: `ready` and a lane, no assignee, no open PR or branch; within budget, group not paused; the care mode from the policy
 
 **Gap**:
-- A stopped run keeps its claim and `needs-input`, so the issue stays in progress unseen (clerk#25 since 2026-10-17). Worktrees are left behind.
+- A stopped run keeps its claim and waits unseen.
+- Work done in a live session often skips the claim and sets no route label.
 
 **Acting on it**: H4, H5; C8 clerk#169, C9 clerk#170, C10
 
@@ -416,9 +423,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: /ship
 - routine: rfc-drafter (standing job 06530737; RFC requests only, 778f154a)
 
-**Evidence**: the former hand-typed Flow at a glance table, row 9 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 9 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: A decision arises, Review
+**Flows to**: A decision arises, Asked, Held on a question, Review
 
 **Part of stage**: Assignment and claim
 
@@ -432,7 +439,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: gates green by exit code, within the mandate
 
 **Gap**:
-- The quorum's `mandate=` is parsed and never checked; a cited `Mandate:` is never resolved (lib/practice/upkeep.mjs:20-31, pr-decisions.mjs:33).
+- Work outside a group is read only by the builder's own sub-agent.
+- A rejection wakes nobody (srs-rust#1771, untouched since 2026-12-08).
+- The mandate a verdict names is never checked.
 
 **Acting on it**: clerk#63 (precedent along the boundary chain)
 
@@ -444,9 +453,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - routine: wg-reviewer (standing jobs 49d82dc1, f3ecdcc0)
 - command: clerk pr-check
 
-**Evidence**: mechanics survey 2026-10-24; the former hand-typed Flow at a glance table, row 10 (live 2026-10-16)
+**Evidence**: mechanics survey 2026-10-24; the former hand-typed Flow at a glance table, row 10 (live 2026-10-16); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: A decision arises, Merge on green, Owner merge
+**Flows to**: A decision arises, Merge on green, Owner merge, Repair a stuck pull request
 
 **Part of stage**: Review and merge
 
@@ -460,7 +469,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Needs before it moves**: `gate:auto-merge` and clean; in the programme repository a PR with no gate label also merges on green, while `gate:owner-merge` and group labels still route as before; for a group, a valid quorum, within budget (a pause by unacknowledged reports does not hold it, decision 1f65883b)
 
 **Gap**:
-- Few PRs take this path: in the week to 10-23 every one of 254 merges went through the owner's account.
+- Every merge shows the owner's account, so GitHub cannot tell an automatic merge from the owner's.
+- A pull request with a conflict is only listed in a digest.
+- One with no route label is never merged by upkeep outside srs-programme.
 
 **Acting on it**: C5 (practice data auto-merges); C3 srs-programme#227 (govern srs-lab)
 
@@ -473,9 +484,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - workflow: programme-pr-upkeep.yml
 - label: gate:auto-merge
 
-**Evidence**: the former hand-typed Flow at a glance table, row 11 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 11 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Report
+**Flows to**: Close out the work, Report
 
 **Part of stage**: Review and merge
 
@@ -491,7 +502,8 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 **Theory**: H1: an owner act is the last step of its work. H2: a PR reaches the owner only with a question only the owner can answer.
 
 **Gap**:
-- About 78 merged PRs carried `gate:owner-merge` in a week; an answer does not merge the PR, so every answered PR still needs a second act.
+- Half wait more than nine hours and one in ten more than two weeks.
+- An answer does not merge the change, so each needs a second act.
 
 **Acting on it**: H1, H2 (in force through pr-check, clerk#172), H3; C6 clerk#164; C11 clerk#166 (clerk#174, srs-lab#25)
 
@@ -505,9 +517,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - command: clerk desk
 - label: gate:owner-merge
 
-**Evidence**: work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); mechanics survey 2026-10-24
+**Evidence**: work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); mechanics survey 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Report
+**Flows to**: Answered, Close out the work, Report
 
 **Part of stage**: Review and merge
 
@@ -520,6 +532,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 
 **Needs before it moves**: the cycle's merged PRs
 
+**Gap**:
+- Two reports nobody receives pause the group. Both groups stopped this way at the end of December.
+
 **Acting on it**: C12 clerk#167
 
 **Measure**: reports.unreceived
@@ -531,9 +546,9 @@ Each step says how sure we are of it. Low is an agent's reading of the code, med
 - record: stewardship/run-report
 - command: clerk upkeep (the pause rule)
 
-**Evidence**: the former hand-typed Flow at a glance table, row 12 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: the former hand-typed Flow at a glance table, row 12 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Ratified once, at its level
+**Flows to**: Measure the cycle, Ratified once, at its level, Receive the report
 
 **Part of stage**: Report, session and ratification
 
@@ -561,7 +576,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Theory**: A decision exists when making a commitment will reduce future options (muDemocracy foundation 4.1). Decisions rarely stand alone: most follow from principles.
 
 **Gap**:
-- Decisions arise in at least nine places (PR bodies and comments, chat, issues, run reports, sessions, exercises, srs RFCs, srs-rust ADRs, srs-context) and nothing gathers them.
+- Decisions arise in at least nine places and nothing gathers them.
 
 **Confidence**: medium
 
@@ -570,23 +585,23 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - record: governance/exercise
 - block: srs-decisions in a PR body
 
-**Evidence**: mechanics survey 2026-10-24; owner, 2026-10-24
+**Evidence**: mechanics survey 2026-10-24; owner, 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Placed: layer, domain and boundary
+**Flows to**: Explore as an exercise, Placed: layer, domain and boundary, Ruled in conversation, never recorded
 
 
 ##### Placed: layer, domain and boundary
 
 **Moved by**: the builder; for the spec, the /rfc Charter Check (an LLM procedure)
 
-**Mover**: none
+**Mover**: manual
 
 **Needs before it moves**: the change's layer and the boundary it is made in
 
 **Theory**: The level test and six layer rules (srs/docs/charter/decision-compass.md). A rule holds at the boundary that made it (owner, 2026-10-09 and 10-12).
 
 **Gap**:
-- Only the spec places its decisions. No programme decision links to a domain, so every one reads as global (SP-69; taxonomy discoveries §2).
+- Only the specification has a step that enforces it. In the programme an agent links the domain by hand.
 
 **Acting on it**: clerk#63
 
@@ -598,7 +613,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: /rfc (Charter Check, the spec only)
 - routine: rfc-drafter (Stages 0 to 4 to a reviewed Draft; acceptance stays the owner's, 778f154a)
 
-**Evidence**: decision-compass.md; srs-programme source-documents/decision-taxonomy-2026-10-22/discoveries.md; clerk#63
+**Evidence**: decision-compass.md; srs-programme source-documents/decision-taxonomy-2026-10-22/discoveries.md; clerk#63; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Precedent and principles consulted
 
@@ -607,14 +622,15 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 
 **Moved by**: nothing in code; the spec's Charter Check step 4 and the steward brief by judgement
 
-**Mover**: none
+**Mover**: manual
 
 **Needs before it moves**: the decision logs in scope, the compass cell and axis, the group's lean on its tensions
 
 **Theory**: Clear and complicated decisions are settled by rule: cite the cell, apply the preference. A choice that follows the group's lean needs no one (clerk/docs/pr-decisions.md).
 
 **Gap**:
-- No code searches earlier decisions. pr-check never passes groupHasLean. Principles 7 of 25 and poles 6 of 36 are affirmed and no axes are placed, so no lean can settle anything: everything escalates.
+- Nothing searches earlier decisions. A tool checks that a cited decision applies, and warns when none was looked at.
+- Few leans are affirmed, so most questions still go up.
 
 **Acting on it**: clerk#179, clerk#178, clerk#63; decision 4445b9cf (proposed); affirm principles and poles
 
@@ -626,7 +642,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: /rfc (Charter Check step 4, the spec only)
 - routine: wg-steward (names a repeated ruling)
 
-**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); lib/practice/pr-decisions.mjs:92,101
+**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); lib/practice/pr-decisions.mjs:92,101; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Cited thereafter, Classed: choice, ruling or escalation
 
@@ -642,7 +658,8 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Theory**: Choice: the builder decides, never ratified. Ruling: inside the mandate, in the group's log. Escalation: outside it, a framed ask to the parent. Mode (clear, complicated, complex, chaotic) and door (1, 2, 3) set who merges.
 
 **Gap**:
-- `made` choices are never promoted to records; doors are not enforced (srs#589); 33 of 92 decisions have no kind and the kinds themselves are in question.
+- Of 472 pull requests merged since 2026-11-30, 23 say anything about their decisions.
+- No lean is ever passed to the check, so a lean cannot settle anything in code.
 
 **Acting on it**: exercise b430b7e0 (a taxonomy by practice)
 
@@ -654,23 +671,24 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: clerk pr-check
 - block: srs-decisions made
 
-**Evidence**: clerk/docs/pr-decisions.md; decision-compass.md; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126)
+**Evidence**: clerk/docs/pr-decisions.md; decision-compass.md; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Claim and build, Framed, Recorded
+**Flows to**: Cited thereafter, Claim and build, Framed, Recorded
 
 
 ##### Framed
 
 **Moved by**: the asker, checked by `pr-check` (run only by the reviewer routine)
 
-**Mover**: auto
+**Mover**: manual
 
 **Needs before it moves**: a question, two or more options including doing nothing, what each leads to, a recommendation, the tension or why it is unplaced
 
 **Theory**: The four tests and seven kinds (clerk/docs/decision-log.md); well-formed asks (clerk/docs/pr-decisions.md).
 
 **Gap**:
-- Two formats run side by side (the block and the `Decision asked:` line); the control room's copy of the standard is stale; asks are framed without the principles behind them.
+- Two ways of asking run side by side.
+- A question is put without the principles behind it, and that only warns.
 
 **Acting on it**: clerk#178
 
@@ -681,7 +699,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Maintained by**:
 - command: clerk pr-check
 
-**Evidence**: clerk/docs/pr-decisions.md; srs-lab/control-room/spec/decision-standard.md
+**Evidence**: clerk/docs/pr-decisions.md; srs-lab/control-room/spec/decision-standard.md; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Asked
 
@@ -695,7 +713,8 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Theory**: One decision with its stakes, options and recommendation, never a flood (handbook, Decisions).
 
 **Gap**:
-- Asks are scattered: PR bodies, group logs, report text, exercises and `needs-input` issues. The agenda's Merges section ignores block asks.
+- 33 issues are held as questions, the oldest for 159 days; many are a stopped worker, not a question.
+- Two proposed decisions sit in no log, so no agenda shows them.
 
 **Acting on it**: C10; C11 clerk#166
 
@@ -710,9 +729,9 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: clerk desk
 - client: srs-lab control room (PR page)
 
-**Evidence**: mechanics survey 2026-10-24 (lib/practice/agenda.mjs:197-200)
+**Evidence**: mechanics survey 2026-10-24 (lib/practice/agenda.mjs:197-200); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Answered, Escalation deferred
+**Flows to**: Answered, Escalation deferred, Merged without a minute
 
 
 ##### Answered
@@ -724,7 +743,8 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Theory**: Your answer is the act; the system finishes the job (H1).
 
 **Gap**:
-- Only 6 of 41 asks in PRs merged since 10-10 got an `srs:answer`. Nothing reads an answer except `pr-check --merging`, which no workflow passes, and the desk never clears an answered PR.
+- Few questions get a recorded answer, and nothing reads one before the merge.
+- An answer does not merge the change (clerk#164).
 
 **Acting on it**: C6 clerk#164; H1
 
@@ -736,23 +756,24 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - client: srs-lab control room (srs:answer)
 - command: clerk pr-check --merging
 
-**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); lib/practice/pr-decisions.mjs:44,58
+**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); lib/practice/pr-decisions.mjs:44,58; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Merged without a minute, Owner merge, Recorded, Ruled in conversation, never recorded
+**Flows to**: Merged without a minute, Owner merge, Ratified once, at its level, Recorded, Ruled in conversation, never recorded
 
 
 ##### Recorded
 
 **Moved by**: an agent writes the decision record when asked; no code turns an answer or a ruling into a record
 
-**Mover**: none
+**Mover**: manual
 
 **Needs before it moves**: a decision record in the log of the boundary it is made in
 
 **Theory**: An owner ruling written anywhere else is recorded as a decision before it is cited (0b1c25b1).
 
 **Gap**:
-- 2 of 41 asks became records; 21 of 31 owner rulings in 30 days have no record that cites them.
+- In October 2 of 41 questions became records. Nothing turns an answer into a record.
+- A draft left in a log appears on no agenda.
 
 **Acting on it**: decision 4445b9cf (proposed); clerk#179
 
@@ -765,9 +786,9 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - container: SemanticOps decision log
 - container: the group's decision log
 
-**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126)
+**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Ratified once, at its level
+**Flows to**: Cited thereafter, Ratified once, at its level
 
 
 ##### Ratified once, at its level
@@ -781,7 +802,8 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Theory**: Ratified in exactly one session, at the level that owns it, with that level's quorum (handbook, Decisions).
 
 **Gap**:
-- Two ratification models (sessions for the programme, RFC acceptance for the spec). Merges taken in a session are not minuted; interrupted sessions leave partial minutes; an exercise closes only when someone records what it led to (the exercise lifecycle, srs-programme#533).
+- The last session was 2026-12-17.
+- The programme ratifies in a session and the specification by accepting an RFC: two ways for one act.
 
 **Acting on it**: H6; C11 clerk#166
 
@@ -793,7 +815,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: clerk session (/session)
 - record: programme/session
 
-**Evidence**: handbook; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)
+**Evidence**: handbook; decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
 **Flows to**: Cited thereafter, Ready
 
@@ -804,14 +826,14 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 
 **Moved by**: the next builder, reviewer or session, by reading the logs
 
-**Mover**: none
+**Mover**: manual
 
 **Needs before it moves**: the recorded decision holds where the change lands
 
 **Theory**: A decision already taken is cited, never asked again (4445b9cf, proposed).
 
 **Gap**:
-- rfc-decisions, ADRs and srs-context decisions are invisible to the clerk; the same question has been decided twice (1e5df0d9 and a5c769be; 2637af0a and 0b1c25b1).
+- Decisions kept as ADRs, RFC decisions or project memory are not seen by the clerk, and the same question has been decided twice.
 
 **Acting on it**: clerk#178 (cite instead of ask), clerk#179, clerk#63
 
@@ -820,19 +842,19 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Maintained by**:
 - command: clerk pr-check (a made entry with its id)
 
-**Evidence**: decision-taxonomy discoveries §2-3; mechanics survey 2026-10-24
+**Evidence**: decision-taxonomy discoveries §2-3; mechanics survey 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)
 
-**Flows to**: Claim and build
+**Flows to**: Claim and build, Placement and sequence
 
 
 ##### Merged without a minute
 
 **Moved by**: the owner on GitHub, or the agenda's Merges `[m]`
 
-**Mover**: none
+**Mover**: manual
 
 **Gap**:
-- The merge is recorded only by GitHub (and clerk serve's acts.jsonl, which nothing reads); the decision it carried is lost.
+- Only GitHub records the merge. The decision it carried is lost.
 
 **Acting on it**: C11 clerk#166
 
@@ -842,7 +864,9 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 - command: clerk merge
 - command: clerk (agenda Merges)
 
-**Evidence**: mechanics survey 2026-10-24 (bin/clerk.mjs:321)
+**Evidence**: mechanics survey 2026-10-24 (bin/clerk.mjs:321); purpose, status and gaps read again on 2026-12-30 (clerk#126)
+
+**Flows to**: Ruled in conversation, never recorded
 
 
 ##### Escalation deferred
@@ -852,14 +876,16 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Mover**: none
 
 **Gap**:
-- Defer only skips the item; nothing is recorded, so it returns unchanged.
+- Nothing records why it was put off, so it comes back unchanged.
 
 **Confidence**: low
 
 **Maintained by**:
 - command: clerk (agenda [d]efer)
 
-**Evidence**: bin/clerk.mjs:272
+**Evidence**: bin/clerk.mjs:272; purpose, status and gaps read again on 2026-12-30 (clerk#126)
+
+**Flows to**: Asked
 
 
 ##### Ruled in conversation, never recorded
@@ -869,7 +895,7 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 **Mover**: none
 
 **Gap**:
-- The ruling cannot be cited, so the question comes back (SP-99, suggested).
+- The ruling cannot be cited, so the question comes back.
 
 **Acting on it**: decision 4445b9cf; clerk#179
 
@@ -877,7 +903,9 @@ How a decision arises, is settled and is cited, step by step, beside the theory 
 
 **Confidence**: medium
 
-**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); owner, 2026-10-24
+**Evidence**: decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); owner, 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)
+
+**Flows to**: Recorded, Story
 
 
 #### Keeping the flow: the dots, and who joins them
@@ -2238,6 +2266,14 @@ flowchart LR
   W["Weekly handbook watcher"] -->|"srs record update,<br/>container members add/move"| R
   M -->|"render-handbook.mjs --check<br/>fails on drift"| CI[CI]
 ```
+
+**The flow map.** `clerk flow-map` draws the whole development flow from these records as one page you can zoom into.
+
+- The container *The development flow* is the map. Its outline is the zoom: a stage, its steps, the moves inside a step. Every size is a `flow-step`, and each sits in one place.
+- `flows-to` is an arrow; its note says when work goes that way. Arrows between stages with no note make the loop.
+- `done-by`, `reads` and `writes` join a step to an `element`: who acts, and what is recorded.
+- A `flow` is a journey, the identity of a container that walks the shared steps in order. *The journeys* lists them.
+- A note written on the page becomes a comment on the part, verbatim, joined by `comments-on`. Changing the map means changing the records and drawing it again.
 
 - **Edit the records, never the markdown.** Use the srs CLI: `srs record update`, `srs container members add|move|remove`, then `node scripts/render-handbook.mjs` and commit both.
 - **Check:** `node scripts/render-handbook.mjs --check` exits 1 if `docs/handbook.md` differs from the records.

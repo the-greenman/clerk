@@ -1,0 +1,21 @@
+{
+  "instanceId": "6d64d652-651f-4a06-a62c-e3eb9c4f513f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Build",
+    "meaning": "Someone claims it, makes it and proves it.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02)."
+  },
+  "createdAt": "2026-12-30T10:52:20.057431902+00:00",
+  "updatedAt": "2026-12-30T10:52:20.057437243+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

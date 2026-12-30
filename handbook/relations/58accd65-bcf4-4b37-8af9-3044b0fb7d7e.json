@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "58accd65-bcf4-4b37-8af9-3044b0fb7d7e",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "ee0046d9-28fa-47c6-bac8-0806d6b7dd5b",
+  "targetInstanceId": "5693e88f-6214-405d-8588-d3a88b14424b",
+  "createdAt": "2026-12-30T10:52:37.936578792+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a mirror differs"
+}

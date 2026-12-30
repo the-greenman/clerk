@@ -1,0 +1,13 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "7380eb93-33a8-47f2-ad9c-9b573484d7c9",
+  "relationType": "com.semanticops.handbook/done-by",
+  "sourceInstanceId": "15acb7f6-1bb4-4dd4-af76-96e108aa0cd1",
+  "targetInstanceId": "9783d39a-01f4-47a7-99d8-5f71c17d0119",
+  "createdAt": "2026-12-30T10:53:34.919451257+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  }
+}

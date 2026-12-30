@@ -1,0 +1,23 @@
+{
+  "instanceId": "afa7a637-5ba8-4b05-9961-ba2021bdfed3",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Ask the owner in one go",
+    "meaning": "Put all the real owner questions together before building starts.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/handbook.md holon step 7; semanticops.com#64"
+  },
+  "createdAt": "2026-12-30T10:52:23.028158323+00:00",
+  "updatedAt": "2026-12-30T10:52:23.028163508+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

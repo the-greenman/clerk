@@ -1,0 +1,28 @@
+{
+  "instanceId": "1a2fc97a-63a4-4d64-8def-27713a38e3ee",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Set priority from the roadmap",
+    "meaning": "Give every issue a P0 to P2 label derived from the ranked objectives, never set by hand.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "an epic serving a ranked objective; otherwise parked",
+    "gaps": [
+      "Who has the problem, and in which domain, does not affect priority.",
+      "Parked work has no priority and is never fed, except bugs, which are never below P1."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/board.md 'Priority model'; srs-programme/.github/workflows/derive-priority.yml; gh run list"
+  },
+  "createdAt": "2026-12-30T10:52:23.525544079+00:00",
+  "updatedAt": "2026-12-30T10:52:23.525548136+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

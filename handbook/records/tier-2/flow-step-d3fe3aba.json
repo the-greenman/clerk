@@ -1,0 +1,23 @@
+{
+  "instanceId": "d3fe3aba-754c-4662-a516-c9784e3c6c6c",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Reopen false closes",
+    "meaning": "Every day, an issue closed with no merged change behind it is opened again.",
+    "status": "working",
+    "mover_kind": "auto",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The Steward check step of programme-derive-priority.yml runs clerk steward --fix daily."
+  },
+  "createdAt": "2026-12-30T10:52:27.366227529+00:00",
+  "updatedAt": "2026-12-30T10:52:27.366236757+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

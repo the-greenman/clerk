@@ -1,0 +1,21 @@
+{
+  "instanceId": "e682a432-f850-488e-9d75-806dbac35622",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Package release",
+    "kind": "file",
+    "home": "srs-web releases",
+    "meaning": "Definition packages the editor can install."
+  },
+  "createdAt": "2026-12-30T10:52:18.908365977+00:00",
+  "updatedAt": "2026-12-30T10:52:18.908370880+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

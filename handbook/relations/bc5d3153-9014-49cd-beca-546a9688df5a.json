@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "bc5d3153-9014-49cd-beca-546a9688df5a",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "09d226c6-6836-45de-86f8-ba3efefff513",
+  "targetInstanceId": "79d79ade-6979-44a6-9387-7dfbdc1d400c",
+  "createdAt": "2026-12-30T10:52:34.440915541+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "charter proposed"
+}

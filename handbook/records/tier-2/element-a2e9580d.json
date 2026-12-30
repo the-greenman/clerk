@@ -1,0 +1,21 @@
+{
+  "instanceId": "a2e9580d-0abb-4d40-8023-91c87f5402ce",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "RFC drafter",
+    "kind": "routine",
+    "home": "clerk routines/rfc-drafter.md",
+    "meaning": "Drafts one specification change at a time."
+  },
+  "createdAt": "2026-12-30T10:52:15.620567630+00:00",
+  "updatedAt": "2026-12-30T10:52:15.620574574+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

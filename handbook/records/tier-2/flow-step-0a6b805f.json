@@ -1,0 +1,28 @@
+{
+  "instanceId": "0a6b805f-11c9-4463-823a-18c6089d4ab1",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Claim the issue",
+    "meaning": "Refuse if someone has it, it is held, the group has no room or the actor has no seat; otherwise record the claim.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "open; no open pull request, branch, assignee or claim; no hold; seat held; group in force, not paused, with room (bugs skip room)",
+    "gaps": [
+      "Claiming does not require the issue to be Ready.",
+      "The pipelines of the engine and the editor never call it; the clerk's own does."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/scripts/claim.mjs; clerk/lib/practice/claim.mjs"
+  },
+  "createdAt": "2026-12-30T10:52:24.828123902+00:00",
+  "updatedAt": "2026-12-30T10:52:24.828129019+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

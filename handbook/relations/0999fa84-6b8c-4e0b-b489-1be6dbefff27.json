@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "0999fa84-6b8c-4e0b-b489-1be6dbefff27",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "c233ecd4-af70-494b-8463-9491a3d30437",
+  "targetInstanceId": "8efb60c7-69ab-4687-8fed-2c6bf5baba61",
+  "createdAt": "2026-12-30T10:52:34.854328843+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the group day closes"
+}

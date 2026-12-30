@@ -1,0 +1,24 @@
+{
+  "instanceId": "bd45e286-dda2-44b9-b4fd-8e7304f58293",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A change made with the owner in a live session",
+    "meaning": "A change made while the owner watches.",
+    "starts_when": "The owner asks for a change in chat.",
+    "ends_with": "A merged pull request, often merged within the hour.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "inferred from ship.md and the sample, not traced to one session: srs-web#879 (owner gate, 0.4h); 224 of 268 sampled merged pull requests have no Builder: line; repo pipelines set no gate label and do not call clerk claim"
+  },
+  "createdAt": "2026-12-30T10:53:45.706548890+00:00",
+  "updatedAt": "2026-12-30T10:53:45.706560299+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

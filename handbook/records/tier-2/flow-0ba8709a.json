@@ -1,0 +1,24 @@
+{
+  "instanceId": "0ba8709a-1794-4a69-ae29-be6470431c84",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A request through intake (proposed)",
+    "meaning": "A front door for requests, written and not in force.",
+    "starts_when": "A bug, friction or idea.",
+    "ends_with": "Filed issues and a closed request.",
+    "status": "theory only",
+    "confidence_level": "low",
+    "evidence": "handbook Intake; no intake label used"
+  },
+  "createdAt": "2026-12-30T10:53:48.580782255+00:00",
+  "updatedAt": "2026-12-30T10:53:48.580789208+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,23 @@
+{
+  "instanceId": "e58ce056-2da9-4438-b8d6-f9b9a0790b36",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Plan the charter",
+    "meaning": "Show every record that would be written and refuse duplicates.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. scripts/charter.mjs"
+  },
+  "createdAt": "2026-12-30T10:52:24.074866185+00:00",
+  "updatedAt": "2026-12-30T10:52:24.074874053+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

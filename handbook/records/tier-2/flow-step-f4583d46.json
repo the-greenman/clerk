@@ -1,0 +1,26 @@
+{
+  "instanceId": "f4583d46-ad6d-43be-bcc0-0c166a6665ef",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Pick the next task",
+    "meaning": "Take the next free task of an open sequence, else the central or a group queue.",
+    "status": "working",
+    "mover_kind": "manual",
+    "gaps": [
+      "Several sequences offer nothing free to take: everything in them is blocked, held or claimed."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. desk 2026-12-30"
+  },
+  "createdAt": "2026-12-30T10:52:20.647595991+00:00",
+  "updatedAt": "2026-12-30T10:52:20.647606232+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

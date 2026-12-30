@@ -1,0 +1,21 @@
+{
+  "instanceId": "7daf8c1c-ea49-4a52-89b8-d6b5c79cfa50",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Decide",
+    "meaning": "A question that work raises is placed, asked, answered and kept, so it is not asked twice.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02)."
+  },
+  "createdAt": "2026-12-30T10:52:20.316692507+00:00",
+  "updatedAt": "2026-12-30T10:52:20.316702463+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

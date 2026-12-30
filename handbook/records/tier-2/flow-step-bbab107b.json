@@ -1,0 +1,23 @@
+{
+  "instanceId": "bbab107b-49da-4dda-9b82-058114188f91",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Brief the owner",
+    "meaning": "Give each item only what is needed to decide it, then wait.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. .claude/commands/session.md step 2"
+  },
+  "createdAt": "2026-12-30T10:52:28.833417206+00:00",
+  "updatedAt": "2026-12-30T10:52:28.833425650+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "09f4c124-bb0e-43e6-a171-74c07653f1c7",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Group verdict",
+    "kind": "comment",
+    "home": "a comment on the pull request",
+    "meaning": "Approve or reject, for one named commit."
+  },
+  "createdAt": "2026-12-30T10:52:18.712155915+00:00",
+  "updatedAt": "2026-12-30T10:52:18.712166255+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

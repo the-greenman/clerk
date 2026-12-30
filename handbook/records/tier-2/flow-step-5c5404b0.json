@@ -1,0 +1,28 @@
+{
+  "instanceId": "5c5404b0-24ee-4606-a4b4-36080e1132ba",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Link what was said",
+    "meaning": "Weekly, connect the owner's recorded words to the problems and records they retell.",
+    "status": "working",
+    "mover_kind": "routine",
+    "needs": "vignettes since the last run",
+    "gaps": [
+      "Covers the programme only.",
+      "What it suggests waits for the owner to review suggestions."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. semanticops.com#33 2026-12-28; srs-programme#915"
+  },
+  "createdAt": "2026-12-30T10:52:27.041396952+00:00",
+  "updatedAt": "2026-12-30T10:52:27.041403170+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "a24df2d6-8f40-49e1-8c52-4495793e8275",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Enrichment agent",
+    "kind": "agent",
+    "home": "a loop the writer starts",
+    "meaning": "Titles paragraphs, attaches problems, sources and counter-claims. Never edits the text."
+  },
+  "createdAt": "2026-12-30T10:52:13.212078667+00:00",
+  "updatedAt": "2026-12-30T10:52:13.212089571+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

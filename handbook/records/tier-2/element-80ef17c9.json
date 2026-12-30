@@ -1,0 +1,21 @@
+{
+  "instanceId": "80ef17c9-dbde-4259-a9d6-4d9bd4fcdff6",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Question triage",
+    "kind": "routine",
+    "home": "clerk routines/question-triage.md",
+    "meaning": "Would sort held issues and answer those a rule settles. Written, no run seen."
+  },
+  "createdAt": "2026-12-30T10:52:14.859848225+00:00",
+  "updatedAt": "2026-12-30T10:52:14.859854023+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

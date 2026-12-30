@@ -1,0 +1,28 @@
+{
+  "instanceId": "fbcb2fb2-c453-4a88-89e1-56bad7b3fcd9",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Capture what was learned",
+    "meaning": "Before finishing, write down the trap, decision or convention the next agent could not work out from the code.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "something learned that is not derivable from code or git",
+    "gaps": [
+      "Nothing checks that it happened.",
+      "What an agent keeps on one machine is invisible to the others until a dream moves it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The project memory skill"
+  },
+  "createdAt": "2026-12-30T10:52:26.907013583+00:00",
+  "updatedAt": "2026-12-30T10:52:26.907020666+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

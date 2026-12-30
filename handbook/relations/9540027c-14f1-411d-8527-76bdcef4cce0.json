@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "9540027c-14f1-411d-8527-76bdcef4cce0",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "79fc31eb-4f1e-46cc-9718-0d733d0077e4",
+  "targetInstanceId": "bbb3f14a-d257-4493-9bfe-f64aa52c349d",
+  "createdAt": "2026-12-30T10:52:40.331100688+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "said in chat and left there"
+}

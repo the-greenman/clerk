@@ -1,0 +1,26 @@
+{
+  "instanceId": "8657f9d3-314f-440a-b28d-82233f3f149f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Group into clusters",
+    "meaning": "Name groups of problems so they can be ranked and judged together.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "The synthesiser has never run; the newest clusters are from November and were made by hand."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. routines/synthesiser.md; standing-job 'Name the clusters' routine_id '-'; 30 suggested and 26 affirmed clusters"
+  },
+  "createdAt": "2026-12-30T10:52:22.014371628+00:00",
+  "updatedAt": "2026-12-30T10:52:22.014379513+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

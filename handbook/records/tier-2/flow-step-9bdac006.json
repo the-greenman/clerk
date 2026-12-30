@@ -1,25 +1,27 @@
 {
   "instanceId": "9bdac006-1385-491f-acfd-f70cc2e10334",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Escalation deferred",
+    "meaning": "The owner skips an item and it comes back unchanged.",
+    "status": "partial",
     "flow": "decision",
     "moved_by": "the owner's `[d]efer` in the agenda",
     "mover_kind": "none",
     "gaps": [
-      "Defer only skips the item; nothing is recorded, so it returns unchanged."
+      "Nothing records why it was put off, so it comes back unchanged."
     ],
     "confidence_level": "low",
-    "evidence": "bin/clerk.mjs:272",
+    "evidence": "bin/clerk.mjs:272; purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk (agenda [d]efer)"
     ]
   },
   "createdAt": "2026-10-24T12:33:00.578310765+00:00",
-  "updatedAt": "2026-10-24T16:19:08.721367702+00:00",
+  "updatedAt": "2026-12-30T10:52:29.234410434+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

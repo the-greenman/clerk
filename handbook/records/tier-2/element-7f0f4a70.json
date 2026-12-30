@@ -1,0 +1,21 @@
+{
+  "instanceId": "7f0f4a70-60f4-4193-80b5-b8b7d022d2c3",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk board",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Acts on the project board and issue links."
+  },
+  "createdAt": "2026-12-30T10:52:17.222903667+00:00",
+  "updatedAt": "2026-12-30T10:52:17.222908480+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,28 @@
+{
+  "instanceId": "7e5e9e7a-3d07-4dd6-8e17-60072016e795",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Drive a unit to delivery",
+    "meaning": "Hold a chain of related issues under one parent and push it to done, settling owner questions up front.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "one parent issue titled 'Unit (in progress): …' with every item as a sub-issue in delivery order",
+    "gaps": [
+      "The handbook rule is still marked proposed, and no command creates or checks a unit.",
+      "A unit left alone stays in progress: nothing returns it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/handbook.md 'Driving a unit (holon) to delivery'; semanticops.com#42 and #53 closed, #49 #50 #57 #62 #64 open; clerk/scripts/gh-project.mjs:839"
+  },
+  "createdAt": "2026-12-30T10:52:22.823991492+00:00",
+  "updatedAt": "2026-12-30T10:52:22.824000765+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

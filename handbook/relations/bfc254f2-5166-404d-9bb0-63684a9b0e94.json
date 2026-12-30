@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "bfc254f2-5166-404d-9bb0-63684a9b0e94",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "c03ad19d-9ebc-4a12-a730-0d787855c927",
+  "targetInstanceId": "3d2e3bbb-93b8-4306-a843-72aec2e45d65",
+  "createdAt": "2026-12-30T10:52:33.604692560+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the kind of decision is clear"
+}

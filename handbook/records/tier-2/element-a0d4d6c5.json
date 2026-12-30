@@ -1,0 +1,21 @@
+{
+  "instanceId": "a0d4d6c5-2284-4bbf-8eb5-3b21033f928d",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk precedent",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Says whether a cited decision covers this group."
+  },
+  "createdAt": "2026-12-30T10:52:16.552809508+00:00",
+  "updatedAt": "2026-12-30T10:52:16.552817176+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

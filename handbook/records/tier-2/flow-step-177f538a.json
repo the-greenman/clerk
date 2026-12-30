@@ -1,0 +1,23 @@
+{
+  "instanceId": "177f538a-6709-45ad-b913-c71e5acf188d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Edit and affirm",
+    "meaning": "Affirm, then correct the wording on the owner's copy.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. MethodShell.svelte:228-230"
+  },
+  "createdAt": "2026-12-30T10:52:29.708140441+00:00",
+  "updatedAt": "2026-12-30T10:52:29.708148132+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

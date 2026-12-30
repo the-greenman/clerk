@@ -1,0 +1,21 @@
+{
+  "instanceId": "126b87bd-52f9-442b-8a13-2fe1cc41916e",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Standing instructions",
+    "kind": "file",
+    "home": "CLAUDE.md in each repository, and routine briefs",
+    "meaning": "The rules every agent reads before it starts."
+  },
+  "createdAt": "2026-12-30T10:52:18.349362686+00:00",
+  "updatedAt": "2026-12-30T10:52:18.349370806+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

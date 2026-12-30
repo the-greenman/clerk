@@ -1,0 +1,28 @@
+{
+  "instanceId": "3077a852-03fa-41d1-ba79-a191e5613a8d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Consolidate the memory",
+    "meaning": "A scheduled agent tidies project memory, re-checks old claims and measures whether it still answers.",
+    "status": "partial",
+    "mover_kind": "auto",
+    "needs": "a day has passed or enough has piled up, and a session ends",
+    "gaps": [
+      "Starts when a session ends on one machine, so no session means no dream: none between 2026-12-18 and 12-25.",
+      "It merges its own change with no check on the repository, and older ones pile up in conflict."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The dream settings and its merged pull requests in December"
+  },
+  "createdAt": "2026-12-30T10:52:26.974039106+00:00",
+  "updatedAt": "2026-12-30T10:52:26.974048093+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "21fa84e6-4cc5-4a12-9b1e-e73e78f0f1d8",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "RFC decision",
+    "kind": "record",
+    "home": "srs",
+    "meaning": "A ruling about the specification worth keeping."
+  },
+  "createdAt": "2026-12-30T10:52:18.972341980+00:00",
+  "updatedAt": "2026-12-30T10:52:18.972345816+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

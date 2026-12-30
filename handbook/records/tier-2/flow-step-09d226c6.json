@@ -1,0 +1,28 @@
+{
+  "instanceId": "09d226c6-6836-45de-86f8-ba3efefff513",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Charter a working group",
+    "meaning": "Give a group a written mandate, budget and members so it can merge without asking each time.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "A steady ready queue, a known domain, a problem set and standing orders (decision 9a45c0a1).",
+    "gaps": [
+      "The label, routines and their records are made by hand; the command for it is unmerged (clerk#335).",
+      "There is no way to dissolve a group."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. lib/practice/charter.mjs; clerk groups: 2 in force; role/decision_log records state draft; clerk#335"
+  },
+  "createdAt": "2026-12-30T10:52:24.009701345+00:00",
+  "updatedAt": "2026-12-30T10:52:24.009708116+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "7732e0ad-7910-4493-9b23-a6a3e635ec76",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "scripts/wt",
+    "kind": "command",
+    "home": "the shared workspace",
+    "meaning": "Makes and prunes worktrees off the latest default branch."
+  },
+  "createdAt": "2026-12-30T10:52:14.357071444+00:00",
+  "updatedAt": "2026-12-30T10:52:14.357078481+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

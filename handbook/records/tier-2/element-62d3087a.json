@@ -1,0 +1,21 @@
+{
+  "instanceId": "62d3087a-cc59-4110-9b34-61ca99bd6613",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "GitHub",
+    "kind": "client",
+    "home": "github.com",
+    "meaning": "Closes linked issues, and merges an armed pull request when its checks pass."
+  },
+  "createdAt": "2026-12-30T10:52:16.085862775+00:00",
+  "updatedAt": "2026-12-30T10:52:16.085866967+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

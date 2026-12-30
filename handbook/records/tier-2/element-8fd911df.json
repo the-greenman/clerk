@@ -1,0 +1,21 @@
+{
+  "instanceId": "8fd911df-1a1c-4a21-bb61-31f1ff2ce48f",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Schema release",
+    "kind": "workflow",
+    "home": "srs release.yml",
+    "meaning": "Publishes the schemas after every merge to the specification."
+  },
+  "createdAt": "2026-12-30T10:52:13.480254167+00:00",
+  "updatedAt": "2026-12-30T10:52:13.480260165+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

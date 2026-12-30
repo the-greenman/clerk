@@ -1,0 +1,21 @@
+{
+  "instanceId": "16815743-4e03-4fe0-b40c-e9c0a2d341b8",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Group builder",
+    "kind": "routine",
+    "home": "clerk routines/wg-builder.md",
+    "meaning": "Takes a ready issue inside a working group and builds it."
+  },
+  "createdAt": "2026-12-30T10:52:13.145750838+00:00",
+  "updatedAt": "2026-12-30T10:52:13.145758118+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

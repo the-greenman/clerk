@@ -1,0 +1,21 @@
+{
+  "instanceId": "23c1ff1d-d5d7-46c0-ae91-21f09f69129d",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk session",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Holds a session: agenda, acts, minutes."
+  },
+  "createdAt": "2026-12-30T10:52:15.755128464+00:00",
+  "updatedAt": "2026-12-30T10:52:15.755135029+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

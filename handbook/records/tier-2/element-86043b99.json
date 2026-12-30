@@ -1,0 +1,21 @@
+{
+  "instanceId": "86043b99-10a4-4c08-9dc9-44d3daa80f3d",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Programme dream",
+    "kind": "routine",
+    "home": "clerk routines/programme-dream.md",
+    "meaning": "Weekly, links recorded words to the problems they retell."
+  },
+  "createdAt": "2026-12-30T10:52:14.643600289+00:00",
+  "updatedAt": "2026-12-30T10:52:14.643605047+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,23 @@
+{
+  "instanceId": "171efd52-7c23-443d-a91d-4b71604914da",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Keep the contradiction",
+    "meaning": "Record a conflict as a problem or comment rather than resolving it quietly.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook step 4 (SP-104)"
+  },
+  "createdAt": "2026-12-30T10:52:21.598810328+00:00",
+  "updatedAt": "2026-12-30T10:52:21.598816600+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

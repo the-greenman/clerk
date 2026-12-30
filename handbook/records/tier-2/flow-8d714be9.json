@@ -1,0 +1,24 @@
+{
+  "instanceId": "8d714be9-e66f-4820-bf03-42d69d6ccca6",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A stop in the process becoming a change",
+    "meaning": "How the process changes itself.",
+    "starts_when": "Work blocked or lost by the process itself.",
+    "ends_with": "A changed rule, check or brief.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "clerk#237; winter of 2026-12-24"
+  },
+  "createdAt": "2026-12-30T10:53:48.407969088+00:00",
+  "updatedAt": "2026-12-30T10:53:48.407978626+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

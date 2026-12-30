@@ -1,0 +1,29 @@
+{
+  "instanceId": "4837c356-7872-4869-8fba-7b03f39381d3",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Held on a question",
+    "meaning": "Park a stopped issue where the owner will see the question, without losing the claim.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "the stop passed the list: not already done, no rule answers it, not an implementation choice",
+    "gaps": [
+      "A held issue can wait for ever: the oldest has waited 159 days.",
+      "On 2026-12-23 only 9 of 30 held issues were questions the owner could judge.",
+      "The routine that would sort them has not been seen to run."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/routines/stops.md, question-triage.md; clerk/docs/handbook.md 'Claim and build' gap"
+  },
+  "createdAt": "2026-12-30T10:52:25.241653646+00:00",
+  "updatedAt": "2026-12-30T10:52:25.241659040+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "23e0a176-27f7-4b33-a700-c0561d63a40b",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk story",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Records words and lists conversations."
+  },
+  "createdAt": "2026-12-30T10:52:15.076565080+00:00",
+  "updatedAt": "2026-12-30T10:52:15.076575889+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

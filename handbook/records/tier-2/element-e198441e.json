@@ -1,0 +1,21 @@
+{
+  "instanceId": "e198441e-8c8c-4057-917b-00dcd6d837ff",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk measure",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Records a measurement."
+  },
+  "createdAt": "2026-12-30T10:52:15.686642270+00:00",
+  "updatedAt": "2026-12-30T10:52:15.686649978+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

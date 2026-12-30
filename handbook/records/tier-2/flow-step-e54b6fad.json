@@ -1,0 +1,26 @@
+{
+  "instanceId": "e54b6fad-7566-403e-a31b-4993df6934f6",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Intake of requests",
+    "meaning": "Proposed path for a bug, friction or idea to be placed and assessed before it becomes work.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "gaps": [
+      "Not in force. No label, form, router or brief exists, and a request goes straight to a filed issue."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook 'Intake: how a request reaches a group'; gh search label:intake = 0; clerk#56 CLOSED"
+  },
+  "createdAt": "2026-12-30T10:52:20.986258207+00:00",
+  "updatedAt": "2026-12-30T10:52:20.986264850+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

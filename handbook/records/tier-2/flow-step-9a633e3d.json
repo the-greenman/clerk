@@ -1,0 +1,21 @@
+{
+  "instanceId": "9a633e3d-fdbc-472a-8fe3-a6e8cfac78b4",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Choose a response",
+    "meaning": "A problem gets a remedy that says how it could fail, and a place in the ranking.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02)."
+  },
+  "createdAt": "2026-12-30T10:52:19.848225625+00:00",
+  "updatedAt": "2026-12-30T10:52:19.848232633+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

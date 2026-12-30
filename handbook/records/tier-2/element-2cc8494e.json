@@ -1,0 +1,21 @@
+{
+  "instanceId": "2cc8494e-c02d-4170-9136-1a2dad331c7f",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk labels",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Compares each repository's labels with the agreed set."
+  },
+  "createdAt": "2026-12-30T10:52:15.143543114+00:00",
+  "updatedAt": "2026-12-30T10:52:15.143549289+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,27 @@
+{
+  "instanceId": "e3116df0-9eea-4c3a-8e16-ad0ed21eadd5",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Deploy apps and sites",
+    "meaning": "A merge to main puts the editor and websites in front of users.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "push to main; bindings and packages fetched at the pinned versions",
+    "gaps": [
+      "Nobody checks that the deployed editor works."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-web README, 'Cloudflare Workers production'; srs-programme check-sites.yml"
+  },
+  "createdAt": "2026-12-30T10:52:26.709596484+00:00",
+  "updatedAt": "2026-12-30T10:52:26.709602013+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

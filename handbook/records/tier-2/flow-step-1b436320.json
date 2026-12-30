@@ -1,0 +1,28 @@
+{
+  "instanceId": "1b436320-6638-4778-b9e6-3791fbd4dc7d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Check the routines run",
+    "meaning": "Daily, prove the cloud environment works and list triggers nobody has a record for.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "needs": "settings record",
+    "gaps": [
+      "It compares triggers with records and does not see a routine that never ran.",
+      "The same drift has been posted day after day and nothing acts on it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. semanticops.com#33 2026-12-30; clerk/docs/routines.md"
+  },
+  "createdAt": "2026-12-30T10:52:27.297999646+00:00",
+  "updatedAt": "2026-12-30T10:52:27.298006512+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

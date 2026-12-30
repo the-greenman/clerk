@@ -1,23 +1,26 @@
 {
   "instanceId": "26ab5d27-108b-43e3-be7c-b70ff87dba34",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Owner merge",
+    "meaning": "Changes that set new meaning or cannot easily be undone wait for the owner to decide and merge.",
+    "status": "working",
     "flow": "work",
     "moved_by": "the owner, on GitHub; from the control room once clerk#174 lands",
     "mover_kind": "manual",
     "needs": "`gate:owner-merge`, its asks answered, green and clean",
     "theory": "H1: an owner act is the last step of its work. H2: a PR reaches the owner only with a question only the owner can answer.",
     "gaps": [
-      "About 78 merged PRs carried `gate:owner-merge` in a week; an answer does not merge the PR, so every answered PR still needs a second act."
+      "Half wait more than nine hours and one in ten more than two weeks.",
+      "An answer does not merge the change, so each needs a second act."
     ],
     "remedies": "H1, H2 (in force through pr-check, clerk#172), H3; C6 clerk#164; C11 clerk#166 (clerk#174, srs-lab#25)",
     "measure": "prs.owner-waiting",
     "confidence_level": "medium",
-    "evidence": "work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); mechanics survey 2026-10-24",
+    "evidence": "work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); mechanics survey 2026-10-24; purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk merge (POST /api/clerk/merge)",
       "client: srs-lab control room (PR page)",
@@ -26,7 +29,7 @@
     ]
   },
   "createdAt": "2026-10-24T12:32:58.662749337+00:00",
-  "updatedAt": "2026-10-24T16:19:07.826116301+00:00",
+  "updatedAt": "2026-12-30T10:52:25.986430727+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

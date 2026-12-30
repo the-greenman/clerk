@@ -1,24 +1,26 @@
 {
   "instanceId": "a62d3125-2447-4a42-9cc9-c64cc7c250f0",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Placement and sequence",
+    "meaning": "File an issue that says whose need it serves, what it belongs to, what it waits on and how it will be done.",
+    "status": "partial",
     "flow": "work",
     "moved_by": "the filer: the session agent, analyst, scout or owner",
     "mover_kind": "manual",
     "needs": "`Answers: SP-nn` naming a suggested or affirmed problem; the problem's domain and the group that holds it; a remedy where one fits; `Part of` an epic or story, with the sub-issue link (a new epic goes up as a proposed decision: *Escalating*); where work has steps, a sequence: a tracking issue whose sub-issues are its tasks, with `Blocked by` links where order matters; the issue carries `Answers:`, `Part of`, a `## Technical plan` and `## Acceptance`; proved with `clerk flow --chain`, `clerk care`, `clerk claim --dry-run` and `clerk board explain` A sequence answers four questions in its body (owner, 2026-10-25): is the goal recorded; is this a unit that can be completed; will we recognise a mistake (a measure with its baseline, the remedy's falsifier, the harm to watch); and do we know why each step is taken, and that we are not going in circles (the earlier attempts at the same thing, and what is different this time)? The aim is not a perfect system but knowing that we are improving, aware of the trade-off we are tuning.",
     "theory": "Confidence grades care, it does not gate work (decision 9d50126b, ratified 2026-10-24): an issue that names a suggested problem is worked in the care mode the policy gives; only no problem, or an unknown or set-aside one, stops it. A unit of work that must survive a closed chat is a sequence (clerk#197 is the first); the desk lists it until clerk#112 makes it a unit of its own.",
     "gaps": [
-      "No command suggests a placement (problem, domain, group, epic) for a new item (clerk#200).",
-      "`clerk queue` and the briefs do not read the care mode yet (clerk#156 phase 4)."
+      "Not every issue has the shape: 11 of 18 in srs-rust and 6 of 15 in clerk name a problem since 2026-11-30 (bugs need none).",
+      "An issue with no lane or group label is taken by no routine."
     ],
     "remedies": "clerk#200 (clerk place); clerk#156 phase 4; clerk#112; decision 9d50126b",
     "measure": "issues.ungrounded",
     "confidence_level": "medium",
-    "evidence": "the former hand-typed Flow at a glance table, row 6 (live 2026-10-16); clerk#156; work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)",
+    "evidence": "the former hand-typed Flow at a glance table, row 6 (live 2026-10-16); clerk#156; work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk flow --chain",
       "command: clerk care",
@@ -32,7 +34,7 @@
     ]
   },
   "createdAt": "2026-10-24T12:32:57.432848436+00:00",
-  "updatedAt": "2026-10-25T22:51:58.432513772+00:00",
+  "updatedAt": "2026-12-30T10:52:22.547380478+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

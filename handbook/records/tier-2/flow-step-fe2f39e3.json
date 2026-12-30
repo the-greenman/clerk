@@ -1,0 +1,23 @@
+{
+  "instanceId": "fe2f39e3-3d08-47e3-81c9-2f5edc8d05d8",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Link to what exists",
+    "meaning": "Add the words as evidence for the record that already holds them.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. remedy 662030b3 cited in handbook"
+  },
+  "createdAt": "2026-12-30T10:52:21.468315062+00:00",
+  "updatedAt": "2026-12-30T10:52:21.468319808+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

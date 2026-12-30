@@ -1,0 +1,32 @@
+{
+  "id": "bb1d6bca-fb77-4daf-ac47-2d53105475b0",
+  "namespace": "com.semanticops.handbook",
+  "name": "kind",
+  "version": 2,
+  "description": "What sort of thing this is.",
+  "aiGuidance": {
+    "purpose": "An SRS element (type, relation, container, label, record), a thing kept on GitHub or in a file (issue, pull-request, comment, file), or someone or something that acts (role, agent, routine, workflow, command, client)."
+  },
+  "fieldType": {
+    "datatype": "string",
+    "valueDomain": "closed",
+    "allowedValues": [
+      "type",
+      "relation",
+      "container",
+      "label",
+      "record",
+      "issue",
+      "pull-request",
+      "comment",
+      "file",
+      "role",
+      "agent",
+      "routine",
+      "workflow",
+      "command",
+      "client"
+    ]
+  },
+  "createdAt": "2026-12-30T10:25:16.087569523+00:00"
+}

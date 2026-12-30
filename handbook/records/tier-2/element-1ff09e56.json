@@ -1,0 +1,21 @@
+{
+  "instanceId": "1ff09e56-0b3a-47aa-b2fb-7424792c32b1",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "SRS tools",
+    "kind": "command",
+    "home": "the srs command and its server",
+    "meaning": "Read and write records, refusing what breaks a type or relation."
+  },
+  "createdAt": "2026-12-30T10:52:16.485810130+00:00",
+  "updatedAt": "2026-12-30T10:52:16.485819431+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

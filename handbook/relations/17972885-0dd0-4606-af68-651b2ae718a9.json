@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "17972885-0dd0-4606-af68-651b2ae718a9",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "36efcf12-0ce1-480c-ae08-ffac1b8ef592",
+  "targetInstanceId": "4837c356-7872-4869-8fba-7b03f39381d3",
+  "createdAt": "2026-12-30T10:52:35.594119865+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a stop only the owner can clear"
+}

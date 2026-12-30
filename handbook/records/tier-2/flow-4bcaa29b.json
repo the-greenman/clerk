@@ -1,0 +1,24 @@
+{
+  "instanceId": "4bcaa29b-bb3a-4f55-969f-a765c64db824",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A bug",
+    "meaning": "The short way: no problem record, no ranking.",
+    "starts_when": "An issue labelled bug.",
+    "ends_with": "A fix with a regression test, merged.",
+    "status": "working",
+    "confidence_level": "low",
+    "evidence": "clerk#358 -> #359 (0.4h); srs-rust#1784 -> #1785 (47h, owner gate); routines/bug-fixer.md"
+  },
+  "createdAt": "2026-12-30T10:53:45.875303407+00:00",
+  "updatedAt": "2026-12-30T10:53:45.875308564+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

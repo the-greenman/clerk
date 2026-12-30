@@ -1,22 +1,26 @@
 {
   "instanceId": "277c5940-fa09-473a-8fd9-025698428437",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Merge on green",
+    "meaning": "Merge the safe changes by script or by GitHub as soon as their checks pass.",
+    "status": "working",
     "flow": "work",
     "moved_by": "`pr-upkeep` (every 15 minutes, and on push and workflow_run); in the programme repository, GitHub native auto-merge, armed by upkeep (clerk#208, decision c373c2c1)",
     "mover_kind": "auto",
     "needs": "`gate:auto-merge` and clean; in the programme repository a PR with no gate label also merges on green, while `gate:owner-merge` and group labels still route as before; for a group, a valid quorum, within budget (a pause by unacknowledged reports does not hold it, decision 1f65883b)",
     "gaps": [
-      "Few PRs take this path: in the week to 10-23 every one of 254 merges went through the owner's account."
+      "Every merge shows the owner's account, so GitHub cannot tell an automatic merge from the owner's.",
+      "A pull request with a conflict is only listed in a digest.",
+      "One with no route label is never merged by upkeep outside srs-programme."
     ],
     "remedies": "C5 (practice data auto-merges); C3 srs-programme#227 (govern srs-lab)",
     "measure": "prs.auto-waiting",
     "confidence_level": "medium",
-    "evidence": "the former hand-typed Flow at a glance table, row 11 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c)",
+    "evidence": "the former hand-typed Flow at a glance table, row 11 (live 2026-10-16); work-flow audit 2026-10-23 (srs-programme source document 6c0c8c5c); purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk upkeep",
       "workflow: programme-pr-upkeep.yml",
@@ -24,7 +28,7 @@
     ]
   },
   "createdAt": "2026-10-24T12:32:58.455171385+00:00",
-  "updatedAt": "2026-12-09T17:14:22.948822985+00:00",
+  "updatedAt": "2026-12-30T10:52:25.709892023+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

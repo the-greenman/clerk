@@ -1,0 +1,21 @@
+{
+  "instanceId": "a68b6d8b-ca1f-4823-b87d-d79f1fbee5b6",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Group analyst",
+    "kind": "routine",
+    "home": "clerk routines/wg-analyst.md",
+    "meaning": "Finds problems in the domain and feeds the group queue."
+  },
+  "createdAt": "2026-12-30T10:52:15.958656934+00:00",
+  "updatedAt": "2026-12-30T10:52:15.958662995+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

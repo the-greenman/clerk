@@ -1,0 +1,21 @@
+{
+  "instanceId": "3a9a49d6-785d-4f53-ac84-2adf68bea716",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Writer",
+    "kind": "role",
+    "home": "the essay editor",
+    "meaning": "Whoever writes an essay. Agents attach and challenge; only the writer writes the text."
+  },
+  "createdAt": "2026-12-30T10:52:14.572459065+00:00",
+  "updatedAt": "2026-12-30T10:52:14.572467220+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

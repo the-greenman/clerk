@@ -1,0 +1,23 @@
+{
+  "instanceId": "402c65b3-3fd3-4cc0-b2e1-95ecbbef3c8c",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Say how it could fail",
+    "meaning": "Each remedy names what would prove it wrong and when to return.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook stage Remedy"
+  },
+  "createdAt": "2026-12-30T10:52:22.285088379+00:00",
+  "updatedAt": "2026-12-30T10:52:22.285094834+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

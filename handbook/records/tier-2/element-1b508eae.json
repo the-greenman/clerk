@@ -1,0 +1,21 @@
+{
+  "instanceId": "1b508eae-d643-4a21-9b30-ea3a856aba77",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Router (proposed)",
+    "kind": "agent",
+    "home": "clerk handbook, Intake",
+    "meaning": "Would place each request in a domain and so with a group. Not built."
+  },
+  "createdAt": "2026-12-30T10:52:17.145376275+00:00",
+  "updatedAt": "2026-12-30T10:52:17.145384219+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

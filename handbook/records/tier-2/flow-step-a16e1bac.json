@@ -1,0 +1,23 @@
+{
+  "instanceId": "a16e1bac-cce3-4321-af3d-426c99dce44d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Suggest a problem",
+    "meaning": "Anyone who meets an unrecorded problem writes it down as a suggestion.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-programme CLAUDE.md 'Filing issues'; wg-analyst.md section 3"
+  },
+  "createdAt": "2026-12-30T10:52:21.879438150+00:00",
+  "updatedAt": "2026-12-30T10:52:21.879445524+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

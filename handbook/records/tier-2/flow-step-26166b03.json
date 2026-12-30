@@ -1,0 +1,27 @@
+{
+  "instanceId": "26166b03-7e1b-45b9-96e2-96d1dd654552",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Attach sources and challenges",
+    "meaning": "While the writer works, an agent titles paragraphs, attaches problems, sources and counter-claims, and answers comments.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "the editor open with an agent channel; the engine's write guard",
+    "gaps": [
+      "Closing the editor ends the loop."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The enrichment command in use"
+  },
+  "createdAt": "2026-12-30T10:52:23.446369580+00:00",
+  "updatedAt": "2026-12-30T10:52:23.446375730+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

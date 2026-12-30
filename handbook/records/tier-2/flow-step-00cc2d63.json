@@ -1,0 +1,24 @@
+{
+  "instanceId": "00cc2d63-f35f-4749-8b88-92920b00c119",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Record each act",
+    "meaning": "Ratify, set aside, hold, edit, comment or receive, exactly as said, after a dry run and a yes.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "Explicit instruction; never infer 'ratify all'.",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. .claude/commands/session.md step 3; lib/practice/session.mjs"
+  },
+  "createdAt": "2026-12-30T10:52:28.902093391+00:00",
+  "updatedAt": "2026-12-30T10:52:28.902099738+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

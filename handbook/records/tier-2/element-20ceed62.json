@@ -1,0 +1,21 @@
+{
+  "instanceId": "20ceed62-e118-437e-8c49-3943665cbf03",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Vignette",
+    "kind": "record",
+    "home": "srs-programme (a note tagged vignette)",
+    "meaning": "Words as they were said, with who said them and when. The source other records are derived from."
+  },
+  "createdAt": "2026-12-30T10:52:19.521356079+00:00",
+  "updatedAt": "2026-12-30T10:52:19.521364820+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

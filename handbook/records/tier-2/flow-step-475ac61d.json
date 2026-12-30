@@ -1,0 +1,26 @@
+{
+  "instanceId": "475ac61d-46e8-4000-98ff-fb24c5c4764f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Escalate one decision",
+    "meaning": "An item outside the mandate goes up as one proposed decision with stakes and a recommendation.",
+    "status": "working",
+    "mover_kind": "routine",
+    "gaps": [
+      "Two escalations have been repeated unchanged since mid-December (38b627c5, b67d003c)."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. routines/wg-steward.md step 3; #31 reports 12-28, 12-29"
+  },
+  "createdAt": "2026-12-30T10:52:28.479360444+00:00",
+  "updatedAt": "2026-12-30T10:52:28.479368034+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "cf24944d-d986-4f4d-9bb4-a1517617e61b",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "3d2e3bbb-93b8-4306-a843-72aec2e45d65",
+  "targetInstanceId": "ee96b402-7c01-4421-bade-4875b25fa4bc",
+  "createdAt": "2026-12-30T10:52:33.672490548+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a pass that finds nothing to stop it"
+}

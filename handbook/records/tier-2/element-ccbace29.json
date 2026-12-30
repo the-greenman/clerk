@@ -1,0 +1,21 @@
+{
+  "instanceId": "ccbace29-eaca-4b03-a06f-5752abd216c4",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Site routines",
+    "kind": "routine",
+    "home": "the muDemocracy site",
+    "meaning": "Scheduled agents that test the public argument against evidence."
+  },
+  "createdAt": "2026-12-30T10:52:13.819089180+00:00",
+  "updatedAt": "2026-12-30T10:52:13.819094790+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

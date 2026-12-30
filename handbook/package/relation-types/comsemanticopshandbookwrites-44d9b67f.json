@@ -1,0 +1,13 @@
+{
+  "id": "44d9b67f-54a9-4a83-a930-b9cd8bb1d2bd",
+  "version": 1,
+  "key": "com.semanticops.handbook/writes",
+  "namespace": "com.semanticops.handbook",
+  "label": "Writes",
+  "description": "The part leaves this element behind, new or changed. The notes say where, when that is not the element's own home.",
+  "category": "association",
+  "createdAt": "2026-12-30T10:25:30.881773481+00:00",
+  "canonicalDirection": "source is the flow-step; target is the element written",
+  "status": "active",
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation-type.json"
+}

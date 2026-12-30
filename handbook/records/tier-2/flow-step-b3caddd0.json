@@ -1,0 +1,24 @@
+{
+  "instanceId": "b3caddd0-6b6f-4ec8-87ff-5791ea5f348f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Write the essay",
+    "meaning": "The writer writes paragraph by paragraph in the editor; agents never write the text.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "an essay to write in",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The essay editor in srs-web"
+  },
+  "createdAt": "2026-12-30T10:52:23.373924245+00:00",
+  "updatedAt": "2026-12-30T10:52:23.373930526+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

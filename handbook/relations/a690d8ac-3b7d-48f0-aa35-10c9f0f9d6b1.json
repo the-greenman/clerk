@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "a690d8ac-3b7d-48f0-aa35-10c9f0f9d6b1",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "0a6b805f-11c9-4463-823a-18c6089d4ab1",
+  "targetInstanceId": "a881f829-da00-4dd8-b882-9e5865002f45",
+  "createdAt": "2026-12-30T10:52:35.733044883+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the claim holds"
+}

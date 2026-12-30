@@ -1,0 +1,21 @@
+{
+  "instanceId": "697728fb-e6e7-4fbb-b3f3-bf6c7dcc6d1e",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Package publishing",
+    "kind": "workflow",
+    "home": "the muDemocracy site",
+    "meaning": "Sends changed packages to where the editor can fetch them."
+  },
+  "createdAt": "2026-12-30T10:52:14.428553455+00:00",
+  "updatedAt": "2026-12-30T10:52:14.428565423+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

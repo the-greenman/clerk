@@ -1,0 +1,21 @@
+{
+  "instanceId": "25f968d7-4c75-43f4-a8e6-ee61e565dcf5",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Board sync",
+    "kind": "workflow",
+    "home": "srs-programme board-sync.yml",
+    "meaning": "Keeps labels and board in step, feeds the ready queue, returns dead claims."
+  },
+  "createdAt": "2026-12-30T10:52:15.822269450+00:00",
+  "updatedAt": "2026-12-30T10:52:15.822274103+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
