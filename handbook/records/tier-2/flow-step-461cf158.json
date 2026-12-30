@@ -1,0 +1,28 @@
+{
+  "instanceId": "461cf158-b947-481d-9f5d-df37d5b557bc",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Fold it into the spec",
+    "meaning": "Turn the accepted RFC into spec records, schemas and rendered pages, which are the real specification.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "accepted RFC",
+    "gaps": [
+      "Follow-up work with no filed issue stops at acceptance.",
+      "RFC-062 and RFC-063 are accepted and wait to be built (srs-rust#1782, #1783)."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. rfc.md Stages 6-8; srs/.github/workflows/release-drift.yml; srs-rust#1782, #1783"
+  },
+  "createdAt": "2026-12-30T10:52:25.307410719+00:00",
+  "updatedAt": "2026-12-30T10:52:25.307414831+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

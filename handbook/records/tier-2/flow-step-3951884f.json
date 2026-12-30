@@ -1,0 +1,27 @@
+{
+  "instanceId": "3951884f-4fcc-48ea-806b-bf17f496dbb9",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Post the group verdict",
+    "meaning": "The group's reviewer records approve or reject for a named commit.",
+    "status": "working",
+    "mover_kind": "routine",
+    "needs": "builder and reviewer differ",
+    "gaps": [
+      "Every agent posts from the owner's account, so two separate seats are stated, not proven."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. wg-reviewer.md step 8; srs-rust#1773 quorum"
+  },
+  "createdAt": "2026-12-30T10:52:25.516846359+00:00",
+  "updatedAt": "2026-12-30T10:52:25.516853312+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,24 @@
+{
+  "instanceId": "38603d9b-225c-4ddf-8e00-720cffa9dc2e",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A unit of work (holon)",
+    "meaning": "Several issues that only make sense together, driven by one person or agent.",
+    "starts_when": "A concept that needs a chain of changes.",
+    "ends_with": "The parent closed once its acceptance holds.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "semanticops.com#42, #53 closed; 10 open 'Unit (in progress)' parents across repos, six in semanticops.com"
+  },
+  "createdAt": "2026-12-30T10:53:46.382388236+00:00",
+  "updatedAt": "2026-12-30T10:53:46.382396831+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

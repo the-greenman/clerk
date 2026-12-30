@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "cde4bb47-86c7-41b9-bb23-01241b2e1303",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "70cd6c44-545c-4431-944b-f60918d7efdd",
+  "targetInstanceId": "f78ecc64-09cc-4b1f-89dc-2752a91cdcb2",
+  "createdAt": "2026-12-30T10:52:43.046922001+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "affirmed remedy can carry an epic"
+}

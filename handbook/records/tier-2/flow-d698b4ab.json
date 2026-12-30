@@ -1,0 +1,27 @@
+{
+  "instanceId": "d698b4ab-7745-4395-9c22-9db64b3db57f",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "From a conversation to something in use",
+    "meaning": "The whole way round once.",
+    "starts_when": "Someone says something that matters.",
+    "ends_with": "A change a person can use, and a report of what happened.",
+    "status": "partial",
+    "gaps": [
+      "After the merge nobody follows the change to the people it was for."
+    ],
+    "confidence_level": "low",
+    "evidence": "Every step is taken today, seldom all by one piece of work. No single piece was traced from end to end."
+  },
+  "createdAt": "2026-12-30T10:53:45.201352971+00:00",
+  "updatedAt": "2026-12-30T10:53:45.201362379+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

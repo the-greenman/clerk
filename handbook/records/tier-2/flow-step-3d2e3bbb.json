@@ -1,0 +1,24 @@
+{
+  "instanceId": "3d2e3bbb-93b8-4306-a843-72aec2e45d65",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Review and revise the draft",
+    "meaning": "Two independent agent reviewers find holes until none of them blocks.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "a committed draft",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. rfc.md Stages 3-4"
+  },
+  "createdAt": "2026-12-30T10:52:23.301013915+00:00",
+  "updatedAt": "2026-12-30T10:52:23.301020916+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

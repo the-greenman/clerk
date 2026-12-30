@@ -1,0 +1,26 @@
+{
+  "instanceId": "473f54ba-c2b2-47b9-8f7c-8b5664cb7123",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Explore as an exercise",
+    "meaning": "Discuss an open question before any option can be stated; it is never ratified.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "139 exercises are recorded and 10 are closed."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-programme records; semanticops.com#35 item 3; lib/adapters/session.mjs:100-148"
+  },
+  "createdAt": "2026-12-30T10:52:27.781204586+00:00",
+  "updatedAt": "2026-12-30T10:52:27.781210923+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

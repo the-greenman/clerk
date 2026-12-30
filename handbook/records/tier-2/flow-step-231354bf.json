@@ -1,0 +1,23 @@
+{
+  "instanceId": "231354bf-568e-4616-8a41-935d0efac9bf",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Assess it",
+    "meaning": "The group reproduces it and accepts, merges, returns, sets aside or asks for a ruling.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook 'Intake'"
+  },
+  "createdAt": "2026-12-30T10:52:21.194280250+00:00",
+  "updatedAt": "2026-12-30T10:52:21.194287879+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

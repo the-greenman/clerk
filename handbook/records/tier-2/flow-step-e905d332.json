@@ -1,0 +1,24 @@
+{
+  "instanceId": "e905d332-164e-4266-acdd-33871a9975a5",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Read the desk",
+    "meaning": "See what waits for the owner, what each thread does next, and what is claimed but stuck.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "Checkout not behind the default branch, else clerk desk refuses (exit 2).",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk docs/tools.md:13"
+  },
+  "createdAt": "2026-12-30T10:52:20.579636531+00:00",
+  "updatedAt": "2026-12-30T10:52:20.579641569+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

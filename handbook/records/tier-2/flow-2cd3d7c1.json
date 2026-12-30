@@ -1,0 +1,24 @@
+{
+  "instanceId": "2cd3d7c1-5ad2-4610-a175-0270a1cad0cb",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A release reaching users",
+    "meaning": "How a merged engine change reaches a person.",
+    "starts_when": "An engine change merged.",
+    "ends_with": "The new behaviour in the editor or CLI a person uses.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "build.735 latest; consumers on 729 and 705"
+  },
+  "createdAt": "2026-12-30T10:53:47.731396156+00:00",
+  "updatedAt": "2026-12-30T10:53:47.731403888+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

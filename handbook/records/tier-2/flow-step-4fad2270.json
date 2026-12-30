@@ -1,0 +1,21 @@
+{
+  "instanceId": "4fad2270-9033-42d7-b97d-171bfcd55ff3",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Review and land",
+    "meaning": "Someone who did not make it checks it, and it merges or goes back.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02)."
+  },
+  "createdAt": "2026-12-30T10:52:20.119515814+00:00",
+  "updatedAt": "2026-12-30T10:52:20.119521103+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

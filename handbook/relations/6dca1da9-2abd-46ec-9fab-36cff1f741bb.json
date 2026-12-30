@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "6dca1da9-2abd-46ec-9fab-36cff1f741bb",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "594a2419-eccf-4fd8-881a-f6e044198936",
+  "targetInstanceId": "bbb3f14a-d257-4493-9bfe-f64aa52c349d",
+  "createdAt": "2026-12-30T10:52:42.534277464+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the ruling was only in the pull request"
+}

@@ -1,0 +1,27 @@
+{
+  "instanceId": "745f8c44-99a7-4d37-8812-8a5ebf3ed9e5",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Keep the handbook true",
+    "meaning": "Compare the written process with what happens and propose corrections.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "needs": "a trigger",
+    "gaps": [
+      "Written, never started. The handbook is corrected only by whoever happens to notice."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/routines/handbook-watcher.md; clerk pull requests since 2026-11-30"
+  },
+  "createdAt": "2026-12-30T10:52:27.511551045+00:00",
+  "updatedAt": "2026-12-30T10:52:27.511558261+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,26 @@
+{
+  "instanceId": "0b6fb5dd-92d2-4581-b27f-74eaea39793a",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Open the conversation",
+    "meaning": "One dated container per chat, named by an identity note, so its words stay together.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "A vignette put only in the general collection never shows under its conversation."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk scripts/story.mjs; handbook 'Narrative explorations'"
+  },
+  "createdAt": "2026-12-30T10:52:20.858752380+00:00",
+  "updatedAt": "2026-12-30T10:52:20.858757445+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

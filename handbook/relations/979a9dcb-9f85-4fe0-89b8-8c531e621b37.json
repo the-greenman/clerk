@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "979a9dcb-9f85-4fe0-89b8-8c531e621b37",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "473f54ba-c2b2-47b9-8f7c-8b5664cb7123",
+  "targetInstanceId": "e9761411-753b-483c-a96a-8b3b17af3f03",
+  "createdAt": "2026-12-30T10:52:40.404249168+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a proposal is drafted from it"
+}

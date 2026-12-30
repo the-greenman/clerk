@@ -1,0 +1,21 @@
+{
+  "instanceId": "cdfe5a94-fc60-4dce-8080-0233bf495361",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Essay editor",
+    "kind": "client",
+    "home": "srs-web",
+    "meaning": "Where an essay is written, with its sources beside it."
+  },
+  "createdAt": "2026-12-30T10:52:15.008223712+00:00",
+  "updatedAt": "2026-12-30T10:52:15.008230950+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

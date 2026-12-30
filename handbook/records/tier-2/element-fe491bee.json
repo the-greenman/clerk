@@ -1,0 +1,21 @@
+{
+  "instanceId": "fe491bee-cbe4-4f2a-9b6f-03e28d4bc0c9",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Project board",
+    "kind": "issue",
+    "home": "GitHub Project 6",
+    "meaning": "The queue: status and priority of every open issue."
+  },
+  "createdAt": "2026-12-30T10:52:18.284691679+00:00",
+  "updatedAt": "2026-12-30T10:52:18.284698269+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

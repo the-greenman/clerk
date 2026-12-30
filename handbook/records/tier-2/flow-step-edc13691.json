@@ -1,0 +1,24 @@
+{
+  "instanceId": "edc13691-9836-4749-b694-b199d7b4cc6a",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Pause",
+    "meaning": "Two unread reports that bring something new stop new claims; open pull requests still merge.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "max_unacked_reports reached.",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. decision 1f65883b; pauseState"
+  },
+  "createdAt": "2026-12-30T10:52:24.689050159+00:00",
+  "updatedAt": "2026-12-30T10:52:24.689059236+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

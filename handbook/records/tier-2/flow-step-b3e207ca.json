@@ -1,0 +1,26 @@
+{
+  "instanceId": "b3e207ca-4d45-4ef4-98c2-b61859777f7d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Feed the queue",
+    "meaning": "When the queue runs dry, file up to twelve ruling-backed issues with their problems.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "gaps": [
+      "It acts only when the last report says the queue is running dry. The last time was 2026-12-12."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. routines/wg-analyst.md; #31 comments through 12-12"
+  },
+  "createdAt": "2026-12-30T10:52:24.475102096+00:00",
+  "updatedAt": "2026-12-30T10:52:24.475110386+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

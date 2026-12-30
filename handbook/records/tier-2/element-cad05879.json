@@ -1,0 +1,21 @@
+{
+  "instanceId": "cad05879-01d0-4f0f-bd40-9cf4f3e57634",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Notes on one machine",
+    "kind": "file",
+    "home": "the agent's own memory folder",
+    "meaning": "What an agent kept for itself. Other agents cannot see it."
+  },
+  "createdAt": "2026-12-30T10:52:19.380904090+00:00",
+  "updatedAt": "2026-12-30T10:52:19.380910747+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

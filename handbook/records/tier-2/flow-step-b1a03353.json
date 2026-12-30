@@ -1,0 +1,21 @@
+{
+  "instanceId": "b1a03353-4b16-4572-bdba-f59347690c2f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Release",
+    "meaning": "What merged reaches the people who use it.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02). Release is added here: that flow ends at landing, and no stage held the way a merged change reaches its users."
+  },
+  "createdAt": "2026-12-30T10:52:20.183974805+00:00",
+  "updatedAt": "2026-12-30T10:52:20.183981700+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

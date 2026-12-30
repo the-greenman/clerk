@@ -1,0 +1,26 @@
+{
+  "instanceId": "91f83a7e-7c81-4afa-9456-fa3cdc6dbf19",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Close the cycle",
+    "meaning": "Ratify the group's own decisions, raise escalations and write the report.",
+    "status": "working",
+    "mover_kind": "routine",
+    "gaps": [
+      "Recent reports say no session was held, because nothing had been proposed."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. routines/wg-steward.md; #31 2026-12-28"
+  },
+  "createdAt": "2026-12-30T10:52:24.542631886+00:00",
+  "updatedAt": "2026-12-30T10:52:24.542639538+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

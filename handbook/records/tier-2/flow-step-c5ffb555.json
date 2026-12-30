@@ -1,0 +1,26 @@
+{
+  "instanceId": "c5ffb555-0c5c-45b9-a747-88e13e5df8e7",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Look for an existing issue",
+    "meaning": "Comment on the issue that already exists instead of filing a second one.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "Two issues for one fix produce two pull requests, and it has happened."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/handbook.md 'Where flow stops'; semanticops CLAUDE.md 'Filing issues'"
+  },
+  "createdAt": "2026-12-30T10:52:22.556191347+00:00",
+  "updatedAt": "2026-12-30T10:52:22.556197370+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

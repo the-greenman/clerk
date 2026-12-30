@@ -1,0 +1,27 @@
+{
+  "instanceId": "53bf1b74-e362-4217-8228-79e690f08ec2",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Promote and publish",
+    "meaning": "A passing draft becomes the latest public release.",
+    "status": "partial",
+    "mover_kind": "auto",
+    "needs": "corpus gate passed",
+    "gaps": [
+      "The npm package has never been published: the key is not set, and the job reports success."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. Release run log 2026-12-30; decision 012d961f"
+  },
+  "createdAt": "2026-12-30T10:52:26.387763404+00:00",
+  "updatedAt": "2026-12-30T10:52:26.387767655+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "d3b98934-1ce8-4a3f-823c-4c51ff3311f2",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Owner answer",
+    "kind": "comment",
+    "home": "a comment on the pull request",
+    "meaning": "What the owner decided about a question the change asked."
+  },
+  "createdAt": "2026-12-30T10:52:18.490855318+00:00",
+  "updatedAt": "2026-12-30T10:52:18.490862545+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

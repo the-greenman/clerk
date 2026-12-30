@@ -1,0 +1,23 @@
+{
+  "instanceId": "ae3274ec-6216-4e74-8edc-f6644cf926a3",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Set aside or restore",
+    "meaning": "A reversible no that moves membership only.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. moveToContainer"
+  },
+  "createdAt": "2026-12-30T10:52:29.774837153+00:00",
+  "updatedAt": "2026-12-30T10:52:29.774849309+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

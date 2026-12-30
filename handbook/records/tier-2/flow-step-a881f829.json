@@ -1,0 +1,27 @@
+{
+  "instanceId": "a881f829-da00-4dd8-b882-9e5865002f45",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Open a fresh worktree",
+    "meaning": "Work on a new branch from the latest default branch, never in the shared checkout.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "Two repository pipelines still make worktrees by hand.",
+      "Old worktrees are left behind after a stopped run."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/scripts/wt; srs-rust .claude/commands/ship.md:127-132; srs-web ship-web.md:137-142"
+  },
+  "createdAt": "2026-12-30T10:52:24.899681328+00:00",
+  "updatedAt": "2026-12-30T10:52:24.899690316+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

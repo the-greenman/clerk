@@ -1,0 +1,27 @@
+{
+  "instanceId": "024837f9-f386-47ae-a7b0-c5da151e2a2d",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Audit work called done",
+    "meaning": "Weekly, look for false closes, unfinished epics and abandoned branches.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "needs": "a trigger and a standing-job record",
+    "gaps": [
+      "Written, never started. A daily check reopens false closes; unfinished epics and abandoned branches have nobody."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/routines/steward-audit.md; srs-programme/source-documents"
+  },
+  "createdAt": "2026-12-30T10:52:27.443689131+00:00",
+  "updatedAt": "2026-12-30T10:52:27.443696040+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

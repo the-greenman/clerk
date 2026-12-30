@@ -1,0 +1,28 @@
+{
+  "instanceId": "ee97e77f-83a2-4300-822b-548cc1c3311c",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Orient the next agent",
+    "meaning": "A new session starts already holding the rules, the live traps and where to look.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "served clones current",
+    "gaps": [
+      "Cloud routines read their brief and settings, not one machine's memory or the shared page every local agent reads.",
+      "A record whose source file changed is only marked suspect; the agent must check it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-context SKILL.md section 1; workspace CLAUDE.md"
+  },
+  "createdAt": "2026-12-30T10:52:20.446289296+00:00",
+  "updatedAt": "2026-12-30T10:52:20.446296143+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

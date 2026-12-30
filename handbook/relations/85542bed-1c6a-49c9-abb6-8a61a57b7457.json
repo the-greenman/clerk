@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "85542bed-1c6a-49c9-abb6-8a61a57b7457",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "a62d3125-2447-4a42-9cc9-c64cc7c250f0",
+  "targetInstanceId": "7e5e9e7a-3d07-4dd6-8e17-60072016e795",
+  "createdAt": "2026-12-30T10:52:32.752261776+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the work is a chain of several issues"
+}

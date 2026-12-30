@@ -1,0 +1,21 @@
+{
+  "instanceId": "a0950868-73b1-4938-97c9-a3abed79be8f",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Parent and blocker links",
+    "kind": "relation",
+    "home": "GitHub",
+    "meaning": "Which unit an issue belongs to and what it waits for."
+  },
+  "createdAt": "2026-12-30T10:52:18.634643761+00:00",
+  "updatedAt": "2026-12-30T10:52:18.634651116+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

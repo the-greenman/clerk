@@ -1,0 +1,21 @@
+{
+  "instanceId": "92e19e0f-594b-40c2-acd6-228677829566",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Process digest",
+    "kind": "issue",
+    "home": "semanticops.com#33",
+    "meaning": "Daily lines from the process: stuck pull requests, unrouted issues, routine drift."
+  },
+  "createdAt": "2026-12-30T10:52:19.590957295+00:00",
+  "updatedAt": "2026-12-30T10:52:19.590964407+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

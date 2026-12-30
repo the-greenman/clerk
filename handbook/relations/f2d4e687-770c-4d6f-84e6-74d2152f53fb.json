@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "f2d4e687-770c-4d6f-84e6-74d2152f53fb",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "9a633e3d-fdbc-472a-8fe3-a6e8cfac78b4",
+  "targetInstanceId": "f41b49cf-25b5-4c03-9248-d1e24357a78d",
+  "createdAt": "2026-12-30T10:52:44.267219804+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a remedy work will rest on"
+}

@@ -1,0 +1,28 @@
+{
+  "instanceId": "2dd111f5-b680-45a6-84a8-068bf16b6611",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Measure the cycle",
+    "meaning": "Put a number on whether merged work traced back to a real problem.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "needs": "something merged in the cycle",
+    "gaps": [
+      "One of four indicators is computed.",
+      "Nobody has said whether the number is useful."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook 'Measurement and retrospective'; 95 measurement-result records; srs-programme/.github/workflows"
+  },
+  "createdAt": "2026-12-30T10:52:26.840551492+00:00",
+  "updatedAt": "2026-12-30T10:52:26.840556076+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

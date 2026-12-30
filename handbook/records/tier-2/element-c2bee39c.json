@@ -1,0 +1,21 @@
+{
+  "instanceId": "c2bee39c-331b-4efd-afa9-32b51ef22d4e",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Site and app deploys",
+    "kind": "workflow",
+    "home": "Cloudflare and GitHub Pages",
+    "meaning": "A merge to main builds and serves the editor and the sites."
+  },
+  "createdAt": "2026-12-30T10:52:14.495819063+00:00",
+  "updatedAt": "2026-12-30T10:52:14.495825731+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

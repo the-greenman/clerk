@@ -1,0 +1,24 @@
+{
+  "instanceId": "da31b829-3cd8-4ec3-91c2-5c86a0ac1e3c",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A new working group",
+    "meaning": "Giving a group a mandate of its own.",
+    "starts_when": "A steady queue that needs delegated merges.",
+    "ends_with": "A group in force, running daily.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "two groups in force; a third only proposed"
+  },
+  "createdAt": "2026-12-30T10:53:47.393737025+00:00",
+  "updatedAt": "2026-12-30T10:53:47.393748517+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

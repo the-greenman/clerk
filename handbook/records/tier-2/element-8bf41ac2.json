@@ -1,0 +1,21 @@
+{
+  "instanceId": "8bf41ac2-6bf1-4dce-95cc-d5423d249b45",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Ship and RFC pipelines",
+    "kind": "command",
+    "home": "each repository, /ship and /rfc",
+    "meaning": "The written steps an agent follows from issue to pull request, or from idea to RFC."
+  },
+  "createdAt": "2026-12-30T10:52:14.089765492+00:00",
+  "updatedAt": "2026-12-30T10:52:14.089772048+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

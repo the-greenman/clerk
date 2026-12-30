@@ -1,0 +1,21 @@
+{
+  "instanceId": "3aff72ae-7680-4c06-9381-41c892e9eab8",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Group reviewer",
+    "kind": "routine",
+    "home": "clerk routines/wg-reviewer.md",
+    "meaning": "Reads a group pull request and posts the group verdict."
+  },
+  "createdAt": "2026-12-30T10:52:16.877422274+00:00",
+  "updatedAt": "2026-12-30T10:52:16.877430878+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "ad87ff37-8f00-4169-8738-5af7fc2761a8",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Principles and rulings",
+    "kind": "file",
+    "home": "the decision charter, ADRs and group leans",
+    "meaning": "What earlier decisions already settle."
+  },
+  "createdAt": "2026-12-30T10:52:18.146354534+00:00",
+  "updatedAt": "2026-12-30T10:52:18.146361707+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

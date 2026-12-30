@@ -1,29 +1,32 @@
 {
   "instanceId": "e9761411-753b-483c-a96a-8b3b17af3f03",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Framed",
+    "meaning": "Put the question so it can be answered: real options, what each leads to, a recommendation.",
+    "status": "partial",
     "flow": "decision",
     "moved_by": "the asker, checked by `pr-check` (run only by the reviewer routine)",
-    "mover_kind": "auto",
+    "mover_kind": "manual",
     "needs": "a question, two or more options including doing nothing, what each leads to, a recommendation, the tension or why it is unplaced",
     "theory": "The four tests and seven kinds (clerk/docs/decision-log.md); well-formed asks (clerk/docs/pr-decisions.md).",
     "gaps": [
-      "Two formats run side by side (the block and the `Decision asked:` line); the control room's copy of the standard is stale; asks are framed without the principles behind them."
+      "Two ways of asking run side by side.",
+      "A question is put without the principles behind it, and that only warns."
     ],
     "remedies": "clerk#178",
     "measure": "asks.unframed",
     "confidence_level": "medium",
-    "evidence": "clerk/docs/pr-decisions.md; srs-lab/control-room/spec/decision-standard.md",
+    "evidence": "clerk/docs/pr-decisions.md; srs-lab/control-room/spec/decision-standard.md; purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: clerk pr-check"
     ]
   },
   "createdAt": "2026-10-24T12:32:59.615193055+00:00",
-  "updatedAt": "2026-10-24T16:19:09.094383424+00:00",
+  "updatedAt": "2026-12-30T10:52:28.113555659+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

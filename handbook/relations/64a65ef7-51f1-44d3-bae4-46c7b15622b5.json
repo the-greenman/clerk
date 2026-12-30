@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "64a65ef7-51f1-44d3-bae4-46c7b15622b5",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "bacc3998-331a-4cd5-b457-211b655f3774",
+  "targetInstanceId": "d56a5e4a-91bd-4985-b3d7-2843716ed253",
+  "createdAt": "2026-12-30T10:52:32.117613727+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "session ends or clerk save is run"
+}

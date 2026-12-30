@@ -1,0 +1,24 @@
+{
+  "instanceId": "5442255f-17a1-416b-b26d-a72e7f6e02e2",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A central-lane work item",
+    "meaning": "Work that needs no group: a routine or a session takes it and it merges itself.",
+    "starts_when": "An issue filed with a problem and an epic.",
+    "ends_with": "A merged pull request that closes the issue, and a run report.",
+    "status": "working",
+    "confidence_level": "low",
+    "evidence": "srs-rust#1558 -> pull request #1790 (opened 2026-12-30 00:13, merged 02:44 by upkeep); srs-web#672 -> #883"
+  },
+  "createdAt": "2026-12-30T10:53:46.046894749+00:00",
+  "updatedAt": "2026-12-30T10:53:46.046901177+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

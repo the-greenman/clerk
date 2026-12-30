@@ -1,0 +1,21 @@
+{
+  "instanceId": "ff29b7f1-ffbd-4989-b344-8d5286b4e046",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Clerk canary",
+    "kind": "routine",
+    "home": "clerk routines/clerk-canary.md",
+    "meaning": "Every day proves the cloud environment works and compares triggers with their records."
+  },
+  "createdAt": "2026-12-30T10:52:16.421813279+00:00",
+  "updatedAt": "2026-12-30T10:52:16.421819683+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

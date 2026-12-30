@@ -1,0 +1,24 @@
+{
+  "instanceId": "2c48bf8f-a321-4237-880b-5223503cfdbe",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A spec change",
+    "meaning": "The longest way: a change to the specification passes through every repository.",
+    "starts_when": "A need no recorded ruling covers.",
+    "ends_with": "Spec records, schemas, a released engine, migrated data, moved pins and clients.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "rfc.md; srs/CLAUDE.md choreography; RFC-051 (rev 11) and RFC-006 rev 9 (rev 12) went through; RFC-062/063 are waiting at implementation"
+  },
+  "createdAt": "2026-12-30T10:53:46.552724664+00:00",
+  "updatedAt": "2026-12-30T10:53:46.552734400+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

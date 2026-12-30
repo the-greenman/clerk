@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "271424f0-0d51-46e2-a747-ab7a5cdf3de7",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "6268e60e-426d-4c99-8718-a037ff395aa3",
+  "targetInstanceId": "473f54ba-c2b2-47b9-8f7c-8b5664cb7123",
+  "createdAt": "2026-12-30T10:52:31.284870726+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "an open question"
+}

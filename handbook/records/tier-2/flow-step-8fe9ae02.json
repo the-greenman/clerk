@@ -1,0 +1,26 @@
+{
+  "instanceId": "8fe9ae02-a202-40d9-86b3-79377179324f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Have a second agent review",
+    "meaning": "A fresh agent reads the diff against the issue before the pull request opens.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "gaps": [
+      "The group builder's brief has no such step, though the rule asks for one."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. unattended-worker.md step 5; ship.md stage 7; wg-builder.md steps 6-8"
+  },
+  "createdAt": "2026-12-30T10:52:25.101882376+00:00",
+  "updatedAt": "2026-12-30T10:52:25.101887209+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

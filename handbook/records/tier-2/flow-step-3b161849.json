@@ -1,0 +1,28 @@
+{
+  "instanceId": "3b161849-66f4-460e-bbc1-21b31944e3d5",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Review suggestions",
+    "meaning": "The owner looks at what agents suggested, beside the words it came from.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "The owner's own time at the editor or an Affirmation review meeting. Never asked in chat.",
+    "gaps": [
+      "The owner affirmed about 400 records in October and November, and none since 2026-11-10.",
+      "No queue, meeting or desk row asks for it."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-web src/lib/method/NarrativeView.svelte, MethodShell.svelte:123-266; relation dates in srs-programme"
+  },
+  "createdAt": "2026-12-30T10:52:29.375220689+00:00",
+  "updatedAt": "2026-12-30T10:52:29.375226937+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,21 @@
+{
+  "instanceId": "d9d38103-f4a5-45ee-a048-807ee14761fe",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Flow stop",
+    "kind": "record",
+    "home": "srs-programme (a finding)",
+    "meaning": "A place where the process itself blocked or lost work."
+  },
+  "createdAt": "2026-12-30T10:52:19.658684115+00:00",
+  "updatedAt": "2026-12-30T10:52:19.658695022+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

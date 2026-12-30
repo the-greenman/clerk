@@ -1,0 +1,27 @@
+{
+  "instanceId": "132de0c6-896f-42e4-a4b2-7c72eede5bd6",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Link parent and blockers",
+    "meaning": "Record the parent and what it waits on as real GitHub links, not just words in the text.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "A blocker named only in the text blocks nothing.",
+      "GitHub allows one parent, so work that serves two units belongs to one."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/lib/practice/flow.mjs:40-78; clerk/docs/board.md 'Dependencies'"
+  },
+  "createdAt": "2026-12-30T10:52:22.688161977+00:00",
+  "updatedAt": "2026-12-30T10:52:22.688169035+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

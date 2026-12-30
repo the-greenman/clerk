@@ -1,0 +1,24 @@
+{
+  "instanceId": "0d40c760-1e83-4e01-8bcf-570df8e35ed1",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "What an agent learned reaching the next",
+    "meaning": "How the next agent starts knowing it.",
+    "starts_when": "A trap, decision or convention found during a task.",
+    "ends_with": "The next session starts knowing it.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "The project memory skill and its dreams; nothing checks that capture happens"
+  },
+  "createdAt": "2026-12-30T10:53:48.235705532+00:00",
+  "updatedAt": "2026-12-30T10:53:48.235715551+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

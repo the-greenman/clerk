@@ -1,0 +1,21 @@
+{
+  "instanceId": "cf58dd93-7aee-46c2-bf18-320ba35388fd",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Schema sync",
+    "kind": "workflow",
+    "home": "srs-rust schema-sync.yml",
+    "meaning": "Every six hours looks for newer schemas and opens a pull request."
+  },
+  "createdAt": "2026-12-30T10:52:14.290554594+00:00",
+  "updatedAt": "2026-12-30T10:52:14.290562145+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

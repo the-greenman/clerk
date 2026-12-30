@@ -1,0 +1,23 @@
+{
+  "instanceId": "937fee51-7c1d-4035-b71a-f5e8c2d49757",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Reconcile the board",
+    "meaning": "Make the labels and the board agree again.",
+    "status": "working",
+    "mover_kind": "auto",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/docs/board.md 'The plain-label mirror'"
+  },
+  "createdAt": "2026-12-30T10:52:23.939436879+00:00",
+  "updatedAt": "2026-12-30T10:52:23.939441147+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

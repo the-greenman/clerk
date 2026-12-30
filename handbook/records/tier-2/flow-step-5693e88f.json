@@ -1,0 +1,28 @@
+{
+  "instanceId": "5693e88f-6214-405d-8588-d3a88b14424b",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Sync the schema mirrors",
+    "meaning": "Bring the copies of the schemas in the engine and the VS Code extension up to the spec.",
+    "status": "partial",
+    "mover_kind": "auto",
+    "needs": "a newer schema release",
+    "gaps": [
+      "The engine's check is red between a specification merge and the copy that follows, by construction.",
+      "The VS Code extension has no automatic copy."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-rust CLAUDE.md 'Schema Sync'; srs-rust#1772; srs-vscode#171"
+  },
+  "createdAt": "2026-12-30T10:52:26.179646502+00:00",
+  "updatedAt": "2026-12-30T10:52:26.179653613+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

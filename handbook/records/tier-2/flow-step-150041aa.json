@@ -1,0 +1,27 @@
+{
+  "instanceId": "150041aa-a720-4ede-8700-c71f727f5327",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Migrate the data",
+    "meaning": "When the data format number rises, move every repository to the new form, in step with its pinned build.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "released build that supports old and new revisions, with a migration registry entry",
+    "gaps": [
+      "An old engine refuses newer data, so a repository left on an old pin becomes unreadable."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs/CLAUDE.md, the revision-bump steps; the manifest of each repository"
+  },
+  "createdAt": "2026-12-30T10:52:26.450871735+00:00",
+  "updatedAt": "2026-12-30T10:52:26.450876670+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

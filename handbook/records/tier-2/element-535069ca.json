@@ -1,0 +1,21 @@
+{
+  "instanceId": "535069ca-b59b-47ac-9831-1872aa58a9bb",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Live apps and sites",
+    "kind": "client",
+    "home": "the web",
+    "meaning": "What a person outside the work can use or read."
+  },
+  "createdAt": "2026-12-30T10:52:18.015236957+00:00",
+  "updatedAt": "2026-12-30T10:52:18.015243090+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

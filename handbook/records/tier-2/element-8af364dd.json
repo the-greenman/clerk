@@ -1,0 +1,21 @@
+{
+  "instanceId": "8af364dd-639b-40b0-8d07-14016623901d",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Review sub-agent",
+    "kind": "agent",
+    "home": "started by the session that built the change",
+    "meaning": "A fresh agent that did not make the work reads it against its purpose."
+  },
+  "createdAt": "2026-12-30T10:52:13.753049143+00:00",
+  "updatedAt": "2026-12-30T10:52:13.753055804+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

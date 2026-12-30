@@ -1,0 +1,21 @@
+{
+  "instanceId": "98fd6110-2655-4ed6-bfd9-541c59a5ad16",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk routines",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Compares triggers with their records."
+  },
+  "createdAt": "2026-12-30T10:52:16.679003640+00:00",
+  "updatedAt": "2026-12-30T10:52:16.679008412+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

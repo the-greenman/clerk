@@ -1,0 +1,26 @@
+{
+  "instanceId": "f9f30a79-0f5c-4155-90e5-9d6201a8de4f",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Receive the report",
+    "meaning": "The owner's thumbs-up or a session marks a report read and lifts a pause.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "23 reports are unreceived. A thumbs-up on the latest lifts the pause and leaves the older ones open."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. upkeep.mjs:94-115; desk 2026-12-30"
+  },
+  "createdAt": "2026-12-30T10:52:24.606605453+00:00",
+  "updatedAt": "2026-12-30T10:52:24.606612323+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

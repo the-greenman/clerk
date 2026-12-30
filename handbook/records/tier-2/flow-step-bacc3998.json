@@ -1,0 +1,24 @@
+{
+  "instanceId": "bacc3998-331a-4cd5-b457-211b655f3774",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Write a record",
+    "meaning": "An agent or editor adds or changes a record through the validating server, not by editing files.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "a writable repository in the registry; type and relation contracts satisfied",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. workspace CLAUDE.md; clerk/docs/registry-save.md"
+  },
+  "createdAt": "2026-12-30T10:52:22.079221200+00:00",
+  "updatedAt": "2026-12-30T10:52:22.079228858+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

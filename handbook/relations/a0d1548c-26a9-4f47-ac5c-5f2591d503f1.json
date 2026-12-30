@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "a0d1548c-26a9-4f47-ac5c-5f2591d503f1",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "c45474a4-dd40-480b-a6be-e76afeb6f9e6",
+  "targetInstanceId": "0b6fb5dd-92d2-4581-b27f-74eaea39793a",
+  "createdAt": "2026-12-30T10:52:30.469570602+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "yes, first capture of this chat"
+}

@@ -1,0 +1,27 @@
+{
+  "instanceId": "70cd6c44-545c-4431-944b-f60918d7efdd",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Affirm or set aside",
+    "meaning": "The owner's yes copies a suggestion into the trusted layer; a no sets it aside and can be undone.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "gaps": [
+      "Only 4 records are set aside, so most unwanted suggestions simply stay suggested.",
+      "There is no command that affirms a problem or remedy."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. method-document.ts:387-460; clerk guard (programme-validate.yml:67); semanticops.com#35 item 9"
+  },
+  "createdAt": "2026-12-30T10:52:29.573795383+00:00",
+  "updatedAt": "2026-12-30T10:52:29.573803990+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

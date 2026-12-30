@@ -1,0 +1,23 @@
+{
+  "instanceId": "199a6940-4b86-40b9-ab9c-fa22b84c6b00",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Look for it first",
+    "meaning": "Search for a problem or remedy that already says this.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook 'Narrative explorations' step 3; clerk scripts/place.mjs"
+  },
+  "createdAt": "2026-12-30T10:52:21.404551896+00:00",
+  "updatedAt": "2026-12-30T10:52:21.404556979+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

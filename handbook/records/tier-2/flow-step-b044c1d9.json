@@ -1,0 +1,27 @@
+{
+  "instanceId": "b044c1d9-be36-4eb5-a873-0d33118f9a4c",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Challenge the site's argument",
+    "meaning": "Scheduled agents check the public argument against evidence and put challenges to the owner.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "needs": "a cloud trigger",
+    "gaps": [
+      "Its findings wait in a file until the owner asks to review them."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. The site routines and their reports on semanticops.com#33"
+  },
+  "createdAt": "2026-12-30T10:52:27.576722365+00:00",
+  "updatedAt": "2026-12-30T10:52:27.576729814+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "26ea1ac9-d7fe-4ace-9b2a-ce81869558ff",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "70cd6c44-545c-4431-944b-f60918d7efdd",
+  "targetInstanceId": "80808568-d308-466c-8da1-a2c890611629",
+  "createdAt": "2026-12-30T10:52:42.970373397+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "affirmed records raise the care grade"
+}

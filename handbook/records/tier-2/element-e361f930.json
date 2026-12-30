@@ -1,0 +1,21 @@
+{
+  "instanceId": "e361f930-ce46-41e8-b30a-f5f7c8703ba0",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Comment record",
+    "kind": "record",
+    "home": "beside the record it is about",
+    "meaning": "Feedback on exactly one record."
+  },
+  "createdAt": "2026-12-30T10:52:19.171088111+00:00",
+  "updatedAt": "2026-12-30T10:52:19.171095200+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

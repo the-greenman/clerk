@@ -1,0 +1,26 @@
+{
+  "instanceId": "4dd84a67-7c24-4890-b2b3-767a602defe6",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Check it later",
+    "meaning": "Return to the remedy and see whether its falsifier has come true.",
+    "status": "theory only",
+    "mover_kind": "none",
+    "gaps": [
+      "Nobody does this. No step, date or agent brings a remedy back to be checked."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. handbook Measurement: 'remedy falsifiers are never tested'"
+  },
+  "createdAt": "2026-12-30T10:52:22.349310214+00:00",
+  "updatedAt": "2026-12-30T10:52:22.349316377+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

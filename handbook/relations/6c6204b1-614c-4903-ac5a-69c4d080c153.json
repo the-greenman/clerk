@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "6c6204b1-614c-4903-ac5a-69c4d080c153",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "dd909b84-0390-44bd-8d5e-fd1c67f67cc7",
+  "targetInstanceId": "646bf323-0459-46af-9747-0e21a383d550",
+  "createdAt": "2026-12-30T10:52:40.629294906+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a recorded decision covers it"
+}

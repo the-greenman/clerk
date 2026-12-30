@@ -1,0 +1,24 @@
+{
+  "instanceId": "2dc8c21a-dc4f-4708-9f68-a7fb6f5b7047",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "Resume work",
+    "meaning": "Picking up what was put down.",
+    "starts_when": "A session with no task.",
+    "ends_with": "A claimed task.",
+    "status": "working",
+    "confidence_level": "low",
+    "evidence": "desk sequences with next: rows"
+  },
+  "createdAt": "2026-12-30T10:53:45.537781814+00:00",
+  "updatedAt": "2026-12-30T10:53:45.537787265+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

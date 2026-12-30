@@ -1,0 +1,21 @@
+{
+  "instanceId": "210d8f39-2c60-4f46-b662-3c728755e262",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Priority workflow",
+    "kind": "workflow",
+    "home": "srs-programme derive-priority.yml",
+    "meaning": "Works out each issue's priority from the ranked objectives."
+  },
+  "createdAt": "2026-12-30T10:52:14.155337009+00:00",
+  "updatedAt": "2026-12-30T10:52:14.155343465+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

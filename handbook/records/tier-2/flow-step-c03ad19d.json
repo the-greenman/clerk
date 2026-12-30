@@ -1,0 +1,24 @@
+{
+  "instanceId": "c03ad19d-9ebc-4a12-a730-0d787855c927",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Run the Charter Check",
+    "meaning": "Test the proposal against the principles and earlier decisions before a word is drafted.",
+    "status": "working",
+    "mover_kind": "manual",
+    "needs": "a new RFC (skipped when resuming a numbered one)",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. rfc.md Stage 1.5"
+  },
+  "createdAt": "2026-12-30T10:52:23.236444743+00:00",
+  "updatedAt": "2026-12-30T10:52:23.236452630+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

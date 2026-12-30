@@ -1,0 +1,21 @@
+{
+  "instanceId": "bbbfd8e8-4ec7-432e-b6c4-6b190f7396e5",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Anyone taking part",
+    "kind": "role",
+    "home": "any chat, issue or pull request",
+    "meaning": "A person or agent who meets something and says so."
+  },
+  "createdAt": "2026-12-30T10:52:15.557267370+00:00",
+  "updatedAt": "2026-12-30T10:52:15.557272639+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

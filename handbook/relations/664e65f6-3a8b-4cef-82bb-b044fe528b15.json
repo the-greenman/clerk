@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "664e65f6-3a8b-4cef-82bb-b044fe528b15",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "461cf158-b947-481d-9f5d-df37d5b557bc",
+  "targetInstanceId": "9a9d7996-17a3-41e0-b6a3-7a7937f87185",
+  "createdAt": "2026-12-30T10:52:36.458689756+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the engine must change, by way of Claim and build"
+}

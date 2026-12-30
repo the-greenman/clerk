@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "32054d16-67b3-49c1-a57c-f2025ad99dea",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "0171f7f7-3d61-4bb5-9f09-14e7d9d73707",
+  "targetInstanceId": "6268e60e-426d-4c99-8718-a037ff395aa3",
+  "createdAt": "2026-12-30T10:52:30.340932634+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "the vignette is saved"
+}

@@ -1,0 +1,28 @@
+{
+  "instanceId": "ac8ce056-3c5b-409c-b15d-d4f2e1cd348b",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Draft an RFC",
+    "meaning": "Write down a proposed change to the specification so it can be argued before anything is built.",
+    "status": "working",
+    "mover_kind": "routine",
+    "needs": "new normative meaning that no recorded ruling covers (Door 2), or an amendment to an accepted RFC (Door 3); no other drafter pull request waiting",
+    "gaps": [
+      "One draft at a time: the next request waits for the owner.",
+      "The drafter has found its group paused and stopped."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs/.claude/commands/rfc.md stages 0-4; clerk/routines/rfc-drafter.md; srs pull requests #1073, #1075, #1086"
+  },
+  "createdAt": "2026-12-30T10:52:23.168308476+00:00",
+  "updatedAt": "2026-12-30T10:52:23.168317092+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

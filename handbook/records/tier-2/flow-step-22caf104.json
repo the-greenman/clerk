@@ -1,0 +1,27 @@
+{
+  "instanceId": "22caf104-d047-4b6a-a9e9-f80009821c4c",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Publish the packages",
+    "meaning": "Send changed definition packages (essay, website, argument) to where the app can fetch and install them.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "a package changed on the main branch",
+    "gaps": [
+      "Nothing moves the pin in the editor, and each user then upgrades by hand."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. publish-packages.yml; srs-web releases packages-website-0.7.0 (2026-12-10); srs-web scripts/ensure-packages.mjs"
+  },
+  "createdAt": "2026-12-30T10:52:26.582073122+00:00",
+  "updatedAt": "2026-12-30T10:52:26.582079273+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

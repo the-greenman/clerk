@@ -1,0 +1,21 @@
+{
+  "instanceId": "b0ebdd05-25f4-4ed6-97a7-706e985c4599",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Engine release",
+    "kind": "workflow",
+    "home": "srs-rust release.yml",
+    "meaning": "Builds the engine, tests it on real data and publishes it."
+  },
+  "createdAt": "2026-12-30T10:52:16.805303609+00:00",
+  "updatedAt": "2026-12-30T10:52:16.805310321+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

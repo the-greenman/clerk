@@ -1,0 +1,28 @@
+{
+  "instanceId": "63bda1bf-35af-47da-8a3f-3cbd13f2fac3",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Open the pull request",
+    "meaning": "Publish the change with what it closes, its classification, gate results and decisions, and set its route label.",
+    "status": "partial",
+    "mover_kind": "routine",
+    "needs": "Closes, Answers, srs-decisions block; wg: label and no gate:, or a gate: label",
+    "gaps": [
+      "Of a sample of 268 pull requests merged since 2026-11-30 across the governed repositories, 66 carry neither a route nor a group label.",
+      "The check on the decisions block is run by hand or by a routine, never by CI."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. unattended-worker.md steps 6-7; ship.md stages 8-9; gh sample"
+  },
+  "createdAt": "2026-12-30T10:52:25.174170164+00:00",
+  "updatedAt": "2026-12-30T10:52:25.174177616+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

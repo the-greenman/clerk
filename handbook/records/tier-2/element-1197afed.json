@@ -1,0 +1,21 @@
+{
+  "instanceId": "1197afed-064e-4b4a-917a-c63bb1e3ed5a",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk pr-check",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Checks a pull request's decisions block."
+  },
+  "createdAt": "2026-12-30T10:52:13.282177076+00:00",
+  "updatedAt": "2026-12-30T10:52:13.282187169+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

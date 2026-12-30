@@ -1,30 +1,32 @@
 {
   "instanceId": "4d8e4507-edbb-4884-a323-c26fd3fc4a50",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Placed: layer, domain and boundary",
+    "meaning": "Name where the decision removes choices, so it is taken at the right level.",
+    "status": "partial",
     "flow": "decision",
     "moved_by": "the builder; for the spec, the /rfc Charter Check (an LLM procedure)",
-    "mover_kind": "none",
+    "mover_kind": "manual",
     "needs": "the change's layer and the boundary it is made in",
     "theory": "The level test and six layer rules (srs/docs/charter/decision-compass.md). A rule holds at the boundary that made it (owner, 2026-10-09 and 10-12).",
     "gaps": [
-      "Only the spec places its decisions. No programme decision links to a domain, so every one reads as global (SP-69; taxonomy discoveries §2)."
+      "Only the specification has a step that enforces it. In the programme an agent links the domain by hand."
     ],
     "remedies": "clerk#63",
     "measure": "decisions.unscoped",
     "confidence_level": "medium",
-    "evidence": "decision-compass.md; srs-programme source-documents/decision-taxonomy-2026-10-22/discoveries.md; clerk#63",
+    "evidence": "decision-compass.md; srs-programme source-documents/decision-taxonomy-2026-10-22/discoveries.md; clerk#63; purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "command: /rfc (Charter Check, the spec only)",
       "routine: rfc-drafter (Stages 0 to 4 to a reviewed Draft; acceptance stays the owner's, 778f154a)"
     ]
   },
   "createdAt": "2026-10-24T12:32:59.205321422+00:00",
-  "updatedAt": "2026-11-02T12:22:36.207913317+00:00",
+  "updatedAt": "2026-12-30T10:52:27.904339276+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

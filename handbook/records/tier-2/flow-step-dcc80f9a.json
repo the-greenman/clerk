@@ -1,0 +1,21 @@
+{
+  "instanceId": "dcc80f9a-f2b0-4ef4-909d-ee5f40b643e7",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Shape the work",
+    "meaning": "A response becomes issues, a unit that holds them together, an RFC or an essay.",
+    "confidence_level": "low",
+    "evidence": "The archetypal flow, worked out with the owner in srs-programme (exercise ee119a02)."
+  },
+  "createdAt": "2026-12-30T10:52:19.914430657+00:00",
+  "updatedAt": "2026-12-30T10:52:19.914440451+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

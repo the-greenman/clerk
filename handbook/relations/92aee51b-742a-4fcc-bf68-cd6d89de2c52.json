@@ -1,0 +1,14 @@
+{
+  "$schema": "https://srs.semanticops.com/schema/2.0/relation.json",
+  "relationId": "92aee51b-742a-4fcc-bf68-cd6d89de2c52",
+  "relationType": "com.semanticops.handbook/flows-to",
+  "sourceInstanceId": "53bf1b74-e362-4217-8228-79e690f08ec2",
+  "targetInstanceId": "e95b536d-79ac-4902-b4ce-5d4cc65c6d71",
+  "createdAt": "2026-12-30T10:52:38.208252480+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "notes": "a consumer needs the new behaviour"
+}

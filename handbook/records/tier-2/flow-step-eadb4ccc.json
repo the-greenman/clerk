@@ -1,0 +1,23 @@
+{
+  "instanceId": "eadb4ccc-f3dc-4330-b3c2-f4635fd35939",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Set up the group",
+    "meaning": "Make the label, the triggers and their standing-job records.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. charter.mjs ownerSteps; clerk#335"
+  },
+  "createdAt": "2026-12-30T10:52:24.271988242+00:00",
+  "updatedAt": "2026-12-30T10:52:24.271995106+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

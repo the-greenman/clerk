@@ -1,0 +1,27 @@
+{
+  "instanceId": "ae9e484b-ce9f-45cb-9fd7-d5e4ca25b2af",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Plan and class decisions",
+    "meaning": "Post a short plan and sort each decision into a choice, a ruling or a question for the owner.",
+    "status": "partial",
+    "mover_kind": "manual",
+    "needs": "no missing spec change, core capability or binding",
+    "gaps": [
+      "Whether routines run the plan review that large changes are meant to have was not seen."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk/.claude/commands/ship.md stages 4-5; srs-rust ship.md stages 2-3"
+  },
+  "createdAt": "2026-12-30T10:52:24.969583059+00:00",
+  "updatedAt": "2026-12-30T10:52:24.969590246+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

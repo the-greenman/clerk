@@ -1,0 +1,24 @@
+{
+  "instanceId": "d4c061b6-6f10-4691-bf25-7ee893780c2b",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Promote to Ready",
+    "meaning": "Turn the nomination into the Ready status and label.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "Backlog or no status",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. gh-project.mjs planPromotions"
+  },
+  "createdAt": "2026-12-30T10:52:23.799365646+00:00",
+  "updatedAt": "2026-12-30T10:52:23.799373542+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

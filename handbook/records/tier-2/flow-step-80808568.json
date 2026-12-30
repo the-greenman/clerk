@@ -1,22 +1,25 @@
 {
   "instanceId": "80808568-d308-466c-8da1-a2c890611629",
   "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
-  "typeVersion": 1,
+  "typeVersion": 2,
   "typeNamespace": "com.semanticops.handbook",
   "typeName": "flow-step",
   "fieldValues": {
     "title": "Problem",
+    "meaning": "State what is wrong, for whom and where, so work can be justified by it.",
+    "status": "working",
     "flow": "work",
     "moved_by": "anyone suggests; the owner affirms",
     "mover_kind": "manual",
     "needs": "`held-by` a persona-in-domain (the principle 2 gate, warn level)",
     "gaps": [
-      "Problems are nearly all affirmed (97 of 100 suggestions have an affirmed copy). Real-use problems reach issues but no queue."
+      "168 of 215 suggested problems are affirmed; none since 2026-11-10.",
+      "A problem met in real use reaches an issue but no queue."
     ],
     "remedies": "H7 (real use is an occasion)",
     "measure": "problems.suggested-only",
     "confidence_level": "medium",
-    "evidence": "the former hand-typed Flow at a glance table, row 3 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126)",
+    "evidence": "the former hand-typed Flow at a glance table, row 3 (live 2026-10-16); decision-flow survey 2026-10-24 (srs CLI and gh api counts, recorded on clerk#126); purpose, status and gaps read again on 2026-12-30 (clerk#126)",
     "maintained_by": [
       "routine: wg-analyst (suggests; standing job 3cb9ff9b)",
       "routine: synthesiser (names clusters; standing job 0e366cfd)",
@@ -25,7 +28,7 @@
     ]
   },
   "createdAt": "2026-10-24T12:32:56.810208258+00:00",
-  "updatedAt": "2026-10-24T16:19:08.458253636+00:00",
+  "updatedAt": "2026-12-30T10:52:21.870515933+00:00",
   "createdBy": {
     "kind": "ai",
     "id": "agent:claude-code",

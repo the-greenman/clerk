@@ -1,0 +1,24 @@
+{
+  "instanceId": "231082b7-321c-41d1-9f6f-95436858ad87",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "A new definition package reaching users",
+    "meaning": "How a new set of definitions reaches the editor.",
+    "starts_when": "A package change merged in muSrs.",
+    "ends_with": "The package installable in the editor.",
+    "status": "working",
+    "confidence_level": "low",
+    "evidence": "srs-web package releases 2026-12-09/10"
+  },
+  "createdAt": "2026-12-30T10:53:47.900206591+00:00",
+  "updatedAt": "2026-12-30T10:53:47.900212998+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

@@ -1,0 +1,24 @@
+{
+  "instanceId": "540baa8e-511d-4fb2-88ce-2c87290e1c18",
+  "typeId": "45742aa8-4699-43e3-b1d5-5f7e38863c3d",
+  "typeVersion": 1,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow",
+  "fieldValues": {
+    "title": "An essay from draft to published",
+    "meaning": "From first paragraph to a public page.",
+    "starts_when": "The writer starts an essay.",
+    "ends_with": "A page at /ideas/<slug>.",
+    "status": "partial",
+    "confidence_level": "low",
+    "evidence": "one essay tagged and served"
+  },
+  "createdAt": "2026-12-30T10:53:46.721311784+00:00",
+  "updatedAt": "2026-12-30T10:53:46.721320413+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

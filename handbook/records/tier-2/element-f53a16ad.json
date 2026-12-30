@@ -1,0 +1,21 @@
+{
+  "instanceId": "f53a16ad-9e95-48e2-a4fc-02a4beee40e8",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "clerk ground",
+    "kind": "command",
+    "home": "clerk",
+    "meaning": "Traces an issue back to a problem."
+  },
+  "createdAt": "2026-12-30T10:52:17.078792390+00:00",
+  "updatedAt": "2026-12-30T10:52:17.078798671+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

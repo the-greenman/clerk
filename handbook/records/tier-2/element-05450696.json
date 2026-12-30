@@ -1,0 +1,21 @@
+{
+  "instanceId": "05450696-e120-4036-b19e-5af779993586",
+  "typeId": "ad49acae-d74d-4856-a64f-2e74ee024d69",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "element",
+  "fieldValues": {
+    "title": "Memory dream",
+    "kind": "routine",
+    "home": "srs-context, started when a session ends",
+    "meaning": "Tidies the project memory and checks old claims."
+  },
+  "createdAt": "2026-12-30T10:52:15.354212969+00:00",
+  "updatedAt": "2026-12-30T10:52:15.354219341+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

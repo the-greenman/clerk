@@ -1,0 +1,27 @@
+{
+  "instanceId": "626db7dd-d8db-47f2-ad2c-cfbac1d1f4c5",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Reclaim dead claims",
+    "meaning": "Return work to Ready when a claim has had no activity for three hours.",
+    "status": "working",
+    "mover_kind": "auto",
+    "needs": "claimed, no open pull request, no needs-input, not a holon",
+    "gaps": [
+      "A claim held on a question is never returned."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. gh-project.mjs:795-855; board.md 'Stale claims'"
+  },
+  "createdAt": "2026-12-30T10:52:23.871232376+00:00",
+  "updatedAt": "2026-12-30T10:52:23.871238628+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

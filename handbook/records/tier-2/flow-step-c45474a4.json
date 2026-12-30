@@ -1,0 +1,23 @@
+{
+  "instanceId": "c45474a4-dd40-480b-a6be-e76afeb6f9e6",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Does it carry meaning?",
+    "meaning": "Keep only words without which some record's meaning would be poorer.",
+    "status": "working",
+    "mover_kind": "manual",
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. srs-programme CLAUDE.md 'Narrative explorations'"
+  },
+  "createdAt": "2026-12-30T10:52:20.789445302+00:00",
+  "updatedAt": "2026-12-30T10:52:20.789452864+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}

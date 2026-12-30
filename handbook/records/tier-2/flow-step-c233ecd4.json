@@ -1,0 +1,28 @@
+{
+  "instanceId": "c233ecd4-af70-494b-8463-9491a3d30437",
+  "typeId": "918b144e-6e3c-4128-acea-e8282f28bfd5",
+  "typeVersion": 2,
+  "typeNamespace": "com.semanticops.handbook",
+  "typeName": "flow-step",
+  "fieldValues": {
+    "title": "Run a group's daily cycle",
+    "meaning": "A chartered group works inside its budget, reports daily, and pauses if nobody reads the reports.",
+    "status": "working",
+    "mover_kind": "routine",
+    "needs": "Group in force; pause 'ok'; budget room = budget - merged - open.",
+    "gaps": [
+      "One group has ten open pull requests filling its budget of ten, so it builds nothing new, while the desk says its queue needs feeding.",
+      "Groups sit idle while ready work waits: 11 recorded stops."
+    ],
+    "confidence_level": "low",
+    "evidence": "Read from the workflows, routines, records and recent pull requests on 2026-12-30 by three agents. clerk group-state and clerk groups run 2026-12-30; #31 comments 12-27..12-29; 68+58 run reports"
+  },
+  "createdAt": "2026-12-30T10:52:24.339574641+00:00",
+  "updatedAt": "2026-12-30T10:52:24.339580749+00:00",
+  "createdBy": {
+    "kind": "ai",
+    "id": "agent:claude-code",
+    "name": "Claude Code"
+  },
+  "$schema": "https://srs.semanticops.com/schema/2.0/record.json"
+}
