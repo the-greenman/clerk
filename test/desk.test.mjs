@@ -211,3 +211,11 @@ test('postGuard refuses a desk built from rate-limited or mostly failed reads', 
 test('guardWarning heads a dry-run desk with why it would not be posted', () => {
   assert.match(guardWarning('9 of 9 reads failed'), /^> \*\*Not posted, unreliable:\*\* 9 of 9 reads failed\./);
 });
+
+test('an ask beside its recorded check shows the decisions found and the one-act answer (clerk#179)', () => {
+  const block = '```srs-decisions\n{"asks":[{"key":"A1","question":"Which way?","askChecked":[{"id":"e745e9b2-0000","verdict":"covers"},{"id":null,"verdict":"none"}]}]}\n```';
+  const pr = { repo: 'clerk', number: 4, title: 'pr 4', url: 'u', body: block, labels: [{ name: 'gate:owner-merge' }], isDraft: false };
+  const row = needsYou(deskBody({ now: NOW, prs: [pr] }));
+  assert.match(row, /Already decided\? e745e9b2 \(covers\): answer "already decided: <id>"/);
+  assert.doesNotMatch(row, /null/);
+});

@@ -220,3 +220,10 @@ test('an ask is checked against decisions already taken (clerk#179): four verdic
   assert.match(run([{ id: null, verdict: 'covers' }])[0].text, /names no decision id/);
   assert.match(run([{ id: 'x', verdict: 'maybe' }])[0].text, /not one of covers, exception, conflicts, none/);
 });
+
+test('askCandidates lists the decisions an ask\'s check found, not "none" (clerk#179)', async () => {
+  const { askCandidates: ac, parseDecisions: pd } = await import('../lib/practice/pr-decisions.mjs');
+  const d = pd('```srs-decisions\n{"asks":[{"key":"A1","question":"Q?","askChecked":[{"id":"abcd1234","verdict":"exception"},{"id":null,"verdict":"none"}]}]}\n```');
+  assert.deepEqual(ac(d), [{ id: 'abcd1234', verdict: 'exception' }]);
+  assert.deepEqual(ac(pd('plain')), []);
+});
